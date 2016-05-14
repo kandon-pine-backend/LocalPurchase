@@ -1,0 +1,236 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-874" />
+<title>Untitled Document</title>
+<title>Untitled Document</title><link rel="stylesheet" type="text/css" href="css/dataentry.css"/>
+<link href="css/MoveLight.css" rel="stylesheet" type="text/css" /><link rel="stylesheet" type="text/css" href="css/head_red.css"/>
+</head>
+
+<body>
+
+<div align="center"><font size="+2" >หน้าจอ Store เพื่อจัดการ สถานที่เก็บ และShelf </font> </div>
+<hr />
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+  <tr>
+    <td width="50%">&nbsp;</td>
+    <td width="10%" align="right">Search By : </td>
+    <td width="5%"><select name="select2" id="select2">
+      <option>Jan</option>
+      <option>Feb</option>
+       <option>Mar</option>
+    </select></td>
+    <td width="5%"><select name="select3" id="select3">
+      <option>2014</option>
+      <option>2015</option>
+    </select></td>
+    <td width="10%" align="center"><select name="select" id="select">
+      <option>ProductName</option>
+      <option>Doc No.</option>
+    </select></td>
+    <td width="10%"><label>
+      <input name="textfield" type="text" id="textfield" size="20" />
+    </label></td>
+    <td><span class="TdBorderThin">
+      <input type="button" name="btEdit2" value="Search" onclick="" id="btEdit2" />
+    </span></td>
+  </tr>
+  <tr>
+    <td>&nbsp;</td>
+    <td colspan="2" align="right"><label>
+      <input type="checkbox" name="checkbox" id="checkbox" />
+    No Shelf</label>&nbsp;&nbsp;</td>
+    <td align="right">Group By</td>
+    <td colspan="3"><p>
+      <label>
+        <input type="radio" name="RadioGroup1" value="radio" id="RadioGroup1_0"   />
+        STO</label>
+      
+      <label>
+        <input type="radio" name="RadioGroup1" value="radio" id="RadioGroup1_1" />
+        MN</label>
+     
+      <label>
+        <input type="radio" name="RadioGroup1" value="radio" id="RadioGroup1_2" />
+        PD</label>
+      
+      <label>
+        <input name="RadioGroup1" type="radio" id="RadioGroup1_3" value="radio" checked="checked" />
+        ALL</label>
+      
+    </p></td>
+  </tr>
+</table>
+
+                                        <table border="0" width="100%" cellspacing="0" cellpadding="0" >
+                                         <tr>
+                                           <th rowspan="2"  class="TdBorderThin">No.</th>
+                                           <th rowspan="2" class="TdBorderThin" >Doc No</th>
+                                               <th rowspan="2" class="TdBorderThin">Date</th>
+                                           <th rowspan="2" class="TdBorderThin">Product Name</th>
+                                           <th rowspan="2" class="TdBorderThin" style="font-size:xx-small">Location</th>
+                                           <th colspan="2" class="TdBorderThin">Quantity</th>
+                                           <th rowspan="2" class="TdBorderThin" style="font-size:xx-small">Unit</th>
+                                           <th colspan="2" class="TdBorderThin">Shelf</th>
+                                           <th rowspan="2" class="TdBorderThin">Note</th>
+                                           <th rowspan="2" class="TdBorderThin">.......</th>
+                                         </tr>
+                                         <tr>
+                                                 <th width="50" class="TdBorderThin">+</th>
+                                                 <th width="50" class="TdBorderThin">-</th>
+                                                 <th width="100" class="TdBorderThin">&nbsp;</th>
+                                                 <th width="100" class="TdBorderThin">&nbsp;</th>
+                                         </tr>
+             
+                                            <tr >
+                                              <td colspan="12" align="center" valign="top" class="TdBorderThin ArBlack12B" style="background-color:#F69">26 Feb 2014</td>
+                                            </tr>
+                                            <tr class="tbDetail0">
+                                            <td class="TdBorderThin" valign="top" align="center">
+                                                <asp:Label ID="lblNo" runat="server" Text='<%#Eval("No") %>'></asp:Label>
+                                                1
+                                                <asp:HiddenField ID="hidNo" runat="server" Value='<%#Eval("No") %>' />
+                                            </td>
+                                            <td class="TdBorderThin" nowrap valign="top" ><span id="lblPOID">PIM255609102</span></td>
+                                            <td class="TdBorderThin" nowrap valign="top" >26 Feb 2014</td>
+                                            <td class="TdBorderThin" nowrap valign="top" >Belt Pulleys SKF PHP 3 SPB 224 TB (ใช้ Taper bushing 2517)
+                                              <asp:HiddenField ID="hidProductId2" runat="server" Value='<%#Eval("ProductID") %>' />
+                                              <a href='../Entry/ProductView.asp?btMove=Find&amp;cFind=<%#Eval("ProductID") %>'>
+                                              <asp:Label ID="lblProduct2" runat="server" Text='<%#Eval("ProductName") %>'></asp:Label>
+                                              </a>
+                                              <asp:Label ID="lblSProductName2" runat="server" Style="border-bottom: black 1px dotted;  border-left: 0px; border-top: 0px; border-right: 0px; background-color: Transparent;" Text='<%#Eval("SProductName") %>' ></asp:Label>
+                                              <asp:HiddenField ID="HidPRNO2" runat="server" Value='<%#Eval("PRNO") %>' />
+                                              <asp:HiddenField ID="hidItemNo2" runat="server" Value='<%#Eval("ItemNO") %>' /></td>
+                                            <td align="center" valign="top" nowrap class="TdBorderThin" >&nbsp;</td>
+                                            <td class="TdBorderThin" valign="top" align="right">
+                                                    <table width="100%" border="0" cellspacing="0" cellpadding="0"  bordercolor = "#FFCCFF">
+                                                      <tr><td class="TdBorderThin" align="center" ><asp:TextBox ID="txtStoreQuantity1" runat="server" Width='100px' style="text-align:center" >5</asp:TextBox></td></tr>
+                                                      <tr><td class="TdBorderThinBottom" align="center"><asp:TextBox ID="txtStoreQuantity2" runat="server" Width='100px' style="text-align:center" >5</asp:TextBox></td></tr>
+                                                    
+                                                    </table>
+                                            </td>
+                                            <td class="TdBorderThin" valign="top" align="right"></td>
+                                            <td class="TdBorderThin" valign="top" align="center"><asp:Label ID="lblPUnit" runat="server" Text='<%#Eval("Unit") %>'><span id="rptStockAll_ctl00_rptStock_ctl01_lblPUnit">pcs</span></asp:Label></td>
+                                            <td class="TdBorderThin" valign="top"></td>
+                                            <td class="TdBorderThin" valign="top">
+                                              
+                                            </td>
+                                            <td class="TdBorderThin" valign="top">
+                                                
+                                            </td>
+                                            <td class="TdBorderThin" valign="top" align="center"><input type="button" name="btEdit" value="Edit" onclick="" id="btEdit" /></td>                                            
+                                          </tr>
+                                            <tr >
+                                              <td colspan="12" align="center" valign="top" class="TdBorderThin ArBlack12B" style="background-color:#F69">28 Feb 2014</td>
+                                            </tr>
+                  
+                                            <tr class="tbDetail1">
+                                              <td class="TdBorderThin" valign="top" align="center"><asp:Label ID="lblNo2" runat="server" Text='<%#Eval("No") %>'></asp:Label>
+                                                2
+                                                <asp:HiddenField ID="hidNo2" runat="server" Value='<%#Eval("No") %>' /></td>
+                                              <td class="TdBorderThin" nowrap="nowrap" valign="top" ><span id="lblPOID3">PIM255609102</span><br />
+                                                <asp:HiddenField ID="hidProductId3" runat="server" Value='<%#Eval("ProductID") %>' />
+                                                <a href='../Entry/ProductView.asp?btMove=Find&amp;cFind=<%#Eval("ProductID") %>'>
+                                                  <asp:Label ID="lblProduct3" runat="server" Text='<%#Eval("ProductName") %>'></asp:Label>
+                                                </a>
+                                                <asp:Label ID="lblSProductName3" runat="server" Style="border-bottom: black 1px dotted;  border-left: 0px; border-top: 0px; border-right: 0px; background-color: Transparent;" Text='<%#Eval("SProductName") %>' ></asp:Label>
+                                                <asp:HiddenField ID="HidPRNO3" runat="server" Value='<%#Eval("PRNO") %>' />
+                                                <asp:HiddenField ID="hidItemNo3" runat="server" Value='<%#Eval("ItemNO") %>' /></td>
+                                              <td class="TdBorderThin" nowrap="nowrap" valign="top" >28 Feb 2014</td>
+                                              <td class="TdBorderThin" nowrap="nowrap" valign="top" >Taper bushings SKF PHF TB2517x42 m.m. </td>
+                                              <td class="TdBorderThin" nowrap="nowrap" valign="top" >&nbsp;</td>
+                                              <td class="TdBorderThin" valign="top" align="right"><table width="100%" border="0" cellspacing="0" cellpadding="0"  bordercolor = "#FFCCFF">
+                                                <tr>
+                                                  <td class="TdBorderThin" align="center" ><asp:TextBox ID="txtStoreQuantity6" runat="server" Width='100px' style="text-align:center" >3</asp:TextBox></td>
+                                                </tr>
+                                                <tr>
+                                                  <td class="TdBorderThinBottom" align="center" ><asp:TextBox ID="txtStoreQuantity7" runat="server" Width='100px' style="text-align:center" >7</asp:TextBox></td>
+                                                </tr>
+                                                 
+                                              </table></td>
+                                              <td class="TdBorderThin" valign="top" align="right"></td>
+                                              <td class="TdBorderThin" align="center" valign="top"><asp:Label ID="lblPUnit2" runat="server" Text='<%#Eval("Unit") %>'><span id="rptStockAll_ctl00_rptStock_ctl01_lblPUnit3">pcs</span></asp:Label></td>
+                                              <td class="TdBorderThin" valign="top">&nbsp;</td>
+                                              <td class="TdBorderThin" valign="top"><table width="100%" border="0" cellspacing="0" cellpadding="0"  bordercolor = "#FFCCFF">
+                                                <tr>
+                                                  <td class="TdBorderThin" ><asp:DropDownList ID="ddlStoreLocationID6" runat="server" width="100">A</asp:DropDownList></td>
+                                                </tr>
+                                                <tr>
+                                                  <td class="TdBorderThin" ><asp:DropDownList ID="ddlStoreLocationID7" runat="server" width="100">B1</asp:DropDownList></td>
+                                                </tr>
+                                                 
+                                              </table></td>
+                                              <td class="TdBorderThin" valign="top"></td>
+                                              <td class="TdBorderThin" valign="top" align="center"><input type="button" name="btEdit" value="Edit" onclick="" id="btEdit" /></td>  
+                                            </tr>
+                                            <tr >
+                                              <td colspan="12" align="center" valign="top" class="TdBorderThin ArBlack12B" style="background-color:#F69">29 Feb 2014</td>
+                                            </tr>
+                                            <tr class="tbDetail0">
+                                              <td class="TdBorderThin" valign="top" align="center"><asp:Label ID="lblNo3" runat="server" Text='<%#Eval("No") %>'></asp:Label>
+                                                3
+                                                  <asp:HiddenField ID="hidNo3" runat="server" Value='<%#Eval("No") %>' /></td>
+                                              <td class="TdBorderThin" nowrap="nowrap" valign="top" ><span id="lblPOID4">WD 123</span></td>
+                                              <td class="TdBorderThin" nowrap="nowrap" valign="top" >29 Feb 2014</td>
+                                              <td class="TdBorderThin" nowrap="nowrap" valign="top" >Belt Pulleys SKF PHP 3 SPB 224 TB (ใช้ Taper bushing 2517)
+                                                <asp:HiddenField ID="hidProductId4" runat="server" Value='<%#Eval("ProductID") %>' />
+                                              <a href='../Entry/ProductView.asp?btMove=Find&amp;cFind=<%#Eval("ProductID") %>'>
+                                                  <asp:Label ID="lblProduct4" runat="server" Text='<%#Eval("ProductName") %>'></asp:Label>
+                                                </a>
+                                                <asp:Label ID="lblSProductName4" runat="server" Style="border-bottom: black 1px dotted;  border-left: 0px; border-top: 0px; border-right: 0px; background-color: Transparent;" Text='<%#Eval("SProductName") %>' ></asp:Label>
+                                                <asp:HiddenField ID="HidPRNO4" runat="server" Value='<%#Eval("PRNO") %>' />
+                                                <asp:HiddenField ID="hidItemNo4" runat="server" Value='<%#Eval("ItemNO") %>' /></td>
+                                              <td class="TdBorderThin" nowrap="nowrap" valign="top" >&nbsp;</td>
+                                              <td class="TdBorderThin" valign="top" align="right"></td>
+                                              <td class="TdBorderThin" valign="top" align="center">4</td>
+                                              <td class="TdBorderThin" valign="top" align="center"><asp:Label ID="lblPUnit3" runat="server" Text='<%#Eval("Unit") %>'><span id="rptStockAll_ctl00_rptStock_ctl01_lblPUnit4">pcs</span></asp:Label></td>
+                                              <td class="TdBorderThin" valign="top">&nbsp;</td>
+                                              <td class="TdBorderThin" valign="top">&nbsp;</td>
+                                              <td class="TdBorderThin" valign="top"> </td>
+                                              <td class="TdBorderThin" valign="top" align="center"><input type="button" name="btEdit" value="Edit" onclick="" id="btEdit" /></td>  
+                                            </tr>
+                                                                        <tr class="tbDetail0">
+                                              <td class="TdBorderThin" valign="top" align="center"><asp:Label ID="lblNo3" runat="server" Text='<%#Eval("No") %>'></asp:Label>
+                                                4
+                                                  <asp:HiddenField ID="hidNo3" runat="server" Value='<%#Eval("No") %>' /></td>
+                                              <td class="TdBorderThin" nowrap="nowrap" valign="top" ><span id="lblPOID4">WD 234</span></td>
+                                              <td class="TdBorderThin" nowrap="nowrap" valign="top" >29 Feb 2014</td>
+                                              <td class="TdBorderThin" nowrap="nowrap" valign="top" >Taper bushings SKF PHF TB2517x42 m.m.
+<asp:HiddenField ID="hidProductId4" runat="server" Value='<%#Eval("ProductID") %>' />
+                                              <a href='../Entry/ProductView.asp?btMove=Find&amp;cFind=<%#Eval("ProductID") %>'>
+                                                  <asp:Label ID="lblProduct4" runat="server" Text='<%#Eval("ProductName") %>'></asp:Label>
+                                                </a>
+                                                <asp:Label ID="lblSProductName4" runat="server" Style="border-bottom: black 1px dotted;  border-left: 0px; border-top: 0px; border-right: 0px; background-color: Transparent;" Text='<%#Eval("SProductName") %>' ></asp:Label>
+                                                <asp:HiddenField ID="HidPRNO4" runat="server" Value='<%#Eval("PRNO") %>' />
+                                                <asp:HiddenField ID="hidItemNo4" runat="server" Value='<%#Eval("ItemNO") %>' /></td>
+                                              <td class="TdBorderThin" nowrap="nowrap" valign="top" >&nbsp;</td>
+                                              <td class="TdBorderThin" valign="top" align="right"></td>
+                                              <td class="TdBorderThin" valign="top" align="center">2</td>
+                                              <td class="TdBorderThin" valign="top" align="center"><asp:Label ID="lblPUnit3" runat="server" Text='<%#Eval("Unit") %>'><span id="rptStockAll_ctl00_rptStock_ctl01_lblPUnit4">pcs</span></asp:Label></td>
+                                              <td class="TdBorderThin" valign="top">&nbsp;</td>
+                                              <td class="TdBorderThin" valign="top">B1</td>
+                                              <td class="TdBorderThin" valign="top"> </td>
+                                              <td class="TdBorderThin" valign="top" align="center"><input type="button" name="btEdit" value="Edit" onclick="" id="btEdit" /></td>  
+                                            </tr>
+                            
+                                        </table>
+                                        <p class="ArBlack14B" ><br />
+
+                                   - หน้านี้จะรวม รายการจากหลายๆ ระบบที่เกี่ยวข้องกับคลัง <br />
+ซึ่ง ระบบ ที่เกี่ยวข้อง จะไม่มีผลกระทบ สามารถใช้งานหน้าจอเหมือนเดิมได้ทุกประการ คือ สามารถที่จะรับเข้า หรือ เบิกออก โดยยัง &quot; ไม่ต้องใส ่เลข Shelf &quot; ได้ <br />
+แล้วให้ฝ่ายคลัง เข้ามาหน้านี้ แล้วก็จะมาใส่เลข Shelf <br />
+<br />
+หรือในกรณี โอนของให้ไปเก็บไว้อีกที่ เช่น ฝ่ายผลิตมา เบิก ตะแกรงไว้ที่ โรง A
+<br />
+<br />
+                                          ระบบที่เกี่ยวข้องกับคลัง  เช่น <br />
+                                          1. รายการรับเข้าจาก PO
+  : แต่หน้า PO ผมทำหน้ารับเข้าให้ระบุ เลขShelf ได้แล้ว ซึ่งถ้ารับเข้าไปแล้ว แล้วใส่เลข Shelf ผิด ก็สามารถมาแก้ไขในหน้านี้ได้ : หรือตอนที่รับเข้า ยังไม่รู้ว่าจะเอาไปวางไว้ใหน <br />
+                                          2. รายการเบิกอะไหล่ จากระบบ Withdraw
+  <br />
+                                          3. รายการปรับยอดอะไหล่ จากระบบ Adjust 
+                                          หรือระบบอื่นๆ ที่เกี่ยวข้อง<br />
+ฯลฯ                                    
+</p>
+</body>
+</html>

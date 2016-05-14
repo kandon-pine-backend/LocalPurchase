@@ -1,0 +1,37 @@
+﻿.PAGE_HEAD
+{
+	font-family: Tahoma, Microsoft Sans Serif;
+	font-size: small;
+	/*width: 1100px;*/
+	Width: 100%;
+	border: 0px solid none;
+	background-color: #800000;
+	border-spacing: 0px;
+	empty-cells: show;
+}
+
+.PAGE_HEAD TR.PAGE_TITLE
+{
+	color: #00FFFF;
+}
+
+.PAGE_HEAD TR.PAGE_SUBTITLE
+{
+	background-color: #808000;
+	color: #00FFFF;
+}
+
+.PAGE_HEAD TD
+{
+	padding: 2px;
+}
+
+.PAGE_HEAD TD.PAGE_NAME
+{
+	color: #FFFF00;
+	font-size: larger;
+	font-weight: bold;
+	font-style: italic;
+}
+
+

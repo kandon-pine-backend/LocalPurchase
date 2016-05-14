@@ -1,0 +1,94 @@
+﻿.MOVERNORMAL
+{
+	background-color: white;
+}
+.MOVERHIGHLIGHT
+{
+	background-color: #FCC5D7;
+	font-family: MS Sans Serif;
+	font-size: small;
+	font-weight: bold;
+	border-bottom-width: thick;
+	cursor: pointer;
+}
+
+ <!
+-- INPUT
+{
+	font-family: MS Sans Serif;
+	font-size: small;
+}
+SELECT
+{
+	font-family: MS Sans Serif;
+	font-size: small;
+}
+TABLE
+{
+	font-family: MS Sans Serif;
+	font-size: small;
+}
+BODY
+{
+	font-family: MS Sans Serif;
+	font-size: 8pt;
+}
+TEXTAREA
+{
+	font-family: MS Sans Serif;
+	font-size: 8pt;
+}
+TH
+{
+	background-color: #FF9DFF;
+	color: #660066;
+}
+.Label
+{
+	background-color: #FF9DFF;
+	color: #660066;
+	text-align: right;
+}
+.Data
+{
+	background-color: #FFD9FF;
+	color: #660066;
+}
+.Label1
+{
+	background-color: #CCCCFF;
+	color: #660066;
+	text-align: right;
+}
+.Data1
+{
+	background-color: #CCCCFF;
+	color: #660066;
+}
+.tbDetail0
+{
+	background-color: #FFDFEF;
+	color: #660066;
+}
+.tbDetail1
+{
+	background-color: #FFFFFF;
+	color: #660066;
+}
+.NumberInput
+{
+	text-align: right;
+}
+.ETD
+{
+	width: 80px;
+	border: 1px solid grey;
+	margin: 1px;
+	text-align: center;
+	background-color: #EAEAFF;
+}
+.HIDECOLUMNSGRID
+{
+	display: none;
+}
+-- >

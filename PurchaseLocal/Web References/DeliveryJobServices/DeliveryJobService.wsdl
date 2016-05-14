@@ -1,0 +1,671 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="HelloWorld">
+        <s:complexType />
+      </s:element>
+      <s:element name="HelloWorldResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="HelloWorldResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="PostOrder">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="companyID" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="orderID" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="orderItem" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="PostOrderResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="PostOrderResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="PostTransfer">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="companyID" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="transferID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="PostTransferResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="PostTransferResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="PostTransferLocal">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="companyID" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="transferID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="PostTransferLocalResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="PostTransferLocalResult" type="tns:ArrayOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfString">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="string" nillable="true" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="PostSandReceive">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="companyID" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="sandReceiveID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="PostSandReceiveResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="PostSandReceiveResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="PostSendSample">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="companyID" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="dsSample_ID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="PostSendSampleResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="PostSendSampleResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="PostSampleLot">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="companyID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="dsSample_ID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="PostSampleLotResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="PostSampleLotResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="PostInvoice">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="companyID" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="invoiceID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="PostInvoiceResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="PostInvoiceResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="PostTempInvoice">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="companyID" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="tempInvoiceID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="PostTempInvoiceResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="PostTempInvoiceResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteOrder">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="companyID" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="jobType" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="orderID" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="orderItem" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteOrderResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="DeleteOrderResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteInvoice">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="invoiceID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteInvoiceResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="DeleteInvoiceResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteTempInvoice">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="tempInvoiceID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteTempInvoiceResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="DeleteTempInvoiceResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteTransfer">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="companyID" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="jobType" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="transferID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteTransferResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="DeleteTransferResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteSandReceive">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="companyID" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="jobType" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="sandReceiveID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteSandReceiveResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="DeleteSandReceiveResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteSendSample">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="jobType" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="dsSample_ID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteSendSampleResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="DeleteSendSampleResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="HelloWorldSoapIn">
+    <wsdl:part name="parameters" element="tns:HelloWorld" />
+  </wsdl:message>
+  <wsdl:message name="HelloWorldSoapOut">
+    <wsdl:part name="parameters" element="tns:HelloWorldResponse" />
+  </wsdl:message>
+  <wsdl:message name="PostOrderSoapIn">
+    <wsdl:part name="parameters" element="tns:PostOrder" />
+  </wsdl:message>
+  <wsdl:message name="PostOrderSoapOut">
+    <wsdl:part name="parameters" element="tns:PostOrderResponse" />
+  </wsdl:message>
+  <wsdl:message name="PostTransferSoapIn">
+    <wsdl:part name="parameters" element="tns:PostTransfer" />
+  </wsdl:message>
+  <wsdl:message name="PostTransferSoapOut">
+    <wsdl:part name="parameters" element="tns:PostTransferResponse" />
+  </wsdl:message>
+  <wsdl:message name="PostTransferLocalSoapIn">
+    <wsdl:part name="parameters" element="tns:PostTransferLocal" />
+  </wsdl:message>
+  <wsdl:message name="PostTransferLocalSoapOut">
+    <wsdl:part name="parameters" element="tns:PostTransferLocalResponse" />
+  </wsdl:message>
+  <wsdl:message name="PostSandReceiveSoapIn">
+    <wsdl:part name="parameters" element="tns:PostSandReceive" />
+  </wsdl:message>
+  <wsdl:message name="PostSandReceiveSoapOut">
+    <wsdl:part name="parameters" element="tns:PostSandReceiveResponse" />
+  </wsdl:message>
+  <wsdl:message name="PostSendSampleSoapIn">
+    <wsdl:part name="parameters" element="tns:PostSendSample" />
+  </wsdl:message>
+  <wsdl:message name="PostSendSampleSoapOut">
+    <wsdl:part name="parameters" element="tns:PostSendSampleResponse" />
+  </wsdl:message>
+  <wsdl:message name="PostSampleLotSoapIn">
+    <wsdl:part name="parameters" element="tns:PostSampleLot" />
+  </wsdl:message>
+  <wsdl:message name="PostSampleLotSoapOut">
+    <wsdl:part name="parameters" element="tns:PostSampleLotResponse" />
+  </wsdl:message>
+  <wsdl:message name="PostInvoiceSoapIn">
+    <wsdl:part name="parameters" element="tns:PostInvoice" />
+  </wsdl:message>
+  <wsdl:message name="PostInvoiceSoapOut">
+    <wsdl:part name="parameters" element="tns:PostInvoiceResponse" />
+  </wsdl:message>
+  <wsdl:message name="PostTempInvoiceSoapIn">
+    <wsdl:part name="parameters" element="tns:PostTempInvoice" />
+  </wsdl:message>
+  <wsdl:message name="PostTempInvoiceSoapOut">
+    <wsdl:part name="parameters" element="tns:PostTempInvoiceResponse" />
+  </wsdl:message>
+  <wsdl:message name="DeleteOrderSoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteOrder" />
+  </wsdl:message>
+  <wsdl:message name="DeleteOrderSoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteOrderResponse" />
+  </wsdl:message>
+  <wsdl:message name="DeleteInvoiceSoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteInvoice" />
+  </wsdl:message>
+  <wsdl:message name="DeleteInvoiceSoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteInvoiceResponse" />
+  </wsdl:message>
+  <wsdl:message name="DeleteTempInvoiceSoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteTempInvoice" />
+  </wsdl:message>
+  <wsdl:message name="DeleteTempInvoiceSoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteTempInvoiceResponse" />
+  </wsdl:message>
+  <wsdl:message name="DeleteTransferSoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteTransfer" />
+  </wsdl:message>
+  <wsdl:message name="DeleteTransferSoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteTransferResponse" />
+  </wsdl:message>
+  <wsdl:message name="DeleteSandReceiveSoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteSandReceive" />
+  </wsdl:message>
+  <wsdl:message name="DeleteSandReceiveSoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteSandReceiveResponse" />
+  </wsdl:message>
+  <wsdl:message name="DeleteSendSampleSoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteSendSample" />
+  </wsdl:message>
+  <wsdl:message name="DeleteSendSampleSoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteSendSampleResponse" />
+  </wsdl:message>
+  <wsdl:portType name="DeliveryJobServiceSoap">
+    <wsdl:operation name="HelloWorld">
+      <wsdl:input message="tns:HelloWorldSoapIn" />
+      <wsdl:output message="tns:HelloWorldSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="PostOrder">
+      <wsdl:input message="tns:PostOrderSoapIn" />
+      <wsdl:output message="tns:PostOrderSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="PostTransfer">
+      <wsdl:input message="tns:PostTransferSoapIn" />
+      <wsdl:output message="tns:PostTransferSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="PostTransferLocal">
+      <wsdl:input message="tns:PostTransferLocalSoapIn" />
+      <wsdl:output message="tns:PostTransferLocalSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="PostSandReceive">
+      <wsdl:input message="tns:PostSandReceiveSoapIn" />
+      <wsdl:output message="tns:PostSandReceiveSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="PostSendSample">
+      <wsdl:input message="tns:PostSendSampleSoapIn" />
+      <wsdl:output message="tns:PostSendSampleSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="PostSampleLot">
+      <wsdl:input message="tns:PostSampleLotSoapIn" />
+      <wsdl:output message="tns:PostSampleLotSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="PostInvoice">
+      <wsdl:input message="tns:PostInvoiceSoapIn" />
+      <wsdl:output message="tns:PostInvoiceSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="PostTempInvoice">
+      <wsdl:input message="tns:PostTempInvoiceSoapIn" />
+      <wsdl:output message="tns:PostTempInvoiceSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteOrder">
+      <wsdl:input message="tns:DeleteOrderSoapIn" />
+      <wsdl:output message="tns:DeleteOrderSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteInvoice">
+      <wsdl:input message="tns:DeleteInvoiceSoapIn" />
+      <wsdl:output message="tns:DeleteInvoiceSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteTempInvoice">
+      <wsdl:input message="tns:DeleteTempInvoiceSoapIn" />
+      <wsdl:output message="tns:DeleteTempInvoiceSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteTransfer">
+      <wsdl:input message="tns:DeleteTransferSoapIn" />
+      <wsdl:output message="tns:DeleteTransferSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteSandReceive">
+      <wsdl:input message="tns:DeleteSandReceiveSoapIn" />
+      <wsdl:output message="tns:DeleteSandReceiveSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteSendSample">
+      <wsdl:input message="tns:DeleteSendSampleSoapIn" />
+      <wsdl:output message="tns:DeleteSendSampleSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="DeliveryJobServiceSoap" type="tns:DeliveryJobServiceSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="HelloWorld">
+      <soap:operation soapAction="http://tempuri.org/HelloWorld" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PostOrder">
+      <soap:operation soapAction="http://tempuri.org/PostOrder" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PostTransfer">
+      <soap:operation soapAction="http://tempuri.org/PostTransfer" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PostTransferLocal">
+      <soap:operation soapAction="http://tempuri.org/PostTransferLocal" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PostSandReceive">
+      <soap:operation soapAction="http://tempuri.org/PostSandReceive" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PostSendSample">
+      <soap:operation soapAction="http://tempuri.org/PostSendSample" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PostSampleLot">
+      <soap:operation soapAction="http://tempuri.org/PostSampleLot" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PostInvoice">
+      <soap:operation soapAction="http://tempuri.org/PostInvoice" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PostTempInvoice">
+      <soap:operation soapAction="http://tempuri.org/PostTempInvoice" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteOrder">
+      <soap:operation soapAction="http://tempuri.org/DeleteOrder" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteInvoice">
+      <soap:operation soapAction="http://tempuri.org/DeleteInvoice" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteTempInvoice">
+      <soap:operation soapAction="http://tempuri.org/DeleteTempInvoice" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteTransfer">
+      <soap:operation soapAction="http://tempuri.org/DeleteTransfer" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteSandReceive">
+      <soap:operation soapAction="http://tempuri.org/DeleteSandReceive" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteSendSample">
+      <soap:operation soapAction="http://tempuri.org/DeleteSendSample" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="DeliveryJobServiceSoap12" type="tns:DeliveryJobServiceSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="HelloWorld">
+      <soap12:operation soapAction="http://tempuri.org/HelloWorld" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PostOrder">
+      <soap12:operation soapAction="http://tempuri.org/PostOrder" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PostTransfer">
+      <soap12:operation soapAction="http://tempuri.org/PostTransfer" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PostTransferLocal">
+      <soap12:operation soapAction="http://tempuri.org/PostTransferLocal" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PostSandReceive">
+      <soap12:operation soapAction="http://tempuri.org/PostSandReceive" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PostSendSample">
+      <soap12:operation soapAction="http://tempuri.org/PostSendSample" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PostSampleLot">
+      <soap12:operation soapAction="http://tempuri.org/PostSampleLot" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PostInvoice">
+      <soap12:operation soapAction="http://tempuri.org/PostInvoice" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PostTempInvoice">
+      <soap12:operation soapAction="http://tempuri.org/PostTempInvoice" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteOrder">
+      <soap12:operation soapAction="http://tempuri.org/DeleteOrder" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteInvoice">
+      <soap12:operation soapAction="http://tempuri.org/DeleteInvoice" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteTempInvoice">
+      <soap12:operation soapAction="http://tempuri.org/DeleteTempInvoice" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteTransfer">
+      <soap12:operation soapAction="http://tempuri.org/DeleteTransfer" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteSandReceive">
+      <soap12:operation soapAction="http://tempuri.org/DeleteSandReceive" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteSendSample">
+      <soap12:operation soapAction="http://tempuri.org/DeleteSendSample" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="DeliveryJobService">
+    <wsdl:port name="DeliveryJobServiceSoap" binding="tns:DeliveryJobServiceSoap">
+      <soap:address location="http://pinepacific/pineservices/DeliveryJobService.asmx" />
+    </wsdl:port>
+    <wsdl:port name="DeliveryJobServiceSoap12" binding="tns:DeliveryJobServiceSoap12">
+      <soap12:address location="http://pinepacific/pineservices/DeliveryJobService.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

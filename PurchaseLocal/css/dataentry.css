@@ -1,0 +1,907 @@
+﻿body
+{
+	margin-top: 0px;
+	margin-left: 0px;
+	margin-right: 0px;
+	margin-bottom: 0px;
+}
+#HideForPrint
+{
+	display:block;
+	margin:0;
+}
+#ShowForPrint
+{
+	display:none;
+	margin:0;
+}
+.Width25PrintWidth15
+{
+ width:25px;
+}
+.BG_Gray {
+background-color: #CCCCCC;
+}
+.BG_LightRed {
+background-color: #FFCCCC;
+}
+.BG_LightPurple {
+background-color: #F969C5;
+}
+.BG_LightRed2 {
+background-color: #FFECEC;
+}
+.BG_LightYellow {
+background-color: #FFECEC;
+}
+
+.BG_LightGreen {
+background-color: #99FFCC;
+}
+
+.BG_SoftRedB {
+    background-color: #FF9DFF; 
+	color: #660066;
+	font-weight : bold ;
+	text-align:center;
+}
+	
+	
+.ACTION_BUTTON
+{
+	border: thin solid #99CCFF;
+	  padding :0px 0px 0px 0px;
+	background-color: #C1E0FF;	 
+	color: #0000CC;
+	cursor: pointer;
+	}
+.ACTION_BUTTON_MID
+{
+	border: thin solid #99CCFF;
+	padding :0px 0px 0px 0px;
+	background-color: #C1E0FF;
+	font-size :small ;
+	color: #0000CC;
+	cursor: pointer;
+	height: 20px;
+	}		
+.ACTION_BUTTON_SMALL
+{
+	border: thin solid #99CCFF;
+	padding :0px 0px 0px 0px;
+	background-color: #C1E0FF;
+	font-size :x-small ;
+	color: #0000CC;
+	cursor: pointer;
+	height: 18px;
+	}	
+.ACTION_BUTTON_Orange
+{
+	border: thin solid #DC143C;
+	  padding :0px 0px 0px 0px;
+	background-color: #FFEBCD;	
+	color: #8B0000;
+	cursor: pointer;
+	height: 20px;
+	}	
+	.ACTION_BUTTON_Orange_Small
+{
+	border: thin solid #DC143C;
+	padding :0px 0px 0px 0px;
+	background-color: #FFEBCD;	
+	font-size :x-small ;
+	color: #8B0000;
+	cursor: hand;
+	height: 18px;
+	}	
+.ACTION_BUTTON_Plum
+{
+	border: thin solid #ac56ab;
+	  padding :0px 0px 0px 0px;
+	background-color: #dda0dc;	
+	color: #c71585;
+	cursor: pointer;
+	height: 20px;
+	}		
+.ACTION_BUTTON_GREEN_SMALL
+{
+	border: thin solid #3CB371; 
+	padding :0px 0px 0px 0px;
+	background-color: #7CFC00;
+	font-size :x-small ;
+	color: #008000;
+	cursor: pointer;
+	height: 18px;
+	}	
+.ACTION_BUTTON_GREEN
+{
+	border: thin solid #3CB371; 
+	padding :0px 0px 0px 0px;
+	background-color: #7CFC00;	
+	color: #008000;
+	cursor: pointer;
+	height: 20px;
+	}	
+	
+.ACTION_BUTTON_LightBlue
+{
+	border: thin solid #0000FF;
+	padding :0px 0px 0px 0px;
+	background-color: #D5EAFF;	 
+	color: #0000CC;
+	font-weight:bold;
+	cursor: hand;
+	height: 20px;
+	}
+
+.ACTION_BUTTON_LightSoftBlue
+{
+	border: thin solid #99CCFF;
+	padding :0px 0px 0px 0px;
+	background-color: #D5EAFF;	 
+	color: #0000CC;
+	cursor: hand;
+	height: 20px;
+	}
+ 
+.ACTION_BUTTON_Sky_SMALL
+{
+	border: thin solid #99CCFF;
+	padding :0px 0px 0px 0px;
+	background-color: #9FF;
+	font-size :x-small ;
+	color: #0000CC;
+	cursor: pointer;
+	height: 18px;
+	}
+.ENTRY_TABLE
+{
+	font-family: Tahoma, Microsoft Sans Serif;
+	font-size: small;
+	width: 100%;
+	border-collapse: collapse;
+	border: 1px solid Navy;
+}
+
+.ENTRY_TABLE TD
+{
+	vertical-align: top;
+}
+
+.ENTRY_TABLE .SUB
+{
+	font-size: xx-small;
+	color: Gray;
+	padding-left: 10px;
+}
+
+.ENTRY_TABLE TH
+{
+	color: Navy;
+	text-align: right;
+	width: 10%;
+	white-space: nowrap;
+	background-color: #E6F2FF;
+}
+
+.DETAIL_TABLE
+{
+	font-family: Tahoma, Microsoft Sans Serif;
+	font-size: small;
+	/*width: 1100px;*/
+	Width: 100%;
+	border-collapse: collapse;
+	padding: 2;
+}
+.DETAIL_TABLE_NOWIDTH
+{
+	font-family: Tahoma, Microsoft Sans Serif;
+	font-size: small; 
+}
+ 
+.DETAIL_TABLE TH
+{
+	background-color: Maroon;
+	color: White;
+	text-align: center;
+	
+}
+.TD_RedBG
+{
+	background-color: Maroon;
+	color: White;	
+	font-weight : bold ; 
+}
+
+.DETAIL_TABLE_NOFIX_WIDTH
+{
+	font-family: Tahoma, Microsoft Sans Serif;
+	font-size: small;	 
+	border-collapse: collapse;
+	padding: 2;
+	border-color:Black;
+}
+
+
+.DETAIL_TABLE_NOFIX_WIDTH TH
+{
+	background-color: Maroon;
+	color: White;
+	text-align: center;
+}
+.DETAIL_TABLE_NOFIX_WIDTH TD
+{
+	border-color:Black;
+}
+/****ตารางสีฟ้า*************/
+.DETAIL_TABLE_NOFIX_WIDTH_SkyBlue
+{
+	font-family: Tahoma, Microsoft Sans Serif;
+	font-size: small;	 
+	border-collapse: collapse;
+	padding:2px 2px 2px 2px;
+	border-color:Gray;
+}
+
+
+.DETAIL_TABLE_NOFIX_WIDTH_SkyBlue TH
+{
+	background-color: #8efdf4;
+	color: #0881bf;
+	text-align: center;
+	border-color:Gray ;
+	font-size:  small;	
+}
+.DETAIL_TABLE_NOFIX_WIDTH_SkyBlue TD
+{
+    color: Black;	
+    font-weight:normal;
+	border-color:Gray;
+	font-size: small;	
+}
+/****************/
+
+.SELECT_TABLE
+{
+	font-family: Tahoma, Microsoft Sans Serif;
+	font-size: small;
+	border-collapse: collapse;
+	padding: 2;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+.SELECT_TABLE CAPTION
+{
+	color: Maroon;
+	text-align: left;
+	font-weight: bold;
+	font-size: larger;
+}
+
+.SELECT_TABLE TH
+{
+	background-color: Maroon;
+	color: White;
+	text-align: center;
+}
+
+.SELECT_TABLE TD
+{
+	white-space: nowrap;
+}
+
+.SELECT_TABLE TD.R
+{
+	text-align: right;
+}
+
+.SELECT_TABLE TD.C
+{
+	text-align: center;
+}
+
+.SELECT_TABLE TD INPUT.QUANTITY
+{
+	width: 8em;
+	text-align: right;
+}
+
+.SELECT_TABLE TFOOT
+{
+	background-color: #ECFFFF;
+	color: #CC6600;
+}
+
+.SELECT_TABLE TFOOT TD
+{
+	white-space: normal;
+}
+
+.MOVERNORMAL
+{
+	background-color: white;
+}
+.MOVERHIGHLIGHT
+{
+	background-color: #FCC5D7;
+	font-family: MS Sans Serif;
+	font-size: 8pt;
+	font-weight: bold;
+	border-bottom-width: thick;
+	cursor: pointer;
+}
+.MOVERHIGHLIGHT2
+{
+	background-color: #FCC5D7;	 	
+}
+
+.HIDECOLUMNSGRID
+{
+	display: none;
+}
+
+a:link, a:visited
+{
+	text-decoration: none;
+}
+.GridFooter
+{
+background-color: Olive;
+	color: White;
+	text-align: center;
+}
+
+.ThinGrayBorder{
+		border-left: 1px solid #A9A9A9; 
+		border-top: 1px solid #A9A9A9;
+}
+.AlterTRRow
+{	 
+    background-color:#FFF0F5;
+}
+ 
+ .TdBorderThin {
+	margin: 0;
+	padding: 2px;
+	border-width: 0 1px 1px  0;
+	border-style: solid;
+	color: #000;
+}
+.BorderThin {
+	margin: 0;
+	padding: 2px;
+	border-width: 0 1px 1px  0;	
+}
+.BorderThinWhite {
+	margin: 0;
+	padding: 2px;
+	border-width: 0 1px 1px  0;	
+	border-style: solid;
+	border-color:White; 
+}
+
+ .TdBorderThinBottom {
+	margin: 0;
+ 	padding: 2px;
+  	border-width: 0 0px 1px  0;
+ 	border-style: solid;
+}
+ .TdBorderThinTop {
+	margin: 0;
+ 	padding: 2px;
+  	border-width: 1px 0 0 0;
+ 	border-style: solid;
+}
+.BorderRed2 {
+	border-color:#FFCCCC;
+}
+.HideBorder
+{    border-bottom:none;
+    border-left:none;
+    border-right:none;
+    border-top:none;
+}
+.HideBorderTextBox
+{
+    border: 0px solid #000000;
+    border-style: none;  
+    border-top-width: 0px;
+    border-right-width: 0px;
+    border-bottom-width: 0px;
+    border-left-width: 0px
+}
+/* ------------------------------------ Mouse Over ---------------------------------------- */
+.MOverhighlight
+{
+    background-color: #FFB9DC;
+        
+}
+.MOverhighlight_soft
+{
+    background-color: #FFEBCD;
+        
+}
+
+.MOvernormal
+{
+    background-color: white;
+	 
+}
+
+.AlterRow
+{
+	font-family: MS Sans Serif;
+    font-size: small;
+    color: #FFECF5;
+	font-weight: bold;
+}
+/* ------------------------------------ All Font  ----------------------------------------- */
+.NormalSizeB
+{
+	font-family: Tahoma, Microsoft Sans Serif;
+	font-size: small;
+	color: #000000;	 	 
+}
+.NormalSizeBB
+{
+	font-family: Tahoma, Microsoft Sans Serif;
+	font-size: small;
+	color: #000000;	 
+	font-weight:bold ;	 
+}
+.ArOrange12B
+{
+    font-family: Arial;
+    font-size: 12px;
+    color: #ff9900;
+    font-weight: bold;
+}
+.ArOrange14B
+{
+    font-family: Arial;
+    font-size: 14px;
+    color: #ff9900;
+    font-weight: bold;
+}
+.ArOrange16B
+{
+    font-family: Arial;
+    font-size: 16px;
+    color: #ff9900;
+    font-weight: bold;
+}
+.ArLime16B
+{
+    font-family: Arial;
+    font-size: 16px;
+    color: Lime ;
+    font-weight: bold;
+}
+.ArLime14B
+{
+    font-family: Arial;
+    font-size: 14px;
+    color: Lime ;
+    font-weight: bold;
+}
+.ArLime12B
+{
+    font-family: Arial;
+    font-size: 12px;
+    color: Lime ;
+    font-weight: bold;
+}
+.ArBlue12B
+{
+    font-family: Arial;
+    font-size: 12px;
+    color: Blue ;
+    font-weight: bold;
+}
+.ArBlue14B
+{
+    font-family: Arial;
+    font-size: 14px;
+    color: Blue ;
+    font-weight: bold;
+}
+.ArBlueGreen12B
+{
+    font-family: Arial;
+    font-size: 12px;
+    color: #069 ;
+    font-weight: bold;
+}
+.ArBlueGreen14B
+{
+    font-family: Arial;
+    font-size: 14px;
+    color: #069 ;
+    font-weight: bold;
+}
+.ArGray14B
+{
+    font-family: Arial;
+    font-size: 14px;
+    color: #666666;
+    font-weight: bold;
+}
+.ArGray12
+{
+    font-family: Arial;
+    font-size: 12px;
+    color: #666666;
+}
+
+.ArGray12B
+{
+    font-family: Arial;
+    font-size: 12px;
+    color: #666666;
+    font-weight: bold;
+}
+.ArGray12WithLine
+{
+    font-family: Arial;
+    font-size: 12px;
+    color: #666666;    
+    text-decoration:underline;
+}
+.ArGray12BWithLine
+{
+    font-family: Arial;
+    font-size: 12px;
+    color: #666666;
+    font-weight: bold;
+    text-decoration:underline;
+}
+.ArRed12
+{
+    font-family: Arial;
+    font-size: 12px;
+    color: Red;
+}
+
+.ArRed12B
+{
+    font-family: Arial;
+    font-size: 12px;
+    color: Red;
+    font-weight: bold;
+}
+
+.ArRed14B
+{
+    font-family: Arial;
+    font-size: 14px;
+    color: Red;
+    font-weight: bold;
+}
+
+.ArGray11
+{
+    font-family: Arial;
+    font-size: 11px;
+    color: #666666;
+}
+
+.ArBlack14B
+{
+    font-family: Arial;
+    font-size: 14px;
+    color: #000000;
+    font-weight: bold;
+}
+.ArBlack16
+{
+    font-family: Arial;
+    font-size: 16px;
+    color: #000000;
+    font-weight: bold;
+}
+
+.ArBlack18
+{
+    font-family: Arial;
+    font-size: 18px;
+    color: #000000;
+    font-weight: bold;
+}
+.ArBlack24
+{
+    font-family: Arial;
+    font-size: 24px;
+    color: #000000;
+    font-weight: bold;
+}
+.ArBlack11
+{
+    font-family: Arial;
+    font-size: 11px;
+    color: #000000;
+}
+.ArBlack11BPrinArBlack8B
+{
+    font-family: Arial;
+    font-size: 11px;
+    color: #000000;
+     font-weight: bold;
+}
+.ArBlack11PrinArBlack6
+{
+    font-family: Arial;
+    font-size: 11px;
+    color: #000000;
+}
+.ArBlack11PrinArBlack8
+{
+    font-family: Arial;
+    font-size: 11px;
+    color: #000000;
+}
+.ArBlack12tb
+{
+    font-family: Arial;
+    font-size: 12px;
+    color: #000000;
+    font-weight: bold;
+}
+.ArBlack12
+{
+    font-family: Arial;
+    font-size: 12px;
+    color: #000000;
+}
+.ArBlack12B
+{
+    font-family: Arial;
+    font-size: 12px;
+    color: #000000;
+    font-weight: bold;
+}
+
+/*++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*/
+
+div.sample_popup
+{
+    z-index: 1;
+}
+
+div.sample_popup div.menu_form_header
+{
+    border: 1px solid black;
+    border-bottom: none;
+    width: 320px;
+    height: 20px;
+    line-height: 19px;
+    vertical-align: middle;
+    background: url(  '../Images/form_header.jpg' ) repeat-x;
+    text-decoration: none;
+    font-family: Times New Roman, Serif;
+    font-weight: 900;
+    font-size: 13px;
+    color: #ffffff;
+    cursor: default;
+}
+
+div.sample_popup div.menu_form_body
+{
+    /*width: 700px;*/
+    border: 1px solid black;
+    background: url(  'Images/form.png' ) no-repeat left bottom;
+}
+
+div.sample_popup img.menu_form_exit
+{
+    float: right;
+    margin: 4px 5px 0px 0px;
+    cursor: pointer;
+}
+
+div.sample_popup table
+{
+    width: 100%;
+    border-collapse: collapse;
+}
+
+div.sample_popup th
+{
+    width: 1%;
+    padding: 0px 5px 1px 0px;
+    text-align: left; /*font-family: Times New Roman, Serif,Tahoma;*/
+    font-family: Tahoma, "MS Sans Serif" , "Arial Black" , "Cordia New";
+    font-weight: 900;
+    font-size: 13px;
+    color: #004060;
+}
+
+div.sample_popup td
+{
+    width: 99%;
+    padding: 0px 0px 1px 0px;
+}
+
+div.sample_popup form
+{
+    margin: 0px;
+    padding: 8px 10px 10px 10px;
+}
+
+div.sample_popup input.field
+{
+    width: 95%;
+    border: 1px solid #808080;
+    font-family: Verdana, Sans-Serif;
+    font-size: 12px;
+}
+
+div.sample_popup input.btn
+{
+    margin-top: 2px;
+    border: 1px solid #808080;
+    background-color: #DDFFDD;
+    font-family: Verdana, Sans-Serif;
+    font-size: 11px;
+}
+
+/******/
+table.sortable { 
+	font-family: Tahoma, Microsoft Sans Serif;
+	font-size: small;	
+	Width: 100%;
+	border-collapse: collapse;
+	padding: 2;
+}
+ 
+table.sortable th {
+	background-color: Maroon;
+	color: White;
+	text-align: center;
+	font-family: Tahoma, Microsoft Sans Serif;
+     /*font-size: 11px; */
+    
+}
+ table.sortable a{
+    color: White;
+    	color: White;
+	text-align: center;
+	    font-family: Arial;
+    font-size: 11px;
+ }
+ 
+ .ListSearchExtenderPrompt
+{
+	font-size:medium ;
+	color: Orange  ;
+	background-color:white;
+	width:400px;
+	
+}
+
+   /* .watermark
+{
+   background-image: url(http://pc-tanakorn/pinepacific/refractory/Images/sample-watermark.gif);
+   background-color:Green ;
+   background-position: left center;
+   background-repeat:no-repeat;
+    background-size: 100%;  CSS3 only, but not really necessary if you make a large enough image   
+   position: absolute;
+   width: 100%;
+   height: 100%;
+   margin: 0;
+   z-index: 10; 
+}
+
+div.watermark{
+	display:none;
+}*/
+
+table.test{ background-color:#FFFFFF;}
+
+
+
+
+/*AutoComplete flyout */
+
+.autocomplete_completionListElement
+{
+    visibility: hidden;
+    margin: 0px !important;
+    background-color: inherit;
+    color: windowtext;
+    border: buttonshadow;
+    border-width: 1px;
+    border-style: solid;
+    cursor: 'default';
+    overflow: auto;
+    height: 200px;
+    text-align: left;
+    list-style-type: none;
+}
+
+/* AutoComplete highlighted item */
+
+.autocomplete_highlightedListItem
+{
+    background-color: #ffff99;
+    color: black;
+    padding: 1px;
+}
+
+/* AutoComplete item */
+
+.autocomplete_listItem
+{
+    background-color: window;
+    color: windowtext;
+    padding: 1px;
+}
+
+.ListSearchExtenderPrompt
+{
+    font-style: italic;
+    font-size: medium;
+    color: Green;
+    background-color: white;
+}
+/*****  TextBox No Border **********/
+.txtNoBorder {
+font-family: Verdana, Arial, Helvetica, sans-serif;
+font-size: 10 px;
+color: #003068;
+text-decoration: none;
+background-color: #FFFFFF;
+border-top-width: 0px; 
+border-right-width: 0px; 
+border-bottom-width:0px; 
+border-left-width: 0px;
+}
+/************** CSS For TAB   **********************/
+        .TABInitial
+        {
+            display: block;
+            padding: 4px 5px 4px 5px;
+            float: left;
+            background: url("../Images/InitialImage.png") no-repeat right top;
+            color: Gray;
+            font-weight: bold;
+        }
+        .TABInitial:hover
+        {
+            color: White;
+            background: url("../Images/SelectedButton.png") no-repeat right top;
+        }
+        .TABClicked
+        {
+            float: left;
+            display: block;
+            background: url("../Images/SelectedButton.png") no-repeat right top;
+            padding: 4px 5px 4px 5px;
+            color: Black;
+            font-weight: bold;
+            color: White;
+        }
+        
+ /**  TextBox CSS  **/
+ input{
+    border:1px solid #c0c0c0;
+}
+input:hover
+{
+border:1px solid #646464;
+background-color :  #FFF4E1;
+}
+input:focus  
+{
+border:1px solid #646464;
+background-color :  #FFF4E1;
+}
+
+.wordwrap { 
+   white-space: pre-wrap;      /* CSS3 */   
+   white-space: -moz-pre-wrap; /* Firefox */    
+   white-space: -pre-wrap;     /* Opera <7 */   
+   white-space: -o-pre-wrap;   /* Opera 7 */    
+   /*word-wrap: break-word;       IE */
+}

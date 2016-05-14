@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Element>
+  <ReceiveLocation>
+    <ID>1</ID>
+    <Description>PIM</Description>
+  </ReceiveLocation>
+  <ReceiveLocation>
+    <ID>2</ID>
+    <Description>PINEMETALLOID</Description>
+  </ReceiveLocation>
+  <ReceiveLocation>
+    <ID>3</ID>
+    <Description>Saraburi</Description>
+  </ReceiveLocation>
+  <CategoryAsset>
+    <ID>A</ID>
+    <Description>Asset</Description>
+  </CategoryAsset>
+  <CategoryAsset>
+    <ID>T</ID>
+    <Description>Tools</Description>
+  </CategoryAsset>
+  <CategoryAsset>
+    <ID>S</ID>
+    <Description>Spare</Description>
+  </CategoryAsset>
+  <CategoryAsset>
+    <ID>C</ID>
+    <Description>Consumable</Description>
+  </CategoryAsset>
+  <CategoryAsset>
+    <ID>E</ID>
+    <Description>Expense</Description>
+  </CategoryAsset>
+  <StaticAssess3>
+    <ID>0</ID>
+    <Description>ใบ PR ทั้งหมด</Description>
+  </StaticAssess3>
+  <StaticAssess3>
+    <ID>1</ID>
+    <Description>ยกเลิก PR</Description>
+  </StaticAssess3>
+  <StaticAssess3>
+    <ID>2</ID>
+    <Description>คงเหลือ</Description>
+  </StaticAssess3>
+  <StaticAssess3>
+    <ID>3</ID>
+    <Description>จัดซื้ออะไหล่ภายใน 3 วัน</Description>
+  </StaticAssess3>
+  <StaticAssess3>
+    <ID>4</ID>
+    <Description>
+      จัดซื้ออะไหล่เกิน 3 วันแต่เป็นวันที่ตามที่ Supplier กำหนด
+    </Description>
+  </StaticAssess3>
+  <StaticAssess3>
+    <ID>5</ID>
+    <Description>ไม่สามารถทำได้ตาม KPI</Description>
+  </StaticAssess3>
+  <StaticAssess3>
+    <ID>6</ID>
+    <Description>จำนวน PR ที่ไม่สามารถสรุปได้ภายในเดือน</Description>
+  </StaticAssess3>
+  <StaticAssess7>
+    <ID>0</ID>
+    <Description>ใบ PR ทั้งหมด</Description>
+  </StaticAssess7>
+  <StaticAssess7>
+    <ID>1</ID>
+    <Description>ยกเลิก PR</Description>
+  </StaticAssess7>
+  <StaticAssess7>
+    <ID>2</ID>
+    <Description>คงเหลือ</Description>
+  </StaticAssess7>
+  <StaticAssess7>
+    <ID>3</ID>
+    <Description>จัดซื้ออะไหล่ภายใน 7 วัน</Description>
+  </StaticAssess7>
+  <StaticAssess7>
+    <ID>4</ID>
+    <Description>
+      จัดซื้ออะไหล่เกิน 7 วันแต่เป็นวันที่ตามที่ Supplier กำหนด
+    </Description>
+  </StaticAssess7>
+  <StaticAssess7>
+    <ID>5</ID>
+    <Description>ไม่สามารถทำได้ตาม KPI</Description>
+  </StaticAssess7>
+  <StaticAssess7>
+    <ID>6</ID>
+    <Description>จำนวน PR ที่ไม่สามารถสรุปได้ภายในเดือน</Description>
+  </StaticAssess7>
+  <ScorePirce>
+    <ID>5</ID>
+    <Description>ราคาที่ดีที่สุด ตอบกลับราคาเร็ว ให้ข้อมูลสินค้าครบถ้วนและรวดเร็ว</Description>
+  </ScorePirce>
+  <ScorePirce>
+    <ID>4</ID>
+    <Description>ราคารองลงมา ตอบกลับราคาเร็ว แต่ให้ข้อมูลสินค้าไม่ครบถ้วน</Description>
+  </ScorePirce>
+  <ScorePirce>
+    <ID>3</ID>
+    <Description>ราคาดี ตอบกลับช้า ไม่ค่อยให้ข้อมูลสินค้า</Description>
+  </ScorePirce>
+  <ScorePirce>
+    <ID>2</ID>
+    <Description>ราคาน่าสนใจ ตอบกลับช้า แต่ไม่ให้ความร่วมมือในการสอบถามราคา</Description>
+  </ScorePirce>
+  <ScorePirce>
+    <ID>1</ID>
+    <Description>ราคาแพง</Description>
+  </ScorePirce>
+  <ScoreSpec>
+    <ID>5</ID>
+    <Description>Spec ถูกต้องตามความต้องการของผู้ขอซื้อ</Description>
+  </ScoreSpec>
+  <ScoreSpec>
+    <ID>4</ID>
+    <Description>Spec ถูกต้อง แต่อาจจะเป็นคนละยี่ห้อ โดยผู้ขอซื้อเป้นคนตัดสินใจในการเปลี่ยน</Description>
+  </ScoreSpec>
+  <ScoreSpec>
+    <ID>3</ID>
+    <Description>Spec ที่สามารถใช้ทดแทนกันได้</Description>
+  </ScoreSpec>
+  <ScoreSpec>
+    <ID>2</ID>
+    <Description>Spec ที่สามารถใช้ทดแทนกันได้ แต่มีอุปกรณ์เสริม และแก้ไขเล็กน้อย</Description>
+  </ScoreSpec>
+  <ScoreSpec>
+    <ID>1</ID>
+    <Description>Spec ไม่ตรงตามความต้องการ</Description>
+  </ScoreSpec>
+  <ScorePayment>
+    <ID>5</ID>
+    <Description>เครดิต มากกว่า หรือเท่ากับ 30 วัน(จ่าย 100%)</Description>
+  </ScorePayment>
+  <ScorePayment>
+    <ID>4</ID>
+    <Description>แบ่งจ่ายเป็นงวด ๆ (ลักษณะ Down Payment)</Description>
+  </ScorePayment>
+  <ScorePayment>
+    <ID>3</ID>
+    <Description>เครดิต น้อยกว่า หรือเท่ากับ 30 วัน(จ่าย100%)</Description>
+  </ScorePayment>
+  <ScorePayment>
+    <ID>2</ID>
+    <Description>รับเช็คหน้างาน</Description>
+  </ScorePayment>
+  <ScorePayment>
+    <ID>1</ID>
+    <Description>รับเฉพาะเงินสด หรือต้องโอนเงินก่อนส่งสินค้าเท่านั้น</Description>
+  </ScorePayment>
+  <ScoreTimeDelivery>
+    <ID>5</ID>
+    <Description>สามารถส่งมอบให้ ตามที่เรากำหนด ตามที่เราระบุ</Description>
+  </ScoreTimeDelivery>
+  <ScoreTimeDelivery>
+    <ID>4</ID>
+    <Description>สามารถส่งมอบให้ เวลาที่เรากำหนด อาจเลื่อนส่ง 1-2 วัน</Description>
+  </ScoreTimeDelivery>
+  <ScoreTimeDelivery>
+    <ID>3</ID>
+    <Description>ส่งได้เวลาที่เรากำหนด 3 วัน</Description>
+  </ScoreTimeDelivery>
+  <ScoreTimeDelivery>
+    <ID>2</ID>
+    <Description>รอกำหนดส่งตาม supplier ไม่มีแผนที่แน่นอน</Description>
+  </ScoreTimeDelivery>
+  <ScoreTimeDelivery>
+    <ID>1</ID>
+    <Description>ไม่สามารถทำได้ตามเวลาที่กำหนด</Description>
+  </ScoreTimeDelivery>
+  <ScoreWarranty>
+    <ID>5</ID>
+    <Description>มีการรับประกันสินค้า และบริการ >= 1ปี</Description>
+  </ScoreWarranty>
+  <ScoreWarranty>
+    <ID>4</ID>
+    <Description>มีการรับประกันสินค้า และบริการ >= 6เดือนแต่น้อยกว่า 1 ปี</Description>
+  </ScoreWarranty>
+  <ScoreWarranty>
+    <ID>3</ID>
+    <Description>มีการรับประกันสินค้า และบริการ >= 6ดือนแต่น้อยกว่า 6เดือน</Description>
+  </ScoreWarranty>
+  <ScoreWarranty>
+    <ID>2</ID>
+    <Description>มีการรับประกันสินค้า และบริการ >= 1ดือนแต่น้อยกว่า 3เดือน</Description>
+  </ScoreWarranty>
+  <ScoreWarranty>
+    <ID>1</ID>
+    <Description>ไม่มีการรับประกัน แต่ถ้ามีปัญหาสามารถคืนได้ภายใน 7วัน</Description>
+  </ScoreWarranty>
+  <ScoreSevice>
+    <ID>5</ID>
+    <Description>บริการดี สม่ำเสมอ ติดต่อง่าย</Description>
+  </ScoreSevice>
+  <ScoreSevice>
+    <ID>4</ID>
+    <Description>บริการดี แต่ติดต่อค่อนข้างลำบาก</Description>
+  </ScoreSevice>
+  <ScoreSevice>
+    <ID>3</ID>
+    <Description>ได้รับบริการช้า</Description>
+  </ScoreSevice>
+  <ScoreSevice>
+    <ID>2</ID>
+    <Description>ติดต่อยาก ได้รับบิรการช้า</Description>
+  </ScoreSevice>
+  <ScoreSevice>
+    <ID>1</ID>
+    <Description>สินค้านั้นไม่บริการหลังการขาย</Description>
+  </ScoreSevice>
+</Element>

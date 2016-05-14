@@ -1,0 +1,772 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="3.5" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.21022</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{4B1F0D99-7A94-449A-9368-4E2DFB0546E0}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{F184B08F-C81C-45F6-A57F-5ABD9991F28F}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <RootNamespace>PurchaseLocal</RootNamespace>
+    <AssemblyName>PurchaseLocal</AssemblyName>
+    <TargetFrameworkVersion>v3.5</TargetFrameworkVersion>
+    <MyType>Custom</MyType>
+    <OptionExplicit>On</OptionExplicit>
+    <OptionCompare>Binary</OptionCompare>
+    <OptionStrict>Off</OptionStrict>
+    <OptionInfer>On</OptionInfer>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <OutputPath>bin\</OutputPath>
+    <DocumentationFile>PurchaseLocal.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DocumentationFile>PurchaseLocal.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="AcessData, Version=12.2.18.2, Culture=neutral, processorArchitecture=MSIL" />
+    <Reference Include="AjaxControlToolkit, Version=3.0.30930.28736, Culture=neutral, PublicKeyToken=28f01b0e84b6d53e, processorArchitecture=MSIL" />
+    <Reference Include="CrystalDecisions.CrystalReports.Engine, Version=10.5.3700.0, Culture=neutral, PublicKeyToken=692fbea5521e1304" />
+    <Reference Include="CrystalDecisions.Enterprise.Framework, Version=10.5.3700.0, Culture=neutral, PublicKeyToken=692fbea5521e1304" />
+    <Reference Include="CrystalDecisions.Enterprise.InfoStore, Version=10.5.3700.0, Culture=neutral, PublicKeyToken=692fbea5521e1304" />
+    <Reference Include="CrystalDecisions.ReportSource, Version=10.5.3700.0, Culture=neutral, PublicKeyToken=692fbea5521e1304" />
+    <Reference Include="CrystalDecisions.Shared, Version=10.5.3700.0, Culture=neutral, PublicKeyToken=692fbea5521e1304" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Core">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data.DataSetExtensions">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Web.Extensions">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Xml.Linq">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Web.Mobile" />
+  </ItemGroup>
+  <ItemGroup>
+    <Import Include="Microsoft.VisualBasic" />
+    <Import Include="System" />
+    <Import Include="System.Collections" />
+    <Import Include="System.Collections.Generic" />
+    <Import Include="System.Data" />
+    <Import Include="System.Linq" />
+    <Import Include="System.Xml.Linq" />
+    <Import Include="System.Diagnostics" />
+    <Import Include="System.Collections.Specialized" />
+    <Import Include="System.Configuration" />
+    <Import Include="System.Text" />
+    <Import Include="System.Text.RegularExpressions" />
+    <Import Include="System.Web" />
+    <Import Include="System.Web.Caching" />
+    <Import Include="System.Web.SessionState" />
+    <Import Include="System.Web.Security" />
+    <Import Include="System.Web.Profile" />
+    <Import Include="System.Web.UI" />
+    <Import Include="System.Web.UI.WebControls" />
+    <Import Include="System.Web.UI.WebControls.WebParts" />
+    <Import Include="System.Web.UI.HtmlControls" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="css\MoveLight.css" />
+    <Content Include="css\popup.css" />
+    <Content Include="Global.asax" />
+    <Content Include="images\Back2.jpg" />
+    <Content Include="images\calendar.gif" />
+    <Content Include="images\form_exit.png" />
+    <Content Include="images\logo.gif" />
+    <Content Include="images\postextb.jpg" />
+    <Content Include="images\Search-icon.gif" />
+    <Content Include="images\_ico_add.gif" />
+    <Content Include="jquery.jqGrid-4.4.0\js\Changes.txt" />
+    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-ar.js" />
+    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-bg.js" />
+    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-bg1251.js" />
+    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-cat.js" />
+    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-cn.js" />
+    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-cs.js" />
+    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-da.js" />
+    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-de.js" />
+    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-dk.js" />
+    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-el.js" />
+    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-en.js" />
+    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-es.js" />
+    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-fa.js" />
+    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-fi.js" />
+    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-fr.js" />
+    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-gl.js" />
+    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-he.js" />
+    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-hr.js" />
+    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-hr1250.js" />
+    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-hu.js" />
+    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-is.js" />
+    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-it.js" />
+    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-ja.js" />
+    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-lt.js" />
+    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-mne.js" />
+    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-nl.js" />
+    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-no.js" />
+    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-pl.js" />
+    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-pt-br.js" />
+    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-pt.js" />
+    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-ro.js" />
+    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-ru.js" />
+    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-sk.js" />
+    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-sr-latin.js" />
+    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-sr.js" />
+    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-sv.js" />
+    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-th.js" />
+    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-tr.js" />
+    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-ua.js" />
+    <Content Include="jquery.jqGrid-4.4.0\js\install.txt" />
+    <Content Include="jquery.jqGrid-4.4.0\js\jquery-1.7.2.min.js" />
+    <Content Include="jquery.jqGrid-4.4.0\js\jquery.jqGrid.min.js" />
+    <Content Include="jquery.jqGrid-4.4.0\js\jquery.jqGrid.src.js" />
+    <Content Include="jquery.jqGrid-4.4.0\plugins\grid.addons.js" />
+    <Content Include="jquery.jqGrid-4.4.0\plugins\grid.postext.js" />
+    <Content Include="jquery.jqGrid-4.4.0\plugins\grid.setcolumns.js" />
+    <Content Include="jquery.jqGrid-4.4.0\plugins\jquery.contextmenu.js" />
+    <Content Include="jquery.jqGrid-4.4.0\plugins\jquery.searchFilter.js" />
+    <Content Include="jquery.jqGrid-4.4.0\plugins\jquery.tablednd.js" />
+    <Content Include="jquery.jqGrid-4.4.0\plugins\searchFilter.css" />
+    <Content Include="jquery.jqGrid-4.4.0\plugins\ui.multiselect.css" />
+    <Content Include="jquery.jqGrid-4.4.0\plugins\ui.multiselect.js" />
+    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-ar.js" />
+    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-bg.js" />
+    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-bg1251.js" />
+    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-cat.js" />
+    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-cn.js" />
+    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-cs.js" />
+    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-da.js" />
+    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-de.js" />
+    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-dk.js" />
+    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-el.js" />
+    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-en.js" />
+    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-es.js" />
+    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-fa.js" />
+    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-fi.js" />
+    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-fr.js" />
+    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-gl.js" />
+    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-he.js" />
+    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-hr.js" />
+    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-hr1250.js" />
+    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-hu.js" />
+    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-is.js" />
+    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-it.js" />
+    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-ja.js" />
+    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-lt.js" />
+    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-mne.js" />
+    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-nl.js" />
+    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-no.js" />
+    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-pl.js" />
+    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-pt-br.js" />
+    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-pt.js" />
+    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-ro.js" />
+    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-ru.js" />
+    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-sk.js" />
+    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-sr-latin.js" />
+    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-sr.js" />
+    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-sv.js" />
+    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-th.js" />
+    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-tr.js" />
+    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-ua.js" />
+    <Content Include="PopupProducts.aspx" />
+    <Content Include="PopupSupplier.aspx" />
+    <Content Include="PurchasingEntries.aspx" />
+    <Content Include="PurchasingPending.aspx" />
+    <Content Include="PurchasingSelectPR.aspx" />
+    <Content Include="report\PurchaseAssessment.aspx" />
+    <Content Include="PurchaseAssessOver.aspx" />
+    <Content Include="PurchasingEntry.aspx" />
+    <Content Include="PurchasingList.aspx" />
+    <Content Include="PurchasingView.aspx" />
+    <Content Include="report\PurchaseByProduct.aspx" />
+    <Content Include="report\PurchaseByProductOfYear.aspx" />
+    <Content Include="report\PurchasingPreview.aspx" />
+    <Content Include="report\ReportEvaluationDetail.aspx" />
+    <Content Include="report\ReportEvaluationSupplier.aspx" />
+    <Content Include="report\ReportProblemOrderLate.aspx" />
+    <Content Include="report\SearchPurchaseGroupOfYear.aspx" />
+    <Content Include="script\jquery-1.4.4.min.js" />
+    <Content Include="script\jquery-ui-1.8.10.custom.min.js" />
+    <Content Include="script\jscalendar\bugtest-hidden-selects.html" />
+    <Content Include="script\jscalendar\calendar-blue.css" />
+    <Content Include="script\jscalendar\calendar-blue2.css" />
+    <Content Include="script\jscalendar\calendar-brown.css" />
+    <Content Include="script\jscalendar\calendar-green.css" />
+    <Content Include="script\jscalendar\calendar-setup.js" />
+    <Content Include="script\jscalendar\calendar-setup_stripped.js" />
+    <Content Include="script\jscalendar\calendar-system.css" />
+    <Content Include="script\jscalendar\calendar-tas.css" />
+    <Content Include="script\jscalendar\calendar-win2k-1.css" />
+    <Content Include="script\jscalendar\calendar-win2k-2.css" />
+    <Content Include="script\jscalendar\calendar-win2k-cold-1.css" />
+    <Content Include="script\jscalendar\calendar-win2k-cold-2.css" />
+    <Content Include="script\jscalendar\calendar.js" />
+    <Content Include="script\jscalendar\calendar_stripped.js" />
+    <Content Include="script\jscalendar\dayinfo.html" />
+    <Content Include="script\jscalendar\doc\html\field-button.jpg" />
+    <Content Include="script\jscalendar\doc\html\reference-Z-S.css" />
+    <Content Include="script\jscalendar\doc\html\reference.css" />
+    <Content Include="script\jscalendar\doc\html\reference.html" />
+    <Content Include="script\jscalendar\How to used.txt" />
+    <Content Include="script\jscalendar\img.gif" />
+    <Content Include="script\jscalendar\index.html" />
+    <Content Include="script\jscalendar\lang\calendar-en.js" />
+    <Content Include="script\jscalendar\menuarrow.gif" />
+    <Content Include="script\jscalendar\menuarrow2.gif" />
+    <Content Include="script\jscalendar\multiple-dates.html" />
+    <Content Include="script\jscalendar\release-notes.html" />
+    <Content Include="script\jscalendar\simple-1.html" />
+    <Content Include="script\jscalendar\simple-2.html" />
+    <Content Include="script\jscalendar\simple-3.html" />
+    <Content Include="script\jscalendar\skins\aqua\active-bg.gif" />
+    <Content Include="script\jscalendar\skins\aqua\dark-bg.gif" />
+    <Content Include="script\jscalendar\skins\aqua\hover-bg.gif" />
+    <Content Include="script\jscalendar\skins\aqua\menuarrow.gif" />
+    <Content Include="script\jscalendar\skins\aqua\normal-bg.gif" />
+    <Content Include="script\jscalendar\skins\aqua\rowhover-bg.gif" />
+    <Content Include="script\jscalendar\skins\aqua\status-bg.gif" />
+    <Content Include="script\jscalendar\skins\aqua\theme.css" />
+    <Content Include="script\jscalendar\skins\aqua\title-bg.gif" />
+    <Content Include="script\jscalendar\skins\aqua\today-bg.gif" />
+    <Content Include="script\jscalendar\test-position.html" />
+    <Content Include="script\popup-windows.js" />
+    <Content Include="script\script.js" />
+    <Content Include="report\StaticPurchaseOrder.aspx" />
+    <Content Include="script\ui-lightness\images\ui-bg_diagonals-thick_18_b81900_40x40.png" />
+    <Content Include="script\ui-lightness\images\ui-bg_diagonals-thick_20_666666_40x40.png" />
+    <Content Include="script\ui-lightness\images\ui-bg_flat_10_000000_40x100.png" />
+    <Content Include="script\ui-lightness\images\ui-bg_glass_100_f6f6f6_1x400.png" />
+    <Content Include="script\ui-lightness\images\ui-bg_glass_100_fdf5ce_1x400.png" />
+    <Content Include="script\ui-lightness\images\ui-bg_glass_65_ffffff_1x400.png" />
+    <Content Include="script\ui-lightness\images\ui-bg_gloss-wave_35_f6a828_500x100.png" />
+    <Content Include="script\ui-lightness\images\ui-bg_highlight-soft_100_eeeeee_1x100.png" />
+    <Content Include="script\ui-lightness\images\ui-bg_highlight-soft_75_ffe45c_1x100.png" />
+    <Content Include="script\ui-lightness\images\ui-icons_222222_256x240.png" />
+    <Content Include="script\ui-lightness\images\ui-icons_228ef1_256x240.png" />
+    <Content Include="script\ui-lightness\images\ui-icons_ef8c08_256x240.png" />
+    <Content Include="script\ui-lightness\images\ui-icons_ffd27a_256x240.png" />
+    <Content Include="script\ui-lightness\images\ui-icons_ffffff_256x240.png" />
+    <Content Include="script\ui-lightness\jquery-ui-1.8.10.custom.css" />
+    <Content Include="Web.config" />
+    <Content Include="xml\BasicInformation.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Code\DBConnection.vb" />
+    <Compile Include="App_Code\DropDownListXMasterDetial.vb" />
+    <Compile Include="App_Code\Utility.vb" />
+    <Compile Include="Global.asax.vb">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\AssemblyInfo.vb" />
+    <Compile Include="My Project\Application.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Application.myapp</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\MyExtensions\MyWebExtension.vb">
+      <VBMyExtensionTemplateID>Microsoft.VisualBasic.Web.MyExtension</VBMyExtensionTemplateID>
+      <VBMyExtensionTemplateVersion>1.0.0.0</VBMyExtensionTemplateVersion>
+    </Compile>
+    <Compile Include="My Project\Resources.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Settings.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="PopupProducts.aspx.designer.vb">
+      <DependentUpon>PopupProducts.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PopupProducts.aspx.vb">
+      <DependentUpon>PopupProducts.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PopupSupplier.aspx.designer.vb">
+      <DependentUpon>PopupSupplier.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PopupSupplier.aspx.vb">
+      <DependentUpon>PopupSupplier.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PurchasingEntries.aspx.designer.vb">
+      <DependentUpon>PurchasingEntries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PurchasingEntries.aspx.vb">
+      <DependentUpon>PurchasingEntries.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PurchasingPending.aspx.designer.vb">
+      <DependentUpon>PurchasingPending.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PurchasingPending.aspx.vb">
+      <DependentUpon>PurchasingPending.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PurchasingSelectPR.aspx.designer.vb">
+      <DependentUpon>PurchasingSelectPR.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PurchasingSelectPR.aspx.vb">
+      <DependentUpon>PurchasingSelectPR.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="report\PurchaseAssessment.aspx.designer.vb">
+      <DependentUpon>PurchaseAssessment.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="report\PurchaseAssessment.aspx.vb">
+      <DependentUpon>PurchaseAssessment.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PurchaseAssessOver.aspx.designer.vb">
+      <DependentUpon>PurchaseAssessOver.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PurchaseAssessOver.aspx.vb">
+      <DependentUpon>PurchaseAssessOver.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PurchasingEntry.aspx.designer.vb">
+      <DependentUpon>PurchasingEntry.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PurchasingEntry.aspx.vb">
+      <DependentUpon>PurchasingEntry.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PurchasingList.aspx.designer.vb">
+      <DependentUpon>PurchasingList.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PurchasingList.aspx.vb">
+      <DependentUpon>PurchasingList.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PurchasingView.aspx.designer.vb">
+      <DependentUpon>PurchasingView.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PurchasingView.aspx.vb">
+      <DependentUpon>PurchasingView.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="report\PurchaseByProduct.aspx.designer.vb">
+      <DependentUpon>PurchaseByProduct.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="report\PurchaseByProduct.aspx.vb">
+      <DependentUpon>PurchaseByProduct.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="report\PurchaseByProductOfYear.aspx.designer.vb">
+      <DependentUpon>PurchaseByProductOfYear.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="report\PurchaseByProductOfYear.aspx.vb">
+      <DependentUpon>PurchaseByProductOfYear.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="report\PurchasingPreview.aspx.designer.vb">
+      <DependentUpon>PurchasingPreview.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="report\PurchasingPreview.aspx.vb">
+      <DependentUpon>PurchasingPreview.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="report\ReportEvaluationDetail.aspx.designer.vb">
+      <DependentUpon>ReportEvaluationDetail.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="report\ReportEvaluationDetail.aspx.vb">
+      <DependentUpon>ReportEvaluationDetail.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="report\ReportEvaluationSupplier.aspx.designer.vb">
+      <DependentUpon>ReportEvaluationSupplier.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="report\ReportEvaluationSupplier.aspx.vb">
+      <DependentUpon>ReportEvaluationSupplier.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="report\ReportProblemOrderLate.aspx.designer.vb">
+      <DependentUpon>ReportProblemOrderLate.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="report\ReportProblemOrderLate.aspx.vb">
+      <DependentUpon>ReportProblemOrderLate.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="report\SearchPurchaseGroupOfYear.aspx.designer.vb">
+      <DependentUpon>SearchPurchaseGroupOfYear.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="report\SearchPurchaseGroupOfYear.aspx.vb">
+      <DependentUpon>SearchPurchaseGroupOfYear.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="report\StaticPurchaseOrder.aspx.designer.vb">
+      <DependentUpon>StaticPurchaseOrder.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="report\StaticPurchaseOrder.aspx.vb">
+      <DependentUpon>StaticPurchaseOrder.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="My Project\licenses.licx" />
+    <EmbeddedResource Include="My Project\Resources.resx">
+      <Generator>VbMyResourcesResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.vb</LastGenOutput>
+      <CustomToolNamespace>My.Resources</CustomToolNamespace>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="My Project\Application.myapp">
+      <Generator>MyApplicationCodeGenerator</Generator>
+      <LastGenOutput>Application.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="My Project\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <CustomToolNamespace>My</CustomToolNamespace>
+      <LastGenOutput>Settings.Designer.vb</LastGenOutput>
+    </None>
+    <Content Include="bin\PurchaseLocalStock.dll" />
+    <Content Include="bin\PurchaseLocalStock.pdb" />
+    <Content Include="bin\PurchaseLocalStock.xml" />
+    <Content Include="StoreChkStockRemainView.aspx" />
+    <Content Include="StoreChkStockSelectPrint.aspx" />
+    <Content Include="StoreChkStockSelectInsert.aspx" />
+    <Content Include="StoreChkStockSelectEntry.aspx" />
+    <Content Include="StoreChkStockMonthEntry.aspx" />
+    <Content Include="Products\ProductNameCompareSTO.aspx" />
+    <Content Include="Products\testReplace.aspx" />
+    <Content Include="StockTransferList.aspx" />
+    <Content Include="PopupLot.aspx" />
+    <Content Include="StockTransferEntry.aspx" />
+    <Content Include="StockBalance.aspx" />
+    <Content Include="StockSummary.aspx" />
+    <Content Include="StockTransferView.aspx" />
+    <Content Include="StoreChkStockMonthList.aspx" />
+    <Content Include="StoreChkStockRangeEntry.aspx" />
+    <Content Include="StoreChkStockFinalView.aspx" />
+    <Content Include="StoreRedirect.aspx" />
+    <Content Include="StoreView.aspx" />
+    <Content Include="StoreEntry.aspx" />
+    <Content Include="StoreList.aspx" />
+    <Content Include="index.htm" />
+    <Content Include="PurchasingReceiveView.aspx" />
+    <Content Include="PurchasingReceiveEntry.aspx" />
+    <Content Include="PendingApprove.aspx" />
+    <Content Include="PopupRequest.aspx" />
+    <Content Include="Products\ProductList.aspx" />
+    <Content Include="Products\ProductView.aspx" />
+    <Content Include="Products\Template.Master" />
+    <None Include="script\jscalendar\calendar.php" />
+    <None Include="script\jscalendar\ChangeLog" />
+    <None Include="script\jscalendar\doc\reference.pdf" />
+    <None Include="script\jscalendar\README" />
+    <None Include="script\jscalendar\skins\aqua\Thumbs.db" />
+    <None Include="script\jscalendar\test.php" />
+    <None Include="script\jscalendar\Thumbs.db" />
+    <Content Include="bin\AjaxControlToolkit.dll" />
+    <Compile Include="StoreChkStockRemainView.aspx.designer.vb">
+      <DependentUpon>StoreChkStockRemainView.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="StoreChkStockRemainView.aspx.vb">
+      <DependentUpon>StoreChkStockRemainView.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="StoreChkStockSelectPrint.aspx.designer.vb">
+      <DependentUpon>StoreChkStockSelectPrint.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="StoreChkStockSelectPrint.aspx.vb">
+      <DependentUpon>StoreChkStockSelectPrint.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="StoreChkStockSelectInsert.aspx.designer.vb">
+      <DependentUpon>StoreChkStockSelectInsert.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="StoreChkStockSelectInsert.aspx.vb">
+      <DependentUpon>StoreChkStockSelectInsert.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="StoreChkStockSelectEntry.aspx.designer.vb">
+      <DependentUpon>StoreChkStockSelectEntry.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="StoreChkStockSelectEntry.aspx.vb">
+      <DependentUpon>StoreChkStockSelectEntry.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="StoreChkStockMonthEntry.aspx.designer.vb">
+      <DependentUpon>StoreChkStockMonthEntry.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="StoreChkStockMonthEntry.aspx.vb">
+      <DependentUpon>StoreChkStockMonthEntry.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Products\ProductNameCompareSTO.aspx.designer.vb">
+      <DependentUpon>ProductNameCompareSTO.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Products\ProductNameCompareSTO.aspx.vb">
+      <DependentUpon>ProductNameCompareSTO.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Products\testReplace.aspx.designer.vb">
+      <DependentUpon>testReplace.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Products\testReplace.aspx.vb">
+      <DependentUpon>testReplace.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="StockTransferList.aspx.designer.vb">
+      <DependentUpon>StockTransferList.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="StockTransferList.aspx.vb">
+      <DependentUpon>StockTransferList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PopupLot.aspx.designer.vb">
+      <DependentUpon>PopupLot.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PopupLot.aspx.vb">
+      <DependentUpon>PopupLot.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="ListManagement.vb" />
+    <Compile Include="StockTransferEntry.aspx.designer.vb">
+      <DependentUpon>StockTransferEntry.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="StockTransferEntry.aspx.vb">
+      <DependentUpon>StockTransferEntry.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="StockBalance.aspx.designer.vb">
+      <DependentUpon>StockBalance.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="StockBalance.aspx.vb">
+      <DependentUpon>StockBalance.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="StockSummary.aspx.designer.vb">
+      <DependentUpon>StockSummary.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="StockSummary.aspx.vb">
+      <DependentUpon>StockSummary.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="StockTransferView.aspx.designer.vb">
+      <DependentUpon>StockTransferView.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="StockTransferView.aspx.vb">
+      <DependentUpon>StockTransferView.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="StoreChkStockMonthList.aspx.designer.vb">
+      <DependentUpon>StoreChkStockMonthList.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="StoreChkStockMonthList.aspx.vb">
+      <DependentUpon>StoreChkStockMonthList.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="StoreChkStockRangeEntry.aspx.designer.vb">
+      <DependentUpon>StoreChkStockRangeEntry.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="StoreChkStockRangeEntry.aspx.vb">
+      <DependentUpon>StoreChkStockRangeEntry.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="StoreChkStockFinalView.aspx.designer.vb">
+      <DependentUpon>StoreChkStockFinalView.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="StoreChkStockFinalView.aspx.vb">
+      <DependentUpon>StoreChkStockFinalView.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="StoreRedirect.aspx.designer.vb">
+      <DependentUpon>StoreRedirect.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="StoreRedirect.aspx.vb">
+      <DependentUpon>StoreRedirect.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="StoreView.aspx.designer.vb">
+      <DependentUpon>StoreView.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="StoreView.aspx.vb">
+      <DependentUpon>StoreView.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="StoreEntry.aspx.designer.vb">
+      <DependentUpon>StoreEntry.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="StoreEntry.aspx.vb">
+      <DependentUpon>StoreEntry.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="StoreList.aspx.designer.vb">
+      <DependentUpon>StoreList.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="StoreList.aspx.vb">
+      <DependentUpon>StoreList.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PurchasingReceiveView.aspx.designer.vb">
+      <DependentUpon>PurchasingReceiveView.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PurchasingReceiveView.aspx.vb">
+      <DependentUpon>PurchasingReceiveView.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PurchasingReceiveEntry.aspx.designer.vb">
+      <DependentUpon>PurchasingReceiveEntry.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PurchasingReceiveEntry.aspx.vb">
+      <DependentUpon>PurchasingReceiveEntry.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PendingApprove.aspx.designer.vb">
+      <DependentUpon>PendingApprove.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PendingApprove.aspx.vb">
+      <DependentUpon>PendingApprove.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PopupRequest.aspx.designer.vb">
+      <DependentUpon>PopupRequest.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PopupRequest.aspx.vb">
+      <DependentUpon>PopupRequest.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="App_Code\clsWebUtility.vb" />
+    <Compile Include="Products\ProductList.aspx.designer.vb">
+      <DependentUpon>ProductList.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Products\ProductList.aspx.vb">
+      <DependentUpon>ProductList.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Products\ProductView.aspx.designer.vb">
+      <DependentUpon>ProductView.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Products\ProductView.aspx.vb">
+      <DependentUpon>ProductView.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Products\Template.Master.designer.vb">
+      <DependentUpon>Template.Master</DependentUpon>
+    </Compile>
+    <Compile Include="Products\Template.Master.vb">
+      <DependentUpon>Template.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Products\ProductEntry.aspx.designer.vb">
+      <DependentUpon>ProductEntry.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Products\ProductEntry.aspx.vb">
+      <DependentUpon>ProductEntry.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="testR.aspx.designer.vb">
+      <DependentUpon>testR.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="testR.aspx.vb">
+      <DependentUpon>testR.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Web References\DeliveryJobServices\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Content Include="bin\PurchaseLocalData.dll" />
+    <Content Include="bin\PurchaseLocalData.pdb" />
+    <Content Include="bin\PurchaseLocalData.xml" />
+    <Content Include="css\dataentry.css" />
+    <Content Include="css\head_red.css" />
+    <Content Include="css\print.css" />
+    <Content Include="Products\ProductEntry.aspx" />
+    <Content Include="script\utility.js" />
+    <Content Include="testR.aspx" />
+    <None Include="Web References\DeliveryJobServices\DeliveryJobService.disco" />
+    <None Include="Web References\DeliveryJobServices\DeliveryJobService.wsdl" />
+    <None Include="Web References\DeliveryJobServices\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\PurchaseLocalData\PurchaseLocalData.vbproj">
+      <Project>{12CF32B5-0B08-42B9-AE5D-1D5CEB38C424}</Project>
+      <Name>PurchaseLocalData</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\PurchaseLocalStock\PurchaseLocalStock.vbproj">
+      <Project>{CFF1D43E-8D6E-485A-B79E-A7736DEECC3B}</Project>
+      <Name>PurchaseLocalStock</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{967B4E0D-AD0C-4609-AB67-0FA40C0206D8}" />
+  </ItemGroup>
+  <ItemGroup>
+    <WebReferences Include="Web References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WebReferenceUrl Include="http://pinepacific/pineservices/DeliveryJobService.asmx">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\DeliveryJobServices\</RelPath>
+      <UpdateFromURL>http://pinepacific/pineservices/DeliveryJobService.asmx</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>PurchaseLocal_DeliveryJobServices_DeliveryJobService</CachedSettingsPropName>
+    </WebReferenceUrl>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="jquery.jqGrid-4.4.0\css\" />
+    <Folder Include="jquery.jqGrid-4.4.0\src\css\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.VisualBasic.targets" />
+  <Import Project="$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v9.0\WebApplications\Microsoft.WebApplication.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>False</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>45483</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>
+          </IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+</Project>
