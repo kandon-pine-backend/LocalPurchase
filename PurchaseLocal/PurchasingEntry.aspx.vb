@@ -592,7 +592,7 @@ Partial Public Class PurchasingEntry
         Try
             Dim paymentBy As String = String.Empty
 
-            If radCash.Checked Then paymentBy = "T/T" Else If radCredit.Checked Then paymentBy = "L/C"
+            If radCash.Checked Then paymentBy = "T/T" Else If radCredit.Checked Then paymentBy = "L/C" Else If radInstallment.Checked Then paymentBy = "INS"
             Dim pcgroub As Integer = 0
             Dim subpcgroup As Integer = 0
             Dim clsPurchaseLocal = New clsPurchaseLocal(conn, transaction)
@@ -656,7 +656,7 @@ Partial Public Class PurchasingEntry
         Try
             Dim paymentBy As String = String.Empty
 
-            If radCash.Checked Then paymentBy = "T/T" Else If radCredit.Checked Then paymentBy = "L/C"
+            If radCash.Checked Then paymentBy = "T/T" Else If radCredit.Checked Then paymentBy = "L/C" Else If radInstallment.Checked Then paymentBy = "INS"
             Dim pcgroub As Integer = 0
             Dim subpcgroup As Integer = 0
             Dim clsPurchaseLocal = New clsPurchaseLocal(conn, transaction)
