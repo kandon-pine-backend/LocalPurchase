@@ -1,6 +1,8 @@
 ﻿
-Microsoft Visual Studio Solution File, Format Version 10.00
-# Visual Studio 2008
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 14
+VisualStudioVersion = 14.0.24720.0
+MinimumVisualStudioVersion = 10.0.40219.1
 Project("{F184B08F-C81C-45F6-A57F-5ABD9991F28F}") = "PurchaseLocal", "PurchaseLocal\PurchaseLocal.vbproj", "{4B1F0D99-7A94-449A-9368-4E2DFB0546E0}"
 EndProject
 Project("{F184B08F-C81C-45F6-A57F-5ABD9991F28F}") = "PurchaseLocalData", "PurchaseLocalData\PurchaseLocalData.vbproj", "{12CF32B5-0B08-42B9-AE5D-1D5CEB38C424}"

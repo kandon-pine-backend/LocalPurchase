@@ -90,40 +90,41 @@
                     bordercolordark="Maroon" cellpadding="1" cellspacing="1">
                     <tr style="background-color: rgb(0,128,128); color: rgb(255,255,0)">
                         <th width="5%" nowrap>
-                            <strong>P.ID</strong>
+                            P.ID
                         </th>
                         <th width="5%" nowrap>
-                            <strong>R.ID</strong>
+                            R.ID
                         </th>
                         <th width="9%" nowrap>
-                            <strong>Date Order</strong>
+                            Date Order
                         </th>
                         <th width="40%" nowrap>
-                            <strong>SupplerName</strong>
+                            SupplerName
                         </th>
                         <th width="8%" nowrap>
-                            <strong>Date of Delivery</strong>
+                            Date of Delivery
                         </th>
                         <th width="8%" nowrap>
-                            <strong>Receive Date</strong>
+                            Receive Date
                         </th>
+                        <th nowrap>Discount</th>
                         <th width="10%" nowrap>
-                            <strong>Amount</strong>
+                            Amount
                         </th>
                         <th width="5%" nowrap>
-                            <strong>CP</strong>
+                            CP
                         </th>
                         <th width="5%" nowrap>
-                            <strong>Status</strong>
+                            Status
                         </th>
                         <th width="5%" nowrap>
-                            <strong>Invoice No.</strong>
+                            Invoice No.
                         </th>
                         <th width="5%" nowrap>
-                            <strong>Update</strong>
+                            Update
                         </th>
                         <th width="5%" nowrap>
-                            <strong>Costing</strong>
+                            Costing
                         </th>
                     </tr>
             </HeaderTemplate>
@@ -151,6 +152,9 @@
                     <td nowrap align="center">
                         <asp:Label ID='lblETA' Text='<%#Eval("DateArrive")%>' runat="server"></asp:Label>
                         &nbsp;
+                    </td>
+                    <td nowrap align="right">
+                        <%#FormatNumber(Eval("Discount"), 2)%>
                     </td>
                     <td nowrap align="right">
                         <%#FormatNumber(Eval("GrandTotal"),2)%>
@@ -203,6 +207,9 @@
                     <td nowrap align="center">
                         <asp:Label ID='lblETA' Text='<%#Eval("DateArrive")%>' runat="server"></asp:Label>
                         &nbsp;
+                    </td>
+                    <td nowrap align="right">
+                        <%#FormatNumber(Eval("Discount"), 2)%>
                     </td>
                     <td nowrap align="right">
                         <%#FormatNumber(Eval("GrandTotal"),2)%>

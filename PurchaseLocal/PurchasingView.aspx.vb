@@ -989,7 +989,4 @@ Partial Public Class PurchasingView
         End Try
     End Sub
 
-    
- 
-
 End Class
