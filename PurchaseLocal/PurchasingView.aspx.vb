@@ -591,6 +591,7 @@ Partial Public Class PurchasingView
             Dim clsPurchaseLocal = New clsPurchaseLocal(conn, transaction)
             clsPurchaseLocal.DeletePurchasing(hidPOID.Value)
             clsPurchaseLocal.DeleteDetailedPurchasing(hidPOID.Value)
+            'Clear PR
             clsPurchaseLocal.ClearPR(hidPOID.Value)
             transaction.Commit()
         Catch ex As Exception
