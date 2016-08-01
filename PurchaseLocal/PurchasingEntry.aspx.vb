@@ -453,8 +453,10 @@ Partial Public Class PurchasingEntry
                 Dim txtProduct As New TextBox
                 Dim txtDiscount As New TextBox
                 Dim hidAmount As New HiddenField
-                Dim hidPRNO As New HiddenField
-                Dim hidItemPRNo As New HiddenField
+                Dim txtPRNo As New TextBox
+                Dim txtPRItem As New TextBox
+                'Dim hidPRNO As New HiddenField
+                'Dim hidItemPRNo As New HiddenField
                 If Items.ItemType = ListItemType.Item OrElse Items.ItemType = ListItemType.AlternatingItem Then
                     hidProductId = CType(Items.FindControl("hidProductId"), WebControls.HiddenField)
                     txtSProductName = CType(Items.FindControl("txtSProductName"), WebControls.TextBox)
@@ -466,8 +468,10 @@ Partial Public Class PurchasingEntry
                     txtNote = CType(Items.FindControl("txtNote"), WebControls.TextBox)
                     txtProduct = CType(Items.FindControl("txtProduct"), WebControls.TextBox)
                     hidAmount = CType(Items.FindControl("hidAmount"), WebControls.HiddenField)
-                    hidPRNO = CType(Items.FindControl("hidPRNO"), WebControls.HiddenField)
-                    hidItemPRNo = CType(Items.FindControl("hidItemPRNo"), WebControls.HiddenField)
+                    txtPRNo = CType(Items.FindControl("txtPRNo"), WebControls.TextBox)
+                    txtPRItem = CType(Items.FindControl("txtPRItem"), WebControls.TextBox)
+                    'hidPRNO = CType(Items.FindControl("hidPRNO"), WebControls.HiddenField)
+                    'hidItemPRNo = CType(Items.FindControl("hidItemPRNo"), WebControls.HiddenField)
                     txtDiscount = CType(Items.FindControl("txtDiscount"), WebControls.TextBox)
 
                 End If
@@ -492,8 +496,10 @@ Partial Public Class PurchasingEntry
                     row("PCGroup") = pcGroup
                     row("PCSubGroup") = pcSubGroup
                     row("PackID") = 0
-                    row("PRNO") = hidPRNO.Value
-                    row("ItemNo") = IIf(String.IsNullOrEmpty(hidItemPRNo.Value), 0, hidItemPRNo.Value)
+                    row("PRNO") = txtPRNo.Text
+                    row("ItemNo") = IIf(String.IsNullOrEmpty(txtPRItem.Text), 0, txtPRItem.Text)
+                    'row("PRNO") = hidPRNo.Value
+                    'row("ItemNo") = IIf(String.IsNullOrEmpty(hidItemPRNo.Value), 0, hidItemPRNo.Value)
                     dt.Rows.Add(row)
                 End If
             Next
@@ -561,10 +567,10 @@ Partial Public Class PurchasingEntry
                                                  txtReceiveBy.Text.Trim, txtPRNo.Text.Trim, txtPRDate.Text.Trim, ddlCompare.SelectedValue, pcgroub, subpcgroup, ddlDivisionRequest.SelectedValue, _
                                                  ddlDivisionFor.SelectedValue, ddlLocation.SelectedValue, String.Empty, String.Empty, Company, discount)
             For Each row As DataRow In dt.Rows
-                clsPurchaseLocal.InsertPurchaseOrderDetailed(nextPOID, nextRID, row("No"), row("ProductID"), row("TotalQty"), row("Unit"), _
-                                                             row("UnitCost"), row("Amount"), String.Empty, row("SProductName"), row("PackID"), _
-                                                             row("PriceNote"), row("PCGroup"), row("PCSubGroup"), row("assetID"), row("Discount"), _
-                                                             row("Amount") * priceafterdiscount)
+                clsPurchaseLocal.InsertPurchaseOrderDetailed(nextPOID, nextRID, row("No"), row("ProductID"), row("TotalQty"), row("Unit"),
+                                                             row("UnitCost"), row("Amount"), String.Empty, row("SProductName"), row("PackID"),
+                                                             row("PriceNote"), row("PCGroup"), row("PCSubGroup"), row("assetID"), row("Discount"),
+                                                             row("Amount") * priceafterdiscount, If(row("PRNO") IsNot DBNull.Value, row("PRNo"), ""), If(row("ItemNo") IsNot DBNull.Value, row("ItemNo"), 0))
                 If row("PRNO") IsNot DBNull.Value And Not String.IsNullOrEmpty(row("PRNO").ToString) Then
                     clsPurchaseLocal.UpdatePurchaseRequestDetail(nextPOID, row("NO"), row("PRNO"), row("ItemNo"))
                 End If
@@ -620,10 +626,10 @@ Partial Public Class PurchasingEntry
                                                  txtReceiveBy.Text.Trim, txtPRNo.Text.Trim, txtPRDate.Text.Trim, ddlCompare.SelectedValue, pcgroub, subpcgroup, ddlDivisionRequest.SelectedValue, _
                                                  ddlDivisionFor.SelectedValue, ddlLocation.SelectedValue, String.Empty, DateTime.Now.ToString("dd MMM yyyy"), Company, discount)
             For Each row As DataRow In dt.Rows
-                clsPurchaseLocal.InsertPurchaseOrderDetailed(nextPOID, nextRID, row("No"), row("ProductID"), row("TotalQty"), row("Unit"), _
-                                                             row("UnitCost"), row("Amount"), String.Empty, row("SProductName"), row("PackID"), _
-                                                             row("PriceNote"), row("PCGroup"), row("PCSubGroup"), row("assetID"), row("Discount"), _
-                                                             row("Amount") * priceafterdiscount)
+                clsPurchaseLocal.InsertPurchaseOrderDetailed(nextPOID, nextRID, row("No"), row("ProductID"), row("TotalQty"), row("Unit"),
+                                                             row("UnitCost"), row("Amount"), String.Empty, row("SProductName"), row("PackID"),
+                                                             row("PriceNote"), row("PCGroup"), row("PCSubGroup"), row("assetID"), row("Discount"),
+                                                             row("Amount") * priceafterdiscount, If(row("PRNO") IsNot DBNull.Value, row("PRNo"), ""), If(row("ItemNo") IsNot DBNull.Value, row("ItemNo"), 0))
                 If row("PRNO") IsNot DBNull.Value And Not String.IsNullOrEmpty(row("PRNO").ToString) Then
                     clsPurchaseLocal.UpdatePurchaseRequestDetail(nextPOID, row("NO"), row("PRNO"), row("ItemNo"))
                 End If
@@ -689,10 +695,10 @@ Partial Public Class PurchasingEntry
             clsPurchaseLocal.ClearPR(hidPOID.Value)
             'Insert Table Detailed Purchasing
             For Each row As DataRow In dt.Rows
-                clsPurchaseLocal.InsertPurchaseOrderDetailed(hidPOID.Value, hidRID.Value, row("No"), row("ProductID"), row("TotalQty"), row("Unit"), _
-                                                             row("UnitCost"), row("Amount"), String.Empty, row("SProductName"), row("PackID"), _
-                                                             row("PriceNote"), row("PCGroup"), row("PCSubGroup"), row("assetID"), row("Discount"), _
-                                                             row("Amount") * priceafterdiscount)
+                clsPurchaseLocal.InsertPurchaseOrderDetailed(hidPOID.Value, hidRID.Value, row("No"), row("ProductID"), row("TotalQty"), row("Unit"),
+                                                             row("UnitCost"), row("Amount"), String.Empty, row("SProductName"), row("PackID"),
+                                                             row("PriceNote"), row("PCGroup"), row("PCSubGroup"), row("assetID"), row("Discount"),
+                                                             row("Amount") * priceafterdiscount, If(row("PRNO") IsNot DBNull.Value, row("PRNo"), ""), If(row("ItemNo") IsNot DBNull.Value, row("ItemNo"), 0))
                 If row("PRNO") IsNot DBNull.Value And Not String.IsNullOrEmpty(row("PRNO").ToString) Then
                     clsPurchaseLocal.UpdatePurchaseRequestDetail(hidPOID.Value, row("NO"), row("PRNO"), row("ItemNo"))
                 End If
