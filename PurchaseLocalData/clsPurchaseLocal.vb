@@ -390,20 +390,20 @@ Public Class clsPurchaseLocal
         End Try
     End Sub
 
-    Private Sub myInsertPurchaseOrderDetailed(ByVal PurchaseID As Integer, ByVal RevisionID As Integer, ByVal No As Integer, ByVal ProductID As String, ByVal LotSupplier1 As String, ByVal LotSupplier2 As String, _
-                                              ByVal LotSupplier3 As String, ByVal LotSupplier4 As String, ByVal LotSupplier5 As String, ByVal Quantity1 As Double, ByVal Quantity2 As Double, ByVal Quantity3 As Double, _
-                                              ByVal Quantity4 As Double, ByVal Quantity5 As Double, ByVal TotalQty As Double, ByVal Unit As String, ByVal UnitCost As Double, ByVal Currency As String, ByVal Per As String, _
-                                              ByVal AmtQty As Double, ByVal Amount As Double, ByVal SProductId As String, ByVal SProductName As String, ByVal PackID As Integer, ByVal Packing As String, ByVal GPUnit As String, _
-                                              ByVal GTotalQty As Double, ByVal GPUnitCost As Double, ByVal GShow As Boolean, ByVal UnitCostBaht As Double, ByVal PriceNote As String, ByVal PCGroup As Integer, _
-                                              ByVal PCSubGroup As Integer, ByVal AssetID As String, ByVal discount As Double, ByVal SharingDiscount As Double)
+    Private Sub myInsertPurchaseOrderDetailed(ByVal PurchaseID As Integer, ByVal RevisionID As Integer, ByVal No As Integer, ByVal ProductID As String, ByVal LotSupplier1 As String, ByVal LotSupplier2 As String,
+                                              ByVal LotSupplier3 As String, ByVal LotSupplier4 As String, ByVal LotSupplier5 As String, ByVal Quantity1 As Double, ByVal Quantity2 As Double, ByVal Quantity3 As Double,
+                                              ByVal Quantity4 As Double, ByVal Quantity5 As Double, ByVal TotalQty As Double, ByVal Unit As String, ByVal UnitCost As Double, ByVal Currency As String, ByVal Per As String,
+                                              ByVal AmtQty As Double, ByVal Amount As Double, ByVal SProductId As String, ByVal SProductName As String, ByVal PackID As Integer, ByVal Packing As String, ByVal GPUnit As String,
+                                              ByVal GTotalQty As Double, ByVal GPUnitCost As Double, ByVal GShow As Boolean, ByVal UnitCostBaht As Double, ByVal PriceNote As String, ByVal PCGroup As Integer,
+                                              ByVal PCSubGroup As Integer, ByVal AssetID As String, ByVal discount As Double, ByVal SharingDiscount As Double, PRNo As String, PRItem As Integer)
         Try
-            Dim cSQL As String = "Insert into DetailedPurchasing (PurchaseID, RevisionID, No, ProductID, LotSupplier1, LotSupplier2, LotSupplier3, LotSupplier4, LotSupplier5 " & _
-                                 ", Quantity1, Quantity2, Quantity3, Quantity4, Quantity5, TotalQty, Unit, UnitCost, Currency, Per, AmtQty, Amount " & _
-                                 ", SProductID, SProductName, PackID, Packing, GPUnit, GTotalQty, GPUnitCost, GShow, UnitCostBaht, PriceNote " & _
-                                 ", PCGroup, PCSubGroup, AssetID,Discount, SharingDiscount)VALUES(@PurchaseID,@RevisionID,@No,@ProductID,@LotSupplier1,@LotSupplier2,@LotSupplier3,@LotSupplier4,@LotSupplier5 " & _
-                                 ", @Quantity1, @Quantity2, @Quantity3, @Quantity4, @Quantity5, @TotalQty, @Unit, @UnitCost, @Currency, @Per, @AmtQty, @Amount " & _
-                                 ", @SProductID, @SProductName, @PackID, @Packing, @GPUnit, @GTotalQty, @GPUnitCost, @GShow, @UnitCostBaht, @PriceNote " & _
-                                 ", @PCGroup, @PCSubGroup, @AssetID, @Discount, @SharingDiscount)"
+            Dim cSQL As String = "Insert into DetailedPurchasing (PurchaseID, RevisionID, No, ProductID, LotSupplier1, LotSupplier2, LotSupplier3, LotSupplier4, LotSupplier5 " &
+                                 ", Quantity1, Quantity2, Quantity3, Quantity4, Quantity5, TotalQty, Unit, UnitCost, Currency, Per, AmtQty, Amount " &
+                                 ", SProductID, SProductName, PackID, Packing, GPUnit, GTotalQty, GPUnitCost, GShow, UnitCostBaht, PriceNote " &
+                                 ", PCGroup, PCSubGroup, AssetID,Discount, SharingDiscount,PRNo,PRItem)VALUES(@PurchaseID,@RevisionID,@No,@ProductID,@LotSupplier1,@LotSupplier2,@LotSupplier3,@LotSupplier4,@LotSupplier5 " &
+                                 ", @Quantity1, @Quantity2, @Quantity3, @Quantity4, @Quantity5, @TotalQty, @Unit, @UnitCost, @Currency, @Per, @AmtQty, @Amount " &
+                                 ", @SProductID, @SProductName, @PackID, @Packing, @GPUnit, @GTotalQty, @GPUnitCost, @GShow, @UnitCostBaht, @PriceNote " &
+                                 ", @PCGroup, @PCSubGroup, @AssetID, @Discount, @SharingDiscount,@PRNo,@PRItem)"
             Dim cmd As SqlCommand
             If trn Is Nothing Then
                 cmd = New SqlCommand(cSQL, conn)
@@ -446,21 +446,23 @@ Public Class clsPurchaseLocal
             cmd.Parameters.AddWithValue("@AssetID", AssetID)
             cmd.Parameters.AddWithValue("@Discount", discount)
             cmd.Parameters.AddWithValue("@SharingDiscount", SharingDiscount)
+            cmd.Parameters.AddWithValue("@PRNo", PRNo)
+            cmd.Parameters.AddWithValue("@PRItem", PRItem)
             cmd.ExecuteNonQuery()
         Catch ex As Exception
             Throw ex
         End Try
     End Sub
 
-    Public Sub InsertPurchaseOrderDetailed(ByVal purchaseID As Integer, ByVal revisionId As Integer, ByVal no As Integer, ByVal productId As String, _
-                                           ByVal TotalQty As Double, ByVal unit As String, ByVal unitCost As Double, ByVal Amount As Double, _
-                                           ByVal sproductId As String, ByVal sproductName As String, ByVal packId As Integer, ByVal priceNote As String, _
-                                           ByVal pcgroup As Integer, ByVal pcsubgroup As Integer, ByVal assetId As String, ByVal discount As Double, _
-                                           ByVal SharingDiscount As Double)
+    Public Sub InsertPurchaseOrderDetailed(ByVal purchaseID As Integer, ByVal revisionId As Integer, ByVal no As Integer, ByVal productId As String,
+                                           ByVal TotalQty As Double, ByVal unit As String, ByVal unitCost As Double, ByVal Amount As Double,
+                                           ByVal sproductId As String, ByVal sproductName As String, ByVal packId As Integer, ByVal priceNote As String,
+                                           ByVal pcgroup As Integer, ByVal pcsubgroup As Integer, ByVal assetId As String, ByVal discount As Double,
+                                           ByVal SharingDiscount As Double, PRNo As String, PRItem As Integer)
         Try
-            myInsertPurchaseOrderDetailed(purchaseID, revisionId, no, productId, String.Empty, String.Empty, String.Empty, String.Empty, String.Empty, _
-                                           TotalQty, 0, 0, 0, 0, TotalQty, unit, unitCost, "Baht", 1, unitCost, Amount, sproductId, sproductName, packId, _
-                                          String.Empty, unit, TotalQty, unitCost, 0, unitCost, priceNote, pcgroup, pcsubgroup, assetId, discount, SharingDiscount)
+            myInsertPurchaseOrderDetailed(purchaseID, revisionId, no, productId, String.Empty, String.Empty, String.Empty, String.Empty, String.Empty,
+                                           TotalQty, 0, 0, 0, 0, TotalQty, unit, unitCost, "Baht", 1, unitCost, Amount, sproductId, sproductName, packId,
+                                          String.Empty, unit, TotalQty, unitCost, 0, unitCost, priceNote, pcgroup, pcsubgroup, assetId, discount, SharingDiscount, PRNo, PRItem)
         Catch ex As Exception
             Throw ex
         End Try
