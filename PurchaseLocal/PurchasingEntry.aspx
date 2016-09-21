@@ -118,9 +118,9 @@
                     </td>
                     <td align="right">
                         <asp:CheckBox ID="ChkCancelPO" runat="server" Text="Cancel P.O." />
-                        <asp:Button ID="btAcion" runat="server" class="FontMS8" Style="font-family: MS Sans Serif, Tahoma; font-size: xx-small; cursor: hand;" />
-                        <input type="reset" value=" Reset " name="btReset" class="FontMS8" style="font-family: MS Sans Serif, Tahoma; font-size: xx-small; cursor: hand;" />
-                        <asp:Button ID="btCancel" runat="server" class="FontMS8" Style="font-family: MS Sans Serif, Tahoma; font-size: xx-small; cursor: hand;"
+                        <asp:Button ID="btAcion" runat="server" class="FontMS8" Style="font-family:  Tahoma; font-size: 9pt; cursor: hand;" />
+                        <input type="reset" value=" Reset " name="btReset" class="FontMS8" style="font-family: Tahoma; font-size: 9pt; cursor: hand;" />
+                        <asp:Button ID="btCancel" runat="server" class="FontMS8" Style="font-family:Tahoma; font-size: 9pt; cursor: hand;"
                             Text="Cancel" />
                         &nbsp;
                     </td>

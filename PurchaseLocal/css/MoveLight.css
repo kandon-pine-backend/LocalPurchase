@@ -5,8 +5,8 @@
 .MOVERHIGHLIGHT
 {
 	background-color: #FCC5D7;
-	font-family: MS Sans Serif;
-	font-size: small;
+	font-family: Tahoma;
+	font-size: 9pt;
 	font-weight: bold;
 	border-bottom-width: thick;
 	cursor: pointer;
@@ -15,28 +15,28 @@
  <!
 -- INPUT
 {
-	font-family: MS Sans Serif;
-	font-size: small;
+	font-family: Tahoma;
+	font-size: 9pt;
 }
 SELECT
 {
-	font-family: MS Sans Serif;
-	font-size: small;
+	font-family: Tahoma;
+	font-size: 9pt;
 }
 TABLE
 {
-	font-family: MS Sans Serif;
-	font-size: small;
+	font-family: Tahoma;
+	font-size: 9pt;
 }
 BODY
 {
-	font-family: MS Sans Serif;
-	font-size: 8pt;
+	font-family: Tahoma;
+	font-size: 9pt;
 }
 TEXTAREA
 {
-	font-family: MS Sans Serif;
-	font-size: 8pt;
+	font-family: Tahoma;
+	font-size: 9pt;
 }
 TH
 {

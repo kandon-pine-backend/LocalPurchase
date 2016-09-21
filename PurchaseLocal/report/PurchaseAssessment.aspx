@@ -10,19 +10,19 @@
         <!
         -- INPUT
         {
-            font-family: MS Sans Serif;
-            font-size: 8pt;
-            cursor: hand;
+            font-family: Tahoma;
+            font-size: 9pt;
+            cursor: pointer;
         }
         TABLE
         {
-            font-family: MS Sans Serif;
-            font-size: 8pt;
+            font-family: Tahoma;
+            font-size: 9pt;
         }
         BODY
         {
-            font-family: MS Sans Serif;
-            font-size: 8pt;
+            font-family: Tahoma;
+            font-size: 9pt;
         }
         A
         {
@@ -62,7 +62,7 @@
     </script>
 
 </head>
-<basefont face="MS Sans Serif, Helvetica, sans-serif">
+<basefont face="Tahoma, Helvetica, sans-serif">
 <body topmargin="0" leftmargin="0" background="../images/Back2.jpg">
     <form id="form1" runat="server">
     <table border="0" width="100%" cellspacing="0" cellpadding="1">
@@ -71,10 +71,10 @@
                 <font color="#FFFF00"><em><big><big><strong>&nbsp;Purchasing Assessment&nbsp;</strong></big></big></em></font>
             </td>
             <td align="right">
-                <asp:Button ID="Prev" runat="server" Text="<-Prev" Style='cursor: hand; font-family: MS Sans Serif, Tahoma;
-                    font-size: xx-small' />
-                <asp:Button ID="btNext" runat="server" Text="Next->" Style='cursor: hand; font-family: MS Sans Serif, Tahoma;
-                    font-size: xx-small' />
+                <asp:Button ID="Prev" runat="server" Text="<-Prev" Style='cursor: hand; font-family: Tahoma;
+                    font-size: 9pt' />
+                <asp:Button ID="btNext" runat="server" Text="Next->" Style='cursor: hand; font-family: Tahoma;
+                    font-size: 9pt' />
                 <font color="#FFFF00">&nbsp;</font></td>
         </tr>
         <tr bgcolor="#808000">
@@ -88,8 +88,8 @@
                     <asp:ListItem Value="0">All</asp:ListItem>
                     <asp:ListItem Value="2">Not Pass KPI</asp:ListItem>
                 </asp:DropDownList>
-                <asp:Button ID="btNote" runat="server" Text="Note For Over Ordering" Style='cursor: hand;
-                    font-family: MS Sans Serif, Tahoma; font-size: xx-small' />
+                <asp:Button ID="btNote" runat="server" Text="Note For Over Ordering" Style='cursor: pointer;
+                    font-family: Tahoma; font-size: 9pt' />
             </td>
         </tr>
     </table>
@@ -107,8 +107,8 @@
                             <a href="ReportProblemOrderLate.aspx"> Problem Order KPI </a> |
         </b></font>
         <hr />
-        <table border="1" style="color: rgb(0,0,128)" width="100%" bordercolorlight="#E5E5E5"
-            bordercolordark="#B0D8FF" cellpadding="1" cellspacing="0" >
+        <table border="1" style="color: rgb(0,0,128);border-collapse:collapse" width="100%" bordercolorlight="#E5E5E5"
+            bordercolordark="#B0D8FF" cellpadding="1" cellspacing="0" ">
             <caption style="text-align: left; font-size: larger; color: Blue">
                 <strong>Record PR For Spare part<br />
                     (Ordering within 3 days) </strong>
@@ -299,7 +299,7 @@
         </table>
         
         <hr />
-        <table border="1" style="color: rgb(0,0,128)" width="100%" bordercolorlight="#E5E5E5"
+        <table border="1" style="color: rgb(0,0,128);border-collapse:collapse" width="100%" bordercolorlight="#E5E5E5"
             bordercolordark="#B0D8FF" cellpadding="1" cellspacing="0">
             <caption style="text-align: left; font-size: larger; color: Blue">
                 <strong>Record PR For Accessory<br />
@@ -490,7 +490,7 @@
         </table>
         
         <hr />
-          <table border="1" style="color: rgb(0,0,128)" width="100%" bordercolorlight="#E5E5E5"
+          <table border="1" style="color: rgb(0,0,128);border-collapse:collapse;" width="100%" bordercolorlight="#E5E5E5"
             bordercolordark="#B0D8FF" cellpadding="1" cellspacing="0">
             <caption style="text-align: left; font-size: larger; color: Blue">
                 <strong>Record PR For Confirm Supplier<br />

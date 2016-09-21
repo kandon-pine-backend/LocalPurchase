@@ -10,19 +10,19 @@
         <!
         -- INPUT
         {
-            font-family: MS Sans Serif;
-            font-size: 8pt;
-            cursor: hand;
+            font-family: Tahoma;
+            font-size: 9pt;
+            cursor: pointer;
         }
         TABLE
         {
-            font-family: MS Sans Serif;
-            font-size: 8pt;
+           font-family: Tahoma;
+            font-size: 9pt;
         }
         BODY
         {
-            font-family: MS Sans Serif;
-            font-size: 8pt;
+            font-family: Tahoma;
+            font-size: 9pt;
         }
         A
         {
@@ -34,7 +34,7 @@
         }
         -- ></style>
 </head>
-<basefont face="MS Sans Serif, Helvetica, sans-serif">
+<basefont face="Tahoma">
 <body topmargin="0" leftmargin="0" background="images/Back2.jpg">
     <form id="form1" runat="server">
     <table border="0" width="100%" cellspacing="0" cellpadding="1">
@@ -43,14 +43,14 @@
                 <font color="#FFFF00"><em><big><big><strong>&nbsp;Purchasing&nbsp;</strong></big></big></em></font>
             </td>
             <td align="right">
-                <asp:Button ID="Prev" runat="server" Text="<-Prev" Style='cursor: hand; font-family: MS Sans Serif, Tahoma;
-                    font-size: xx-small' Visible="False" />
-                <asp:Button ID="btNext" runat="server" Text="Next->" Style='cursor: hand; font-family: MS Sans Serif, Tahoma;
-                    font-size: xx-small' Visible="False" />
+                <asp:Button ID="Prev" runat="server" Text="<-Prev" Style='cursor: hand; font-family: Tahoma;
+                    font-size: 9pt' Visible="False" />
+                <asp:Button ID="btNext" runat="server" Text="Next->" Style='cursor: hand; font-family:Tahoma;
+                    font-size: 9pt' Visible="False" />
                 <font color="#FFFF00">Search Supplier Name : </font>
                 <asp:TextBox ID="txtSupplier" runat="server"></asp:TextBox>
-                <asp:Button ID="btFind" runat="server" Text=" Find " Style="font-family: MS Sans Serif, Tahoma;
-                    font-size: xx-small" />
+                <asp:Button ID="btFind" runat="server" Text=" Find " Style="font-family: Tahoma;
+                    font-size: 9pt" />
             </td>
         </tr>
         <tr bgcolor="#808000">

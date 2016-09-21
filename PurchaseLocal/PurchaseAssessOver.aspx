@@ -6,22 +6,11 @@
 <head runat="server">
     <title>Purchasing Assessment Over With 7 Days</title>
     <style>
-        <!
-        -- INPUT
-        {
-            font-family: MS Sans Serif;
-            font-size: 8pt;
-            cursor: hand;
-        }
-        TABLE
-        {
-            font-family: MS Sans Serif;
-            font-size: 8pt;
-        }
+       
         BODY
         {
-            font-family: MS Sans Serif;
-            font-size: 8pt;
+            font-family: Tahoma;
+            font-size: 9pt;
         }
         A
         {
@@ -43,7 +32,7 @@
         {
             background-color: #C0DBBB;
         }
-        -- ></style>
+       </style>
 </head>
 <body>
     <form id="form1" runat="server">
@@ -53,10 +42,8 @@
                 <font color="#FFFF00"><em><big><big><strong>&nbsp;Purchasing Assessment&nbsp;</strong></big></big></em></font>
             </td>
             <td align="right">
-                <asp:Button ID="btPrev" runat="server" Text=" <- Prev " Style="font-family: MS Sans Serif, Tahoma;
-                    font-size: xx-small" />
-                <asp:Button ID="btNext" runat="server" Text=" Next -> " Style="font-family: MS Sans Serif, Tahoma;
-                    font-size: xx-small" />
+                <asp:Button ID="btPrev" runat="server" Text=" <- Prev " />
+                <asp:Button ID="btNext" runat="server" Text=" Next -> "  />
             </td>
         </tr>
         <tr bgcolor="#808000">
@@ -66,12 +53,9 @@
                 </font>
             </td>
             <td align="right">
-                <asp:Button ID="btSave" runat="server" Text=" Save " Style="font-family: MS Sans Serif, Tahoma;
-                    font-size: xx-small" />
-                <input id="Reset1" type="reset" value="reset" style="font-family: MS Sans Serif, Tahoma;
-                    font-size: xx-small" />
-                <input id="btCancel" type="button" value="cancel" style="font-family: MS Sans Serif, Tahoma;
-                    font-size: xx-small; height: 21px;" onclick="window.location='Report/PurchaseAssessment.aspx?QMon=<%=Session("Month") %>&QYear=<%=Session("Year") %>'" />
+                <asp:Button ID="btSave" runat="server" Text=" Save "  />
+                <input id="Reset1" type="reset" value="reset"  />
+                <input id="btCancel" type="button" value="cancel" onclick="window.location='Report/PurchaseAssessment.aspx?QMon=<%=Session("Month") %>&QYear=<%=Session("Year") %>'" />
             </td>
         </tr>
     </table>

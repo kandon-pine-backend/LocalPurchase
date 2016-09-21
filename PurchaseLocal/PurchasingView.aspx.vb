@@ -131,8 +131,8 @@ Partial Public Class PurchasingView
                 If row("isReceipt") IsNot DBNull.Value Then _isReceipt = row("isReceipt") Else _isReceipt = False
                
             Next
-            litBtPostTransfer.Text = "<input type='button' value='Post Transfer' style='font-family: MS Sans Serif, Tahoma; font-size: xx-small; cursor: hand;' " & _
-                                     " onclick=" & Chr(34) & "window.open('http://" & clsWebUtility.getRootURL & "/index.asp?main=aspnet/Schedule/Request/DeliveryJobDestination.aspx?JobType=15&DestinationType=5&DocID=" & hidPOID.Value & "' " & _
+            litBtPostTransfer.Text = "<input type='button' value='Post Transfer' style='font-family: Tahoma; font-size: 9pt; cursor: hand;' " &
+                                     " onclick=" & Chr(34) & "window.open('http://" & clsWebUtility.getRootURL & "/index.asp?main=aspnet/Schedule/Request/DeliveryJobDestination.aspx?JobType=15&DestinationType=5&DocID=" & hidPOID.Value & "' " &
                                      " ,'', 'menubar=yes, scrollbars=yes, top=0, left=0, height=728, width=1024' )" & Chr(34) & " />"
             LoadDefualtGrid()
             BindingTablePurchasingDueDate()

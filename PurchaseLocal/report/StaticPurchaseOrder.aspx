@@ -13,22 +13,11 @@
 
     <link href="../css/popup.css" rel="stylesheet" type="text/css" />
     <style>
-        <!
-        -- INPUT
-        {
-            font-family: MS Sans Serif;
-            font-size: 8pt;
-            cursor: hand;
-        }
-        TABLE
-        {
-            font-family: MS Sans Serif;
-            font-size: 8pt;
-        }
+       
         BODY
         {
-            font-family: MS Sans Serif;
-            font-size: 8pt;
+            font-family: Tahoma;
+            font-size: 9pt;
         }
         A
         {
@@ -50,7 +39,7 @@
         {
             background-color: #C0DBBB;
         }
-        -- ></style>
+        </style>
 </head>
 <basefont face="MS Sans Serif, Helvetica, sans-serif">
 <body topmargin="0" leftmargin="0" background="../images/Back2.jpg">
@@ -61,14 +50,14 @@
                 <font color="#FFFF00"><em><big><big><strong>&nbsp;Statistic PurchaseOrder&nbsp;</strong></big></big></em></font>
             </td>
             <td align="right">
-                <asp:Button ID="Prev" runat="server" Text="<-Prev" Style='cursor: hand; font-family: MS Sans Serif, Tahoma;
-                    font-size: xx-small' />
-                <asp:Button ID="btNext" runat="server" Text="Next->" Style='cursor: hand; font-family: MS Sans Serif, Tahoma;
-                    font-size: xx-small' />
+                <asp:Button ID="Prev" runat="server" Text="<-Prev" Style='cursor: hand; font-family:  Tahoma;
+                    font-size: 9pt' />
+                <asp:Button ID="btNext" runat="server" Text="Next->" Style='cursor: hand; font-family:  Tahoma;
+                    font-size: 9pt' />
                 <font color="#FFFF00">Search Supplier Name : </font>
                 <asp:TextBox ID="txtSupplier" runat="server"></asp:TextBox>
-                <asp:Button ID="btFind" runat="server" Text=" Find " Style="font-family: MS Sans Serif, Tahoma;
-                    font-size: xx-small" />
+                <asp:Button ID="btFind" runat="server" Text=" Find " Style="font-family:  Tahoma;
+                    font-size: 9pt" />
             </td>
         </tr>
         <tr bgcolor="#808000">

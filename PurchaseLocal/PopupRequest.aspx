@@ -8,7 +8,7 @@
     <style type="text/css">
         TABLE
         {
-            font-family: MS Sans Serif;
+            font-family: Tahoma;
             font-size: small;
         }
         TH

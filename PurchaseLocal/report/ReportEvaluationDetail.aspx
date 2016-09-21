@@ -6,22 +6,12 @@
 <head runat="server">
     <title>Evaluation Supplier Detail</title>
     <style>
-        <!
-        -- INPUT
-        {
-            font-family: MS Sans Serif;
-            font-size: 8pt;
-            cursor: hand;
-        }
-        TABLE
-        {
-            font-family: MS Sans Serif;
-            font-size: 8pt;
-        }
+        <!--
+       
         BODY
         {
-            font-family: MS Sans Serif;
-            font-size: 8pt;
+            font-family: Tahoma;
+            font-size: 9pt;
         }
         A
         {
@@ -45,7 +35,7 @@
         }
         -- ></style>
 </head>
-<basefont face="MS Sans Serif, Helvetica, sans-serif">
+<basefont face="Tahoma, Helvetica, sans-serif">
 <body topmargin="0" leftmargin="0" background="../images/Back2.jpg">
     <form id="form1" runat="server">
     <table border="0" width="100%" cellspacing="0" cellpadding="1">

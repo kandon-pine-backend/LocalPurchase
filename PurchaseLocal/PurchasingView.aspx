@@ -52,7 +52,7 @@
     </script>
 
 </head>
-<basefont face="MS Sans Serif, Helvetica, sans-serif" size="2">
+<basefont face="Tahoma" size="2">
 <body topmargin="0" leftmargin="0" background="images/Back2.jpg">
     <form id="form1" runat="server">
     <table border="0" bgcolor="#800000" width="100%" cellspacing="1">
@@ -63,28 +63,28 @@
             <td style="text-align: right;">
                 <%If InStr(Session("Division"), "IT") Or InStr(Session("Division"), "MM") Or Session("UserName") = "Patthawadee Suanyim" Then%>
                 <input id="btnPending" class="ACTION_BUTTON" onclick="window.location.href='PurchasingPending.aspx'"
-                    type="button" value="Pending" style="font-family: MS Sans Serif, Tahoma; font-size: xx-small;
+                    type="button" value="Pending" style="font-family:  Tahoma; font-size: 9pt;
                     cursor: hand;" />
                 <%End If%>
                 &nbsp;<input id="btnList" class="ACTION_BUTTON" onclick="window.location.href='PurchasingList.aspx'"
-                    type="button" value="List" style="font-family: MS Sans Serif, Tahoma; font-size: xx-small;
+                    type="button" value="List" style="font-family:  Tahoma; font-size: 9pt;
                     cursor: hand;" />
                 <%If hidApprovedStatus.Value = "1" Then%>
-                <input type="button" value="Preview" style="font-family: MS Sans Serif, Tahoma; font-size: xx-small;
+                <input type="button" value="Preview" style="font-family:  Tahoma; font-size: 9pt;
                     cursor: hand;" name="btMode" class="BUTTON" onclick="window.open('report/PurchasingPreview.aspx?PurchaseID=<%=hidPOID.value %>&RevisionID=<%=hidRID.value %>', 'DisplayWindow', 'menubar=yes, scrollbars=yes, top=0, left=0, height=728, width=1024' )" />
                 <%End If%>
                 <font color="#00FFFF">P.O. ID:</font> &nbsp;<asp:TextBox ID="txtPurchse" runat="server"
                     Width="100px"></asp:TextBox>
-                &nbsp;<asp:Button ID="btnFind" runat="server" CssClass="ACTION_BUTTON" Style="font-family: MS Sans Serif, Tahoma;
-                    font-size: xx-small; cursor: hand;" Text="Find" />
+                &nbsp;<asp:Button ID="btnFind" runat="server" CssClass="ACTION_BUTTON" Style="font-family:  Tahoma;
+                    font-size: 9pt; cursor: hand;" Text="Find" />
                 &nbsp;<asp:Button ID="btnFirstPrev" runat="server" CssClass="ACTION_BUTTON" Text="&lt;&lt;"
-                    Style="font-family: MS Sans Serif, Tahoma; font-size: xx-small; cursor: hand;" />
-                &nbsp;<asp:Button ID="Prev" runat="server" CssClass="ACTION_BUTTON" Style="font-family: MS Sans Serif, Tahoma;
-                    font-size: xx-small; cursor: hand;" Text="&lt;" />
-                &nbsp;<asp:Button ID="btnNext" runat="server" CssClass="ACTION_BUTTON" Style="font-family: MS Sans Serif, Tahoma;
-                    font-size: xx-small; cursor: hand;" Text="&gt;" />
-                &nbsp;<asp:Button ID="btnEndNext" runat="server" CssClass="ACTION_BUTTON" Style="font-family: MS Sans Serif, Tahoma;
-                    font-size: xx-small; cursor: hand;" Text="&gt;&gt;" />
+                    Style="font-family:  Tahoma; font-size: 9pt; cursor: hand;" />
+                &nbsp;<asp:Button ID="Prev" runat="server" CssClass="ACTION_BUTTON" Style="font-family:  Tahoma;
+                    font-size: 9pt; cursor: hand;" Text="&lt;" />
+                &nbsp;<asp:Button ID="btnNext" runat="server" CssClass="ACTION_BUTTON" Style="font-family:  Tahoma;
+                    font-size: 9pt; cursor: hand;" Text="&gt;" />
+                &nbsp;<asp:Button ID="btnEndNext" runat="server" CssClass="ACTION_BUTTON" Style="font-family:  Tahoma;
+                    font-size: 9pt; cursor: hand;" Text="&gt;&gt;" />
             </td>
         </tr>
         <tr>
@@ -93,21 +93,21 @@
             </td>
             <td align="right" bgcolor="#808000">
                 <%If (CBool(hidCancelPO.Value) = False And (InStr(Session("Division"), "PL") > 0 Or InStr(Session("Division"), "IT") > 0)) And hidApprovedStatus.Value = "1" Then%>
-                <input type="button" value="Post Request" style="font-family: MS Sans Serif, Tahoma;font-size: xx-small; cursor: hand;" onclick="window.open('<%=PurchaseLocal.DBConnection.PostRequest %>?JobType=16&DocID=<%=hidPOID.value %>','', 'menubar=yes, scrollbars=yes, top=0, left=0, height=728, width=1024' )" />
+                <input type="button" value="Post Request" style="font-family:  Tahoma;font-size: 9pt; cursor: pointer;" onclick="window.open('<%=PurchaseLocal.DBConnection.PostRequest %>?JobType=16&DocID=<%=hidPOID.value %>','', 'menubar=yes, scrollbars=yes, top=0, left=0, height=728, width=1024' )" />
                 <asp:Literal ID="litBtPostTransfer" runat="server"></asp:Literal>                
                 <%End If%>
-                <asp:Button ID="btnAdd" runat="server" Text=" Add " CssClass="button" Style="font-family: MS Sans Serif, Tahoma;
-                    font-size: xx-small; cursor: hand;" />
-                <input type="button" value="Add from P/R" name="btAddPR" style="font-family: MS Sans Serif, Tahoma;
-                    font-size: xx-small; cursor: hand;" class="BUTTON" onclick="window.location.href='PurchasingSelectPR.aspx?btMode=Add from P/R'" />
-                <asp:Button ID="btEdit" runat="server" Text=" Edit " CssClass="button" Style="font-family: MS Sans Serif, Tahoma;
-                    font-size: xx-small; cursor: hand;" />
+                <asp:Button ID="btnAdd" runat="server" Text=" Add " CssClass="button" Style="font-family:  Tahoma;
+                    font-size: 9pt; cursor: hand;" />
+                <input type="button" value="Add from P/R" name="btAddPR" style="font-family:  Tahoma;
+                    font-size: 9pt; cursor: hand;" class="BUTTON" onclick="window.location.href='PurchasingSelectPR.aspx?btMode=Add from P/R'" />
+                <asp:Button ID="btEdit" runat="server" Text=" Edit " CssClass="button" Style="font-family:  Tahoma;
+                    font-size: 9pt; cursor: hand;" />
                 <%If (CBool(hidCancelPO.Value) = False And CBool(hidUpdate.Value) = False) And (hidApprovedStatus.Value = "0" Or String.IsNullOrEmpty(hidApprovedStatus.Value)) Then%>
-                <input type="button" value="Insert P/R" name="btInsertPR" style="font-family: MS Sans Serif, Tahoma;
-                    font-size: xx-small; cursor: hand;" class="BUTTON" onclick="window.location.href='PurchasingSelectPR.aspx?btMode=Insert P/R&POID=<%=hidPOID.value %>&RID=<%=hidRID.value %>'" />
+                <input type="button" value="Insert P/R" name="btInsertPR" style="font-family:  Tahoma;
+                    font-size: 9pt; cursor: hand;" class="BUTTON" onclick="window.location.href='PurchasingSelectPR.aspx?btMode=Insert P/R&POID=<%=hidPOID.value %>&RID=<%=hidRID.value %>'" />
                 <%End If%>
-                <asp:Button ID="btDel" runat="server" Text=" Delete " Style="font-family: MS Sans Serif, Tahoma;
-                    font-size: xx-small; cursor: hand;" CssClass="button" ForeColor="Red" />
+                <asp:Button ID="btDel" runat="server" Text=" Delete " Style="font-family:  Tahoma;
+                    font-size: 9pt; cursor: hand;" CssClass="button" ForeColor="Red" />
             </td>
         </tr>
     </table>
@@ -123,27 +123,27 @@
                 </td>
                 <td align="right">
                     <asp:Button ID="btApprove" runat="server" CssClass="ACTION_BUTTON" Text="Approve"
-                        ForeColor="green" Style="font-family: MS Sans Serif, Tahoma; font-size: xx-small;
+                        ForeColor="green" Style="font-family:  Tahoma; font-size: 9pt;
                         cursor: hand;" />
                     <asp:Button ID="btReApprove" runat="server" CssClass="ACTION_BUTTON" Text="Re-Approve"
-                        ForeColor="red" Style="font-family: MS Sans Serif, Tahoma; font-size: xx-small;
+                        ForeColor="red" Style="font-family:  Tahoma; font-size: 9pt;
                         cursor: hand;" />
                     <asp:Button ID="btNeedCorrect" runat="server" CssClass="ACTION_BUTTON" Text="Need Correct"
-                        ForeColor="orange" Style="font-family: MS Sans Serif, Tahoma; font-size: xx-small;
+                        ForeColor="orange" Style="font-family:  Tahoma; font-size: 9pt;
                         cursor: hand;" />
                     <asp:Button ID="btNotApprove" runat="server" CssClass="ACTION_BUTTON" Text="Reject"
-                        ForeColor="Red" Style="font-family: MS Sans Serif, Tahoma; font-size: xx-small;
+                        ForeColor="Red" Style="font-family:  Tahoma; font-size: 9pt;
                         cursor: hand;" />
                     &nbsp;
                     <asp:Button ID="btReceive" runat="server" CssClass="ACTION_BUTTON" Text=" Receive "
-                        ForeColor="GREEN" Style="font-family: MS Sans Serif, Tahoma; font-size: xx-small;
+                        ForeColor="GREEN" Style="font-family:  Tahoma; font-size: 9pt;
                         cursor: hand;" Visible="false" />
                     &nbsp;
                     <asp:Button ID="btRollback" runat="server" CssClass="ACTION_BUTTON" Text="Rollback"
-                        ForeColor="Red" Style="font-family: MS Sans Serif, Tahoma; font-size: xx-small;
+                        ForeColor="Red" Style="font-family:  Tahoma; font-size: 9pt;
                         cursor: hand;" Visible="false" />
-                    <asp:Button ID="btReviece" runat="server" class="FontMS8" Style="font-family: MS Sans Serif, Tahoma;
-                        font-size: xx-small; cursor: hand;" Text="Revise" ForeColor="Red" />
+                    <asp:Button ID="btReviece" runat="server" class="FontMS8" Style="font-family:  Tahoma;
+                        font-size: 9pt; cursor: hand;" Text="Revise" ForeColor="Red" />
                     <%If CBool(hidCancelPO.Value) = True Then%>
                     <font face='Wingdings' size='4pt'>&thorn;</font>
                     <%Else%>

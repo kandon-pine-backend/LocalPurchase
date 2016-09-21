@@ -7,22 +7,10 @@
 <head runat="server">
     <title>Report Problem Order Late</title>
     <style>
-        <!
-        -- INPUT
-        {
-            font-family: MS Sans Serif;
-            font-size: 8pt;
-            cursor: hand;
-        }
-        TABLE
-        {
-            font-family: MS Sans Serif;
-            font-size: 8pt;
-        }
         BODY
         {
-            font-family: MS Sans Serif;
-            font-size: 8pt;
+            font-family: Tahoma;
+            font-size: 9pt;
         }
         A
         {
@@ -44,7 +32,7 @@
         {
             background-color: #C0DBBB;
         }
-        -- ></style>
+       </style>
 </head>
 <body topmargin="0" leftmargin="0" background="../images/Back2.jpg">
     <form id="form1" runat="server">
@@ -54,10 +42,10 @@
                 <font color="#FFFF00"><em><big><big><strong>&nbsp;Report Problem Order Late&nbsp;</strong></big></big></em></font>
             </td>
             <td align="right">
-                <asp:Button ID="Prev" runat="server" Text="<-Prev" Style='cursor: hand; font-family: MS Sans Serif, Tahoma;
-                    font-size: xx-small' />
-                <asp:Button ID="btNext" runat="server" Text="Next->" Style='cursor: hand; font-family: MS Sans Serif, Tahoma;
-                    font-size: xx-small' />
+                <asp:Button ID="Prev" runat="server" Text="<-Prev" Style='cursor: hand; font-family: Tahoma;
+                    font-size: 9pt' />
+                <asp:Button ID="btNext" runat="server" Text="Next->" Style='cursor: hand; font-family: Tahoma;
+                    font-size: 9pt' />
                 <font color="#FFFF00">&nbsp;</font>
             </td>
         </tr>
