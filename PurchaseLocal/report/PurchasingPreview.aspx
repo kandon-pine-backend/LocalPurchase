@@ -265,16 +265,7 @@
                                 <td colspan="2" nowrap valign="top" style="text-align: center" rowspan='2'>
                                     <table border="0" cellspacing="0" cellpadding="0" class="FontMSC Table_Coditional">
                                         <%If pageCurrent = pageEnd Then%>
-                                        <tr>
-                                            <td align="right" nowrap>
-                                                <b>Total Price :&nbsp;</b>
-                                            </td>
-                                            <td align="right" nowrap>
-                                                <b>
-                                                    <%=FormatNumber(rsPurchasing("TotalPrice"), 2) & " " & cCurrency%></b>
-                                            </td>
-                                        </tr>
-                                        <tr>
+                                         <tr>
                                             <td align="right" nowrap>
                                                 <b>Discount :&nbsp;</b>
                                             </td>
@@ -283,6 +274,15 @@
                                                     <%=FormatNumber(rsPurchasing("TotalDiscount"), 2) & " " & cCurrency%></b>
                                             </td>
                                         </tr>
+                                        <tr>
+                                            <td align="right" nowrap>
+                                                <b>Total Price :&nbsp;</b>
+                                            </td>
+                                            <td align="right" nowrap>
+                                                <b>
+                                                    <%=FormatNumber(rsPurchasing("TotalPrice") - rsPurchasing("TotalDiscount"), 2) & " " & cCurrency%></b>
+                                            </td>
+                                        </tr>                                       
                                         <tr>
                                             <td align="right" nowrap style="border-bottom: thin solid">
                                                 <b>Vat
