@@ -98,7 +98,7 @@ Public Class clsReport
                 cSQL &= " AND P.ProductName LIKE '" & ProductName & "' "
             End If
 
-            cSQL &= " AND substring(P.ProductGroupID,7,1) = '-' AND (PO.CancelPO = 0 AND ( PO.ApprovedStaus = 1 OR PO.ApprovedStaus = 0)) "
+            cSQL &= " AND SUBSTRING(ISNULL(P.ProductGroupID, P.ProductID), 7, 1) = '-' AND (PO.CancelPO = 0 AND ( PO.ApprovedStaus = 1 OR PO.ApprovedStaus = 0)) "
             cSQL &= "  ) TEMP GROUP BY GroupID,GroupName,SubGroup,ProductName,[Month] ORDER BY GroupID,SubGroup "
 
             Dim adapter As New SqlDataAdapter(cSQL, conn)
