@@ -46,19 +46,19 @@ Public Class clsReport
     Public Function LoadDataReportPurchaseGroup(ByVal SearchBy As String, ByVal FromDate As String, ByVal ToDate As String, ByVal SortBy As String) As DataTable
         Try
             Dim ds As New DataSet
-            Dim cSQL As String = "SELECT DISTINCT S.SupplierID,S.SupplierName,PG.GroupID ,PG.GroupName ,P.ProductID ,substring(P.ProductID,8,10) SubGroup ,DP.SProductName,ISNULL(Sum(DP.TotalQty),0) SUMARY,PO.PurchaseOfficer " & _
-                                 ",PO.PurchaseID,PO.InsuranceCompany [For],PO.ForDivision,ISNULL(Sum(DP.Amount),0) Amount,DP.Unit  " & _
-                                 "FROM " & _
-                                 "Products P " & _
-                                 "INNER JOIN ProductsGroup PG " & _
-                                 "ON substring(P.ProductID,1,6) = PG.GroupID " & _
-                                 "LEFT JOIN DetailedPurchasing DP ON P.ProductID = DP.ProductID " & _
-                                 "INNER JOIN(SELECT purchaseID,Max(RevisionID) RID from Purchasing " & _
-                                 "GROUP BY PurchaseID ) TEMP ON DP.PurchaseID = TEMP.PurchaseID AND DP.RevisionID = TEMP.RID " & _
-                                 "INNER JOIN Purchasing PO ON PO.PurchaseID = DP.PurchaseID AND PO.RevisionID = TEMP.RID " & _
-                                 "LEFT JOIN Supplier S ON PO.SupplierID = S.SupplierID " & _
-                                 "WHERE PO." & SearchBy & " BETWEEN '" & FromDate & "' AND '" & ToDate & "' AND substring(P.ProductID,7,1) = '-'  AND (PO.CancelPO = 0 AND ( PO.ApprovedStaus = 1 OR PO.ApprovedStaus = 0)) " & _
-                                 "GROUP by  S.SupplierID,S.SupplierName,PG.GroupID ,PG.GroupName ,P.ProductID ,DP.SProductName,PO.PurchaseOfficer " & _
+            Dim cSQL As String = "SELECT DISTINCT S.SupplierID,S.SupplierName,PG.GroupID ,PG.GroupName ,P.ProductID ,substring(P.ProductID,8,10) SubGroup ,DP.SProductName,ISNULL(Sum(DP.TotalQty),0) SUMARY,PO.PurchaseOfficer " &
+                                 ",PO.PurchaseID,PO.InsuranceCompany [For],PO.ForDivision,ISNULL(Sum(DP.Amount),0) Amount,DP.Unit  " &
+                                 "FROM " &
+                                 "Products P " &
+                                 "INNER JOIN ProductsGroup PG " &
+                                 "ON SUBSTRING(ISNULL(P.ProductGroupID,P.ProductID), 1, 6) = PG.GroupID " &
+                                 "LEFT JOIN DetailedPurchasing DP ON P.ProductID = DP.ProductID " &
+                                 "INNER JOIN(SELECT purchaseID,Max(RevisionID) RID from Purchasing " &
+                                 "GROUP BY PurchaseID ) TEMP ON DP.PurchaseID = TEMP.PurchaseID AND DP.RevisionID = TEMP.RID " &
+                                 "INNER JOIN Purchasing PO ON PO.PurchaseID = DP.PurchaseID AND PO.RevisionID = TEMP.RID " &
+                                 "LEFT JOIN Supplier S ON PO.SupplierID = S.SupplierID " &
+                                 "WHERE PO." & SearchBy & " BETWEEN '" & FromDate & "' AND '" & ToDate & "' AND substring(P.ProductID,7,1) = '-'  AND (PO.CancelPO = 0 AND ( PO.ApprovedStaus = 1 OR PO.ApprovedStaus = 0)) " &
+                                 "GROUP by  S.SupplierID,S.SupplierName,PG.GroupID ,PG.GroupName ,P.ProductID ,DP.SProductName,PO.PurchaseOfficer " &
                                  ",PO.PurchaseID,PO.InsuranceCompany,PO.ForDivision,DP.Unit  "
             Select Case SortBy
                 Case "PurchaseID"
@@ -82,14 +82,14 @@ Public Class clsReport
                                                       ByVal Year As String, ByVal GroupID As String) As DataTable
         Try
             Dim ds As New DataSet
-            Dim cSQL As String = "SELECT GroupID,GroupName,SubGroup,ProductName,sum(SUMARY) SUMARY,sum(Amount) Amount,[Month] " & _
-                                 "FROM ( SELECT PG.GroupID,PG.GroupName,substring(P.ProductID,8,10) SubGroup,P.ProductName " & _
-                                 ",isnull(DP.TotalQty,0) SUMARY,isnull(DP.Amount,0) Amount,month(" & SearchBy & ") Month " & _
-                                 "FROM Products P INNER JOIN ProductsGroup PG ON substring(P.ProductID,1,6) = PG.GroupID " & _
-                                 "LEFT JOIN DetailedPurchasing DP ON P.ProductID = DP.ProductID INNER JOIN Purchasing PO " & _
-                                 "ON PO.PurchaseID = DP.PurchaseID AND PO.RevisionID = DP.RevisionID " & _
-                                 " INNER JOIN (SELECT PurchaseID,max(RevisionID) RevisionID " & _
-                                 " FROM Purchasing GROUP BY PurchaseID) T ON PO.PurchaseID = T.PurchaseID AND PO.RevisionID = T.RevisionID " & _
+            Dim cSQL As String = "SELECT GroupID,GroupName,SubGroup,ProductName,sum(SUMARY) SUMARY,sum(Amount) Amount,[Month] " &
+                                 "FROM ( SELECT PG.GroupID,PG.GroupName,substring(P.ProductID,8,10) SubGroup,P.ProductName " &
+                                 ",isnull(DP.TotalQty,0) SUMARY,isnull(DP.Amount,0) Amount,month(" & SearchBy & ") Month " &
+                                 "FROM Products P INNER JOIN ProductsGroup PG ON SUBSTRING(ISNULL(P.ProductGroupID,P.ProductID), 1, 6) = PG.GroupID " &
+                                 "LEFT JOIN DetailedPurchasing DP ON P.ProductID = DP.ProductID INNER JOIN Purchasing PO " &
+                                 "ON PO.PurchaseID = DP.PurchaseID AND PO.RevisionID = DP.RevisionID " &
+                                 " INNER JOIN (SELECT PurchaseID,max(RevisionID) RevisionID " &
+                                 " FROM Purchasing GROUP BY PurchaseID) T ON PO.PurchaseID = T.PurchaseID AND PO.RevisionID = T.RevisionID " &
                                  "WHERE year(PO." & SearchBy & ") = " & Year & " AND GroupID IN ( " & GroupID & " ) "
 
             If Not String.IsNullOrEmpty(ProductID) Then
@@ -98,7 +98,7 @@ Public Class clsReport
                 cSQL &= " AND P.ProductName LIKE '" & ProductName & "' "
             End If
 
-            cSQL &= " AND substring(P.ProductID,7,1) = '-' AND (PO.CancelPO = 0 AND ( PO.ApprovedStaus = 1 OR PO.ApprovedStaus = 0)) "
+            cSQL &= " AND substring(P.ProductGroupID,7,1) = '-' AND (PO.CancelPO = 0 AND ( PO.ApprovedStaus = 1 OR PO.ApprovedStaus = 0)) "
             cSQL &= "  ) TEMP GROUP BY GroupID,GroupName,SubGroup,ProductName,[Month] ORDER BY GroupID,SubGroup "
 
             Dim adapter As New SqlDataAdapter(cSQL, conn)
