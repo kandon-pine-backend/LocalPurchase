@@ -116,98 +116,6 @@
     <Content Include="images\postextb.jpg" />
     <Content Include="images\Search-icon.gif" />
     <Content Include="images\_ico_add.gif" />
-    <Content Include="jquery.jqGrid-4.4.0\js\Changes.txt" />
-    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-ar.js" />
-    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-bg.js" />
-    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-bg1251.js" />
-    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-cat.js" />
-    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-cn.js" />
-    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-cs.js" />
-    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-da.js" />
-    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-de.js" />
-    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-dk.js" />
-    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-el.js" />
-    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-en.js" />
-    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-es.js" />
-    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-fa.js" />
-    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-fi.js" />
-    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-fr.js" />
-    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-gl.js" />
-    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-he.js" />
-    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-hr.js" />
-    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-hr1250.js" />
-    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-hu.js" />
-    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-is.js" />
-    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-it.js" />
-    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-ja.js" />
-    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-lt.js" />
-    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-mne.js" />
-    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-nl.js" />
-    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-no.js" />
-    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-pl.js" />
-    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-pt-br.js" />
-    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-pt.js" />
-    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-ro.js" />
-    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-ru.js" />
-    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-sk.js" />
-    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-sr-latin.js" />
-    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-sr.js" />
-    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-sv.js" />
-    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-th.js" />
-    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-tr.js" />
-    <Content Include="jquery.jqGrid-4.4.0\js\i18n\grid.locale-ua.js" />
-    <Content Include="jquery.jqGrid-4.4.0\js\install.txt" />
-    <Content Include="jquery.jqGrid-4.4.0\js\jquery-1.7.2.min.js" />
-    <Content Include="jquery.jqGrid-4.4.0\js\jquery.jqGrid.min.js" />
-    <Content Include="jquery.jqGrid-4.4.0\js\jquery.jqGrid.src.js" />
-    <Content Include="jquery.jqGrid-4.4.0\plugins\grid.addons.js" />
-    <Content Include="jquery.jqGrid-4.4.0\plugins\grid.postext.js" />
-    <Content Include="jquery.jqGrid-4.4.0\plugins\grid.setcolumns.js" />
-    <Content Include="jquery.jqGrid-4.4.0\plugins\jquery.contextmenu.js" />
-    <Content Include="jquery.jqGrid-4.4.0\plugins\jquery.searchFilter.js" />
-    <Content Include="jquery.jqGrid-4.4.0\plugins\jquery.tablednd.js" />
-    <Content Include="jquery.jqGrid-4.4.0\plugins\searchFilter.css" />
-    <Content Include="jquery.jqGrid-4.4.0\plugins\ui.multiselect.css" />
-    <Content Include="jquery.jqGrid-4.4.0\plugins\ui.multiselect.js" />
-    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-ar.js" />
-    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-bg.js" />
-    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-bg1251.js" />
-    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-cat.js" />
-    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-cn.js" />
-    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-cs.js" />
-    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-da.js" />
-    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-de.js" />
-    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-dk.js" />
-    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-el.js" />
-    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-en.js" />
-    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-es.js" />
-    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-fa.js" />
-    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-fi.js" />
-    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-fr.js" />
-    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-gl.js" />
-    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-he.js" />
-    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-hr.js" />
-    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-hr1250.js" />
-    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-hu.js" />
-    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-is.js" />
-    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-it.js" />
-    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-ja.js" />
-    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-lt.js" />
-    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-mne.js" />
-    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-nl.js" />
-    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-no.js" />
-    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-pl.js" />
-    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-pt-br.js" />
-    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-pt.js" />
-    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-ro.js" />
-    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-ru.js" />
-    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-sk.js" />
-    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-sr-latin.js" />
-    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-sr.js" />
-    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-sv.js" />
-    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-th.js" />
-    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-tr.js" />
-    <Content Include="jquery.jqGrid-4.4.0\src\i18n\grid.locale-ua.js" />
     <Content Include="PopupProducts.aspx" />
     <Content Include="PopupSupplier.aspx" />
     <Content Include="PurchasingEntries.aspx" />
@@ -457,6 +365,7 @@
       <Generator>MyApplicationCodeGenerator</Generator>
       <LastGenOutput>Application.Designer.vb</LastGenOutput>
     </None>
+    <None Include="My Project\PublishProfiles\WebPurchaseLocal.pubxml" />
     <None Include="My Project\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <CustomToolNamespace>My</CustomToolNamespace>
@@ -758,8 +667,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
-    <Folder Include="jquery.jqGrid-4.4.0\css\" />
-    <Folder Include="jquery.jqGrid-4.4.0\src\css\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

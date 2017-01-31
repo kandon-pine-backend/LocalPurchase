@@ -9,19 +9,19 @@
         <!
         -- INPUT
         {
-            font-family: MS Sans Serif;
-            font-size: 8pt;
+            font-family: Tahoma;
+            font-size: 9pt;
             cursor: hand;
         }
         TABLE
         {
-            font-family: MS Sans Serif;
-            font-size: 8pt;
+            font-family: Tahoma;
+            font-size: 9pt;
         }
         BODY
         {
-            font-family: MS Sans Serif;
-            font-size: 8pt;
+             font-family: Tahoma;
+            font-size: 9pt;
         }
         A
         {
