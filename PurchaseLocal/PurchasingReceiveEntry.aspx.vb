@@ -2,6 +2,8 @@
 Imports PurchaseLocalData
 Imports PurchaseLocalStock
 Imports System.Data.SqlClient
+Imports PINE.Common.DocumentTrace.BL
+Imports PINE.Common.DocumentTrace.Data
 
 Partial Public Class PurchasingReceiveEntry
     Inherits System.Web.UI.Page
@@ -354,6 +356,10 @@ Partial Public Class PurchasingReceiveEntry
                             Next
                         End With
                         '------------
+                        ' Document Trace
+                        Dim BL As New DocumentTraceBL(conn)
+                        BL.Transaction = transaction
+                        BL.Insert(New DocumentTraceClass(0, "P/O", hidPOID.Value, Trim(hidPOID.Value) & "R" & Trim(hidRID.Value), Session("UserName"), Now, "I"))
                         transaction.Commit()
                         Success = True
                     Catch ex As Exception
@@ -397,6 +403,10 @@ Partial Public Class PurchasingReceiveEntry
                             Next
                         End With
                         '------------
+                        ' Document Trace
+                        Dim BL As New DocumentTraceBL(conn)
+                        BL.Transaction = transaction
+                        BL.Insert(New DocumentTraceClass(0, "P/O", hidPOID.Value, Trim(hidPOID.Value) & "R" & Trim(hidRID.Value), Session("UserName"), Now, "I"))
                         transaction.Commit()
                         Success = True
                     Catch ex As Exception

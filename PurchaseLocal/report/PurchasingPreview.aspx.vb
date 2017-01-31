@@ -1,4 +1,6 @@
-﻿Imports PurchaseLocalData
+﻿Imports PINE.Common.DocumentTrace.BL
+Imports PINE.Common.DocumentTrace.Data
+Imports PurchaseLocalData
 Partial Public Class PurchasingPreview
     Inherits System.Web.UI.Page
 
@@ -31,6 +33,10 @@ Partial Public Class PurchasingPreview
             GetParameter()
             BindingHeaderReport()
             BindingPagerAndGrid()
+
+            ' Document Trace
+            Dim BL As New DocumentTraceBL(DBConnection.connection)
+            BL.Insert(New DocumentTraceClass(0, "P/O", hidPOID.Value, Trim(hidPOID.Value) & "R" & Trim(hidRID.Value), Session("UserName"), Now, "P"))
         End If
     End Sub
 

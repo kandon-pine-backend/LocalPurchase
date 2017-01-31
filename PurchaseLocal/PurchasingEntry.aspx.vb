@@ -2,6 +2,8 @@
 Imports PurchaseLocalData
 Imports System.Data.SqlClient
 Imports AcessData
+Imports PINE.Common.DocumentTrace.Data
+Imports PINE.Common.DocumentTrace.BL
 
 Partial Public Class PurchasingEntry
     Inherits System.Web.UI.Page
@@ -577,6 +579,11 @@ Partial Public Class PurchasingEntry
             Next
             hidPOID.Value = nextPOID
             hidRID.Value = nextRID
+
+            ' Document Trace
+            Dim BL As New DocumentTraceBL(conn)
+            BL.Transaction = transaction
+            BL.Insert(New DocumentTraceClass(0, "P/O", nextPOID, nextPOID & "R" & nextRID, Session("UserName"), Now, "A"))
             transaction.Commit()
         Catch ex As Exception
             transaction.Rollback()
@@ -596,6 +603,9 @@ Partial Public Class PurchasingEntry
         conn.Open()
         Dim transaction As SqlTransaction = conn.BeginTransaction()
         Try
+            ' Document Trace
+            Dim BL As New DocumentTraceBL(conn)
+            BL.Transaction = transaction
             Dim paymentBy As String = String.Empty
 
             If radCash.Checked Then paymentBy = "T/T" Else If radCredit.Checked Then paymentBy = "L/C" Else If radInstallment.Checked Then paymentBy = "INS"
@@ -616,14 +626,14 @@ Partial Public Class PurchasingEntry
 
             priceafterdiscount = Utility.Divide(discount, Utility.ConvertNumberObject(txtTotal.Text))
 
-            clsPurchaseLocal.InsertPurchaseOrder(nextPOID, nextRID, txtDateOrder.Text, hidSupplierID.Value.Trim, txtDateOfDelivery.Text.Trim, EstimateArr2.Text.Trim, _
-                                                 EstimateArr3.Text.Trim, EstimateArr4.Text.Trim, txtDateArrive.Text.Trim, Utility.LineFeed(txtNote).Trim, txtDateOfDelivery.Text.Trim, _
-                                                 txtEstimateDep2.Text.Trim, txtEstimateDep3.Text.Trim, txtEstimateDep4.Text.Trim, txtRequestBy.Text, txtContact.Text.Trim, _
-                                                 txtDateOfDelivery.Text.Trim, CheckBox1.Checked, CheckBox2.Checked, CheckBox3.Checked, CheckBox4.Checked, CheckBox5.Checked, _
-                                                 txtTotal.Text, txtVatRate.Text, txtVat.Text, txtGrandTotal.Text, ddlPurchaseOfficer.SelectedValue, checkNote.Checked, InfoDate1.Text.Trim, _
-                                                 InfoDate2.Text.Trim, InfoDate3.Text.Trim, InfoDate4.Text.Trim, Utility.LineFeed(txtNoteForShipment).Trim, String.Empty, txtInvoiceDate.Text.Trim, _
-                                                 txtTax.Text.Trim, txtTaxDate.Text.Trim, txtRepairNo.Text.Trim, txtInvoice.Text.Trim, paymentBy, txtCredit.Text, txtFor.Text.Trim, _
-                                                 txtReceiveBy.Text.Trim, txtPRNo.Text.Trim, txtPRDate.Text.Trim, ddlCompare.SelectedValue, pcgroub, subpcgroup, ddlDivisionRequest.SelectedValue, _
+            clsPurchaseLocal.InsertPurchaseOrder(nextPOID, nextRID, txtDateOrder.Text, hidSupplierID.Value.Trim, txtDateOfDelivery.Text.Trim, EstimateArr2.Text.Trim,
+                                                 EstimateArr3.Text.Trim, EstimateArr4.Text.Trim, txtDateArrive.Text.Trim, Utility.LineFeed(txtNote).Trim, txtDateOfDelivery.Text.Trim,
+                                                 txtEstimateDep2.Text.Trim, txtEstimateDep3.Text.Trim, txtEstimateDep4.Text.Trim, txtRequestBy.Text, txtContact.Text.Trim,
+                                                 txtDateOfDelivery.Text.Trim, CheckBox1.Checked, CheckBox2.Checked, CheckBox3.Checked, CheckBox4.Checked, CheckBox5.Checked,
+                                                 txtTotal.Text, txtVatRate.Text, txtVat.Text, txtGrandTotal.Text, ddlPurchaseOfficer.SelectedValue, checkNote.Checked, InfoDate1.Text.Trim,
+                                                 InfoDate2.Text.Trim, InfoDate3.Text.Trim, InfoDate4.Text.Trim, Utility.LineFeed(txtNoteForShipment).Trim, String.Empty, txtInvoiceDate.Text.Trim,
+                                                 txtTax.Text.Trim, txtTaxDate.Text.Trim, txtRepairNo.Text.Trim, txtInvoice.Text.Trim, paymentBy, txtCredit.Text, txtFor.Text.Trim,
+                                                 txtReceiveBy.Text.Trim, txtPRNo.Text.Trim, txtPRDate.Text.Trim, ddlCompare.SelectedValue, pcgroub, subpcgroup, ddlDivisionRequest.SelectedValue,
                                                  ddlDivisionFor.SelectedValue, ddlLocation.SelectedValue, String.Empty, DateTime.Now.ToString("dd MMM yyyy"), Company, discount)
             For Each row As DataRow In dt.Rows
                 clsPurchaseLocal.InsertPurchaseOrderDetailed(nextPOID, nextRID, row("No"), row("ProductID"), row("TotalQty"), row("Unit"),
@@ -641,9 +651,15 @@ Partial Public Class PurchasingEntry
                 NoteForShipmentReport &= "Revise to " & DBConnection.poCompany & nextPOID & " R" & nextRID
             End If
             clsPurchaseLocal.UpdateCancel(hidPOID.Value, hidRID.Value, NoteForShipmentReport, String.Empty)
-            transaction.Commit()
+            '-- Cancel P/O
+            BL.Insert(New DocumentTraceClass(0, "P/O", hidPOID.Value, Trim(hidPOID.Value) & "R" & Trim(hidRID.Value), Session("UserName"), Now, "C"))
+
             hidPOID.Value = nextPOID
             hidRID.Value = nextRID
+            '-- Add New P/O Revise
+            BL.Insert(New DocumentTraceClass(0, "P/O", hidPOID.Value, Trim(hidPOID.Value) & "R" & Trim(hidRID.Value), Session("UserName"), Now, "A"))
+
+            transaction.Commit()
         Catch ex As Exception
             transaction.Rollback()
             Throw ex
@@ -703,6 +719,11 @@ Partial Public Class PurchasingEntry
                     clsPurchaseLocal.UpdatePurchaseRequestDetail(hidPOID.Value, row("NO"), row("PRNO"), row("ItemNo"))
                 End If
             Next
+
+            ' Document Trace
+            Dim BL As New DocumentTraceBL(conn)
+            BL.Transaction = transaction
+            BL.Insert(New DocumentTraceClass(0, "P/O", hidPOID.Value, Trim(hidPOID.Value) & "R" & Trim(hidRID.Value), Session("UserName"), Now, "E"))
             transaction.Commit()
         Catch ex As Exception
             transaction.Rollback()

@@ -2,6 +2,8 @@
 Imports AcessData
 Imports PurchaseLocalData
 Imports System.Data.SqlClient
+Imports PINE.Common.DocumentTrace.Data
+Imports PINE.Common.DocumentTrace.BL
 
 Partial Public Class PurchasingEntries
     Inherits System.Web.UI.Page
@@ -195,10 +197,15 @@ Partial Public Class PurchasingEntries
         Dim transaction As SqlTransaction = conn.BeginTransaction()
         Try
             Dim clsPurchaseLocal = New clsPurchaseLocal(conn, transaction)
-            clsPurchaseLocal.UpdatePurchaseOrder(hidPOID.Value, hidRID.Value, txtInvoice.Text.Trim, txtInvoiceDate.Text.Trim, _
-                                                 txtTax.Text.Trim, txtTaxDate.Text.Trim, txtDateArrive.Text.Trim, _
-                                                 txtReceiveBy.Text, Utility.LineFeed(txtNoteForShipment), ChkCancelPO.Checked, _
+            clsPurchaseLocal.UpdatePurchaseOrder(hidPOID.Value, hidRID.Value, txtInvoice.Text.Trim, txtInvoiceDate.Text.Trim,
+                                                 txtTax.Text.Trim, txtTaxDate.Text.Trim, txtDateArrive.Text.Trim,
+                                                 txtReceiveBy.Text, Utility.LineFeed(txtNoteForShipment), ChkCancelPO.Checked,
                                                  ddlCompare.SelectedValue)
+
+            ' Document Trace
+            Dim BL As New DocumentTraceBL(conn)
+            BL.Transaction = transaction
+            BL.Insert(New DocumentTraceClass(0, "P/O", hidPOID.Value, Trim(hidPOID.Value) & "R" & Trim(hidRID.Value), Session("UserName"), Now, "E"))
             transaction.Commit()
         Catch ex As Exception
             transaction.Rollback()

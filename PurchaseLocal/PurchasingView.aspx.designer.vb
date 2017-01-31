@@ -689,6 +689,15 @@ Partial Public Class PurchasingView
     Protected WithEvents txtNoteForApprove As Global.System.Web.UI.WebControls.TextBox
     
     '''<summary>
+    '''ltDocumentTrace control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ltDocumentTrace As Global.System.Web.UI.WebControls.Literal
+    
+    '''<summary>
     '''divSupplier control.
     '''</summary>
     '''<remarks>

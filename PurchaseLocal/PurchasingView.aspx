@@ -28,14 +28,13 @@
 
     <link href="css/popup.css" rel="stylesheet" type="text/css" />
     <style>
-        A
-        {
+        A {
             text-decoration: none;
         }
-        A:hover
-        {
-            text-decoration: Underline;
-        }
+
+            A:hover {
+                text-decoration: Underline;
+            }
     </style>
 
     <script src="script/jquery-1.4.4.min.js" type="text/javascript"></script>
@@ -71,7 +70,7 @@
                     cursor: hand;" />
                 <%If hidApprovedStatus.Value = "1" Then%>
                 <input type="button" value="Preview" style="font-family:  Tahoma; font-size: 9pt;
-                    cursor: hand;" name="btMode" class="BUTTON" onclick="window.open('report/PurchasingPreview.aspx?PurchaseID=<%=hidPOID.value %>&RevisionID=<%=hidRID.value %>', 'DisplayWindow', 'menubar=yes, scrollbars=yes, top=0, left=0, height=728, width=1024' )" />
+                    cursor: hand;" name="btMode" class="BUTTON" onclick="window.open('report/PurchasingPreview.aspx?PurchaseID=<%=hidPOID.value %>    &RevisionID=<%=hidRID.value %>    ', 'DisplayWindow', 'menubar=yes, scrollbars=yes, top=0, left=0, height=728, width=1024' )" />
                 <%End If%>
                 <font color="#00FFFF">P.O. ID:</font> &nbsp;<asp:TextBox ID="txtPurchse" runat="server"
                     Width="100px"></asp:TextBox>
@@ -93,7 +92,7 @@
             </td>
             <td align="right" bgcolor="#808000">
                 <%If (CBool(hidCancelPO.Value) = False And (InStr(Session("Division"), "PL") > 0 Or InStr(Session("Division"), "IT") > 0)) And hidApprovedStatus.Value = "1" Then%>
-                <input type="button" value="Post Request" style="font-family:  Tahoma;font-size: 9pt; cursor: pointer;" onclick="window.open('<%=PurchaseLocal.DBConnection.PostRequest %>?JobType=16&DocID=<%=hidPOID.value %>','', 'menubar=yes, scrollbars=yes, top=0, left=0, height=728, width=1024' )" />
+                <input type="button" value="Post Request" style="font-family:  Tahoma;font-size: 9pt; cursor: pointer;" onclick="window.open('<%=PurchaseLocal.DBConnection.PostRequest %>    ?JobType=16&DocID=<%=hidPOID.value %>    ','', 'menubar=yes, scrollbars=yes, top=0, left=0, height=728, width=1024' )" />
                 <asp:Literal ID="litBtPostTransfer" runat="server"></asp:Literal>                
                 <%End If%>
                 <asp:Button ID="btnAdd" runat="server" Text=" Add " CssClass="button" Style="font-family:  Tahoma;
@@ -104,7 +103,7 @@
                     font-size: 9pt; cursor: hand;" />
                 <%If (CBool(hidCancelPO.Value) = False And CBool(hidUpdate.Value) = False) And (hidApprovedStatus.Value = "0" Or String.IsNullOrEmpty(hidApprovedStatus.Value)) Then%>
                 <input type="button" value="Insert P/R" name="btInsertPR" style="font-family:  Tahoma;
-                    font-size: 9pt; cursor: hand;" class="BUTTON" onclick="window.location.href='PurchasingSelectPR.aspx?btMode=Insert P/R&POID=<%=hidPOID.value %>&RID=<%=hidRID.value %>'" />
+                    font-size: 9pt; cursor: hand;" class="BUTTON" onclick="window.location.href='PurchasingSelectPR.aspx?btMode=Insert P/R&POID=<%=hidPOID.value %>    &RID=<%=hidRID.value %>    '" />
                 <%End If%>
                 <asp:Button ID="btDel" runat="server" Text=" Delete " Style="font-family:  Tahoma;
                     font-size: 9pt; cursor: hand;" CssClass="button" ForeColor="Red" />
@@ -514,11 +513,11 @@
                                         </tr>
                                         <tr>
                                             <%  'For Each row As DataRow In distinctSupplier.Rows
-                                                Dim dSupplier As String = String.Empty
-                                                For Each row As DataRow In rowSupplier
-                                                    'For i As Integer = 0 To countSupplier - 1
-                                                    If row("SupplierID") <> dSupplier Then
-                                                        dSupplier = row("SupplierID")
+    Dim dSupplier As String = String.Empty
+    For Each row As DataRow In rowSupplier
+        'For i As Integer = 0 To countSupplier - 1
+        If row("SupplierID") <> dSupplier Then
+            dSupplier = row("SupplierID")
                                             %>
                                             <th colspan="3">
                                                 <a href='../Entry/SupplierView.asp?btMove=Find&cFind=<%=row("SupplierID") %>'><font
@@ -526,7 +525,7 @@
                                                     <%=row("SupplierName")%></font></a>&nbsp;
                                             </th>
                                             <%  End If
-                                            Next%>
+    Next%>
                                         </tr>
                                         <tr>
                                             <%For i As Integer = 1 To countSupplier%>
@@ -542,8 +541,8 @@
                                             <%Next%>
                                         </tr>
                                         <%  Dim itemNo As Integer = 0
-                                            Dim count As Integer = 1
-                                            For Each row As DataRow In _TableCompare.Rows%>
+    Dim count As Integer = 1
+    For Each row As DataRow In _TableCompare.Rows%>
                                         <%If itemNo <> row("NO") And row("CompareID") = rows("CompareID") Then%>
                                         <tr>
                                             <td style="text-align: center" style="color: blue">
@@ -574,7 +573,7 @@
                                                     <%=rows("CompareID")%></a>
                                             </td>
                                             <%  Dim drows As DataRow() = _TableCompare.Select("NO = " & row("NO") & "AND CompareID = '" & row("CompareID") & "'")
-                                                For Each drRow As DataRow In drows%>
+    For Each drRow As DataRow In drows%>
                                             <td align="right">
                                                 <%=drRow("Price").ToString%>
                                             </td>
@@ -582,8 +581,8 @@
                                                 <%=drRow("Discount").ToString%>
                                             </td>
                                             <%If drRow("TotalDiscount") IsNot DBNull.Value And CInt(drRow("TotalDiscount").ToString) > 0 Then%>
-                                            <td align="right" title="<%response.write(drRow("Amount").ToString & " - [ (" &  drRow("TotalDiscount").tostring & " / " & drRow("TotalPrice").tostring & ") * " & drRow("Amount").ToString & " ]" ) %>">
-                                                <font color="red">***<%=FormatNumber(drRow("AmountDiscount").ToString,2)%></font>
+                                            <td align="right" title="<%response.Write(drRow("Amount").ToString & " - [ (" & drRow("TotalDiscount").ToString & " / " & drRow("TotalPrice").ToString & ") * " & drRow("Amount").ToString & " ]") %>">
+                                                <font color="red">***<%=FormatNumber(drRow("AmountDiscount").ToString, 2)%></font>
                                                 <%Else%>
                                                 <td align="right" style="color: green">
                                                     <%=drRow("Amount").ToString%>
@@ -593,9 +592,9 @@
                                                 %>
                                         </tr>
                                         <%  itemNo = row("NO")
-                                            count += 1
-                                        End If
-                                    Next
+            count += 1
+        End If
+    Next
                                         %>
                                         <tr>
                                             <th colspan="<%=9 + countSupplier * 3 %>" align="center">
@@ -605,45 +604,45 @@
                                         <%  For i As Integer = 1 To 6%>
                                         <tr>
                                             <%  Dim roof As String = String.Empty
-                                                Dim columns As String = String.Empty
-                                                Select Case i
-                                                    Case 1
-                                                        Response.Write("<td colspan='8' style='font-family: MS Sans Serif;font-size: 8pt;color: #330066;' align='right'><strong>Price :</strong></td>")
-                                                        columns = "PriceCondition"
-                                                        roof = "ScorePirce"
-                                                    Case 2
-                                                        Response.Write("<td colspan='8' style='font-family: MS Sans Serif;font-size: 8pt;color: #330066;' align='right'><strong>Spec :</strong></td>")
-                                                        columns = "SpecCondition"
-                                                        roof = "ScoreSpec"
-                                                    Case 3
-                                                        Response.Write("<td colspan='8' style='font-family: MS Sans Serif;font-size: 8pt;color: #330066;' align='right'><strong>Payment Condition:</strong></td>")
-                                                        columns = "PaymentCondition"
-                                                        roof = "ScorePayment"
-                                                    Case 4
-                                                        Response.Write("<td colspan='8' style='font-family: MS Sans Serif;font-size: 8pt;color: #330066;' align='right'><strong>Time of Devivery</strong></td>")
-                                                        columns = "TimeDeliveryCondition"
-                                                        roof = "ScoreTimeDelivery"
-                                                    Case 5
-                                                        Response.Write("<td colspan='8' style='font-family: MS Sans Serif;font-size: 8pt;color: #330066;' align='right'><strong>Warranty</strong></td>")
-                                                        columns = "WarrantyCondition"
-                                                        roof = "ScoreWarranty"
-                                                    Case 6
-                                                        Response.Write("<td colspan='8' style='font-family: MS Sans Serif;font-size: 8pt;color: #330066;' align='right'><strong>Service</strong></td>")
-                                                        columns = "ServiceCondition"
-                                                        roof = "ScoreSevice"
-                                                End Select%>
+    Dim columns As String = String.Empty
+    Select Case i
+        Case 1
+            Response.Write("<td colspan='8' style='font-family: MS Sans Serif;font-size: 8pt;color: #330066;' align='right'><strong>Price :</strong></td>")
+            columns = "PriceCondition"
+            roof = "ScorePirce"
+        Case 2
+            Response.Write("<td colspan='8' style='font-family: MS Sans Serif;font-size: 8pt;color: #330066;' align='right'><strong>Spec :</strong></td>")
+            columns = "SpecCondition"
+            roof = "ScoreSpec"
+        Case 3
+            Response.Write("<td colspan='8' style='font-family: MS Sans Serif;font-size: 8pt;color: #330066;' align='right'><strong>Payment Condition:</strong></td>")
+            columns = "PaymentCondition"
+            roof = "ScorePayment"
+        Case 4
+            Response.Write("<td colspan='8' style='font-family: MS Sans Serif;font-size: 8pt;color: #330066;' align='right'><strong>Time of Devivery</strong></td>")
+            columns = "TimeDeliveryCondition"
+            roof = "ScoreTimeDelivery"
+        Case 5
+            Response.Write("<td colspan='8' style='font-family: MS Sans Serif;font-size: 8pt;color: #330066;' align='right'><strong>Warranty</strong></td>")
+            columns = "WarrantyCondition"
+            roof = "ScoreWarranty"
+        Case 6
+            Response.Write("<td colspan='8' style='font-family: MS Sans Serif;font-size: 8pt;color: #330066;' align='right'><strong>Service</strong></td>")
+            columns = "ServiceCondition"
+            roof = "ScoreSevice"
+    End Select%>
                                             <%  'For Each drows As DataRow In distinctSupplier.Rows
-                                                Dim wsupplierID As String = String.Empty
-                                                For Each drows As DataRow In rowSupplier
-                                                    If wsupplierID <> drows("SupplierID").ToString Then
+    Dim wsupplierID As String = String.Empty
+    For Each drows As DataRow In rowSupplier
+        If wsupplierID <> drows("SupplierID").ToString Then
                                             %>
                                             <td colspan="3" align='center' title='<%=LoadDictionaryXML(roof).Item(drows(columns)).ToString%>'>
                                                 <%=drows(columns).ToString%>
                                                 &nbsp;
                                             </td>
                                             <%  wsupplierID = drows("SupplierID").ToString
-                                            End If
-                                        Next%>
+        End If
+    Next%>
                                         </tr>
                                         <%Next%>
                                         <tr>
@@ -651,36 +650,36 @@
                                                 Total
                                             </th>
                                             <%
-                                                Dim supplierID As String = String.Empty
-                                                For Each drows As DataRow In rowSupplier
-                                                    If supplierID <> drows("SupplierID").ToString Then
-                                                        Dim sumaryScore As Integer = drows("PriceCondition") + drows("SpecCondition") + drows("PaymentCondition") + drows("TimeDeliveryCondition") + drows("WarrantyCondition") + drows("ServiceCondition")
-                                                        
+    Dim supplierID As String = String.Empty
+    For Each drows As DataRow In rowSupplier
+        If supplierID <> drows("SupplierID").ToString Then
+            Dim sumaryScore As Integer = drows("PriceCondition") + drows("SpecCondition") + drows("PaymentCondition") + drows("TimeDeliveryCondition") + drows("WarrantyCondition") + drows("ServiceCondition")
+
                                             %>
                                             <td align="center" colspan='3'>
                                                 <%=sumaryScore%>
                                             </td>
                                             <%
-                                                supplierID = drows("SupplierID").ToString
-                                            End If
-                                        Next%>
+            supplierID = drows("SupplierID").ToString
+        End If
+    Next%>
                                             <tr>
                                                 <th colspan="8" align="right">
                                                     Quotation
                                                 </th>
                                                 <%
-                                                    Dim QsupplierID As String = String.Empty
-                                                    For Each drows As DataRow In rowSupplier
-                                                        If QsupplierID <> drows("SupplierID").ToString Then
+    Dim QsupplierID As String = String.Empty
+    For Each drows As DataRow In rowSupplier
+        If QsupplierID <> drows("SupplierID").ToString Then
                                                 %>
                                                 <td align="center" colspan='3'>
                                                     <a href="javascript:void(0)" onclick="window.open('<%=drows("FileQuotation") %>','Attech',width='800',height='600');return false;">
                                                         <%=GetFileName(drows("FileQuotation").ToString)%></a>&nbsp;
                                                 </td>
                                                 <%
-                                                    QsupplierID = drows("SupplierID").ToString
-                                                End If
-                                            Next%>
+            QsupplierID = drows("SupplierID").ToString
+        End If
+    Next%>
                                             </tr>
                                         </tr>
                                     </table>
@@ -723,7 +722,7 @@
                                         </th>
                                     </tr>
                                     <%  If _TableRequest.Rows.Count > 0 Then
-                                            For Each rows As DataRow In _TableRequest.Rows
+        For Each rows As DataRow In _TableRequest.Rows
                                     %>
                                     <tr>
                                         <td align="Left" nowrap>
@@ -749,21 +748,21 @@
                                         </td>
                                         <td>
                                             <%
-                                                Select Case rows("Status")
-                                                    Case 0
-                                                        Response.Write("รอ")
-                                                    Case 1
-                                                        Response.Write("<font color='green'>เสร็จ</font>")
-                                                    Case 2
-                                                        Response.Write("<font color='red'>ยกเลิก</font>")
-                                                    Case 3
-                                                        Response.Write("<font color='Gray'>เลื่อน</font>")
-                                                End Select
+    Select Case rows("Status")
+        Case 0
+            Response.Write("รอ")
+        Case 1
+            Response.Write("<font color='green'>เสร็จ</font>")
+        Case 2
+            Response.Write("<font color='red'>ยกเลิก</font>")
+        Case 3
+            Response.Write("<font color='Gray'>เลื่อน</font>")
+    End Select
                                             %>
                                         </td>
                                     </tr>
                                     <%  Next
-                                    Else%>
+                                        Else%>
                                     <tr>
                                         <td colspan="8">
                                             <font color="red"><strong>Record Not Found.</strong> </font>
@@ -815,7 +814,7 @@
                                 P/R No :
                             </td>
                             <td class="Label1" style="text-align: left">
-                                <a href="../WebPurchaseRequest/PRView.aspx?btMove=Find&cFind=<%=lblPRNo.text%>">
+                                <a href="../WebPurchaseRequest/PRView.aspx?btMove=Find&cFind=<%=lblPRNo.Text%>">
                                     <asp:Label ID="lblPRNo" runat="server"></asp:Label>
                                 </a>
                             </td>
@@ -908,7 +907,7 @@
                                 <div align="right">
                                     <table style="border: 1px solid #006600; background-color: #ECFFF8; color: #336600">
                                         <caption style="background-color: #006600; white-space: nowrap; padding: 2pt;">
-                                            <a style="color: #FFFF00;" href="../Entry/PurchasingPayment.asp?PurchaseID=<%=hidPOID.value%>">
+                                            <a style="color: #FFFF00;" href="../Entry/PurchasingPayment.asp?PurchaseID=<%=hidPOID.Value%>">
                                                 Payment</a>
                                         </caption>
                                         <tr style="background-color: #006600; white-space: nowrap; padding: 2pt; color: #FFFF00;">
@@ -929,44 +928,44 @@
                                             </td>
                                         </tr>
                                         <%  For Each row As DataRow In TablePurchasingDueDate.Rows
-                                                Response.Write("<tr>")
-                                                Response.Write("<td>" & row("PaymentDescription") & " " & row("PaymentPercent") & "%</td>")
-                                                Response.Write("<td align='right' nowrap>" & FormatNumber(row("PaymentAmount"), 2) & "</td>")
-                                                Response.Write("<td align='center' nowrap>" & PurchaseLocal.Utility.FDate(row("DueDate").ToString) & "</td>")
-                                                Response.Write("<td align='center' nowrap>" & PurchaseLocal.Utility.FDate(row("ConfirmDate").ToString) & "</td>")
-                                                Response.Write("<td nowrap>" & row("JRNO") & "</td>")
-                                                Response.Write("</tr>")
-                                            Next%>
+        Response.Write("<tr>")
+        Response.Write("<td>" & row("PaymentDescription") & " " & row("PaymentPercent") & "%</td>")
+        Response.Write("<td align='right' nowrap>" & FormatNumber(row("PaymentAmount"), 2) & "</td>")
+        Response.Write("<td align='center' nowrap>" & PurchaseLocal.Utility.FDate(row("DueDate").ToString) & "</td>")
+        Response.Write("<td align='center' nowrap>" & PurchaseLocal.Utility.FDate(row("ConfirmDate").ToString) & "</td>")
+        Response.Write("<td nowrap>" & row("JRNO") & "</td>")
+        Response.Write("</tr>")
+    Next%>
                                     </table>
                                     <div style="margin-top: 20px">
                                         <b>Send to AC: </b>
                                         <%  If String.IsNullOrEmpty(hidSendDocDate.Value) OrElse (Not String.IsNullOrEmpty(hidDocComplete.Value) AndAlso Not CBool(hidDocComplete.Value)) Then
-                                        
-                                                If (InStr(Session("Division"), "PL") > 0) Or (InStr(Session("Division"), "IT") > 0) Then
+
+        If (InStr(Session("Division"), "PL") > 0) Or (InStr(Session("Division"), "IT") > 0) Then
                                         %>
                                         <asp:Button ID="btAction" runat="server" Text="Send Document" />
                                         <%
-                                        Else
-                                            Response.Write("__________")
-                                        End If
-                                    Else
-                                        Response.Write("<u>" & CDate(hidSendDocDate.Value).ToString("dd MMM yyyy") & "</u>")
-                                    End If
+        Else
+            Response.Write("__________")
+        End If
+    Else
+        Response.Write("<u>" & CDate(hidSendDocDate.Value).ToString("dd MMM yyyy") & "</u>")
+    End If
                                         %>
                                         &nbsp;&nbsp;&nbsp;&nbsp;<b>Receive by AC:</b>
                                         <%
-                                            If String.IsNullOrEmpty(hidReceiveDocDate.Value) Then
-                                                Response.Write("__________")
-                                            Else
-                                                Response.Write("<u>" & CDate(hidReceiveDocDate.Value).ToString("dd MMM yyyy") & "</u>")
-                                            End If
-                                            If Not String.IsNullOrEmpty(hidIncompleteNote.Value) Then
-                                                Response.Write("<br><b>Incomplete note:</b> " & hidIncompleteNote.Value)
-                                            End If
+    If String.IsNullOrEmpty(hidReceiveDocDate.Value) Then
+        Response.Write("__________")
+    Else
+        Response.Write("<u>" & CDate(hidReceiveDocDate.Value).ToString("dd MMM yyyy") & "</u>")
+    End If
+    If Not String.IsNullOrEmpty(hidIncompleteNote.Value) Then
+        Response.Write("<br><b>Incomplete note:</b> " & hidIncompleteNote.Value)
+    End If
                                         %>
                                         <%If TablePurchasingJournal.Rows.Count > 0 Then%>
                                         <%  Response.Write("<br><b>Purchase Voucher: " & TablePurchasingJournal.Rows(0)("JRNO").ToString & "</b>")
-                                        End If
+    End If
                                         %>
                                     </div>
                                     <%If PurchaseLocal.DBConnection.poCompany <> "PS" Then%>
@@ -1170,9 +1169,13 @@
                         </tr>
                     </table>
                 </td>
+                
             </tr>
         </table>
     </div>
+        <div>
+            <asp:Literal ID="ltDocumentTrace" runat="server"></asp:Literal>
+        </div>
     <!-- div Popup Evaluation Supplier -->
     <div class="sample_popup" id="popup" style="display: none">
         <div class="menu_form_header1" id="popup_drag">

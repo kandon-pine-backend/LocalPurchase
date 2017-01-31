@@ -3,6 +3,8 @@ Imports AcessData
 Imports PurchaseLocalData
 Imports PurchaseLocalStock
 Imports System.Data.SqlClient
+Imports PINE.Common.DocumentTrace.Data
+Imports PINE.Common.DocumentTrace.BL
 
 Partial Public Class PurchasingView
     Inherits System.Web.UI.Page
@@ -129,7 +131,7 @@ Partial Public Class PurchasingView
                 If row("isTaxInvoice") IsNot DBNull.Value Then _isTaxInvoice = row("isTaxInvoice") Else _isTaxInvoice = False
                 If row("isBilling") IsNot DBNull.Value Then _isBilling = row("isBilling") Else _isBilling = False
                 If row("isReceipt") IsNot DBNull.Value Then _isReceipt = row("isReceipt") Else _isReceipt = False
-               
+
             Next
             litBtPostTransfer.Text = "<input type='button' value='Post Transfer' style='font-family: Tahoma; font-size: 9pt; cursor: hand;' " &
                                      " onclick=" & Chr(34) & "window.open('http://" & clsWebUtility.getRootURL & "/index.asp?main=aspnet/Schedule/Request/DeliveryJobDestination.aspx?JobType=15&DestinationType=5&DocID=" & hidPOID.Value & "' " &
@@ -140,6 +142,9 @@ Partial Public Class PurchasingView
             BindingTableComparePrice()
             LoadRequestDetail()
             Evaluation()
+
+            BindingDocumentTrace(hidPOID.Value, hidRID.Value)
+
             If InStr(Session("Division"), "IT") > 0 _
             Or Session("UserName") = "Shananshida Samyo" _
             Or Session("UserName") = "Suparat Sanghekul" Then
@@ -254,13 +259,48 @@ Partial Public Class PurchasingView
         End Try
     End Sub
 
+    Private Sub BindingDocumentTrace(purchaseId As Integer, revisionId As Integer)
+        Dim BL As New DocumentTraceBL(DBConnection.connection)
+        Dim docs As List(Of DocumentTraceClass) = BL.GetClass("P/O", purchaseId, purchaseId & "R" & revisionId)
+        If docs IsNot Nothing Then
+            ltDocumentTrace.Text = "<ul>"
+            For Each doc As DocumentTraceClass In docs
+                ltDocumentTrace.Text &= "<li>[" & doc.DateOccur.ToString("dd MMM yyyy HH:mm") & "] " & ActionText(doc.Action) & " " & doc.UserName
+            Next
+            ltDocumentTrace.Text &= "</ul>"
+        End If
+    End Sub
+
+    Private Function ActionText(action As String) As String
+        Select Case action
+            Case "A"
+                Return "Create by"
+            Case "C"
+                Return "Cancel by"
+            Case "D"
+                Return "Delete by"
+            Case "E"
+                Return "Edit by"
+            Case "I"
+                Return "Receive by"
+            Case "P"
+                Return "Print by"
+            Case "R"
+                Return "Rollback by"
+            Case "U"
+                Return "Update by"
+            Case Else
+                Return ""
+        End Select
+    End Function
+
 #End Region
 
 #Region "Javascript"
 
     Private Sub AssginJavaScriptControl()
         Try
-            Dim eventControl As String = String.Format("return chkdel('{0}')", "Do you want Delete POID : " & hidPOID.Value & _
+            Dim eventControl As String = String.Format("return chkdel('{0}')", "Do you want Delete POID : " & hidPOID.Value &
                                                        " R" & hidRID.Value & " ?")
             btDel.Attributes.Add("onclick", eventControl)
             'eventControl = String.Format("return ValidationUpdateStock('{0}','{1}')", lblDateArrive.ClientID, "Do you want to update stock?")
@@ -268,7 +308,7 @@ Partial Public Class PurchasingView
             'eventControl = String.Format("return chkdel('{0}')", "Do you want RollBack POID : " & hidPOID.Value & _
             '                                           " R" & hidRID.Value & " ?")
             'btRollback.Attributes.Add("onclick", eventControl)
-            eventControl = String.Format("return chkdel('{0}')", "Do you want Move POID : " & hidPOID.Value & _
+            eventControl = String.Format("return chkdel('{0}')", "Do you want Move POID : " & hidPOID.Value &
                                                        " R" & hidRID.Value & " ?")
             'btMove.Attributes.Add("onclick", eventControl)
             eventControl = String.Format("return chkdel('{0}')", "Are you sure you want to Send Document of this purchase order?")
@@ -593,6 +633,11 @@ Partial Public Class PurchasingView
             clsPurchaseLocal.DeleteDetailedPurchasing(hidPOID.Value)
             'Clear PR
             clsPurchaseLocal.ClearPR(hidPOID.Value)
+
+            ' Document Trace
+            Dim BL As New DocumentTraceBL(conn)
+            BL.Insert(New DocumentTraceClass(0, "P/O", hidPOID.Value, Trim(hidPOID.Value) & "R" & Trim(hidRID.Value), Session("UserName"), Now, "D"))
+            BL.Transaction = transaction
             transaction.Commit()
         Catch ex As Exception
             transaction.Rollback()
@@ -611,7 +656,7 @@ Partial Public Class PurchasingView
             Throw ex
         End Try
     End Sub
-     
+
     Protected Sub btReceive_Click(ByVal sender As Object, ByVal e As EventArgs) Handles btReceive.Click
         Try
             Dim url As String = "PurchasingReceiveView.aspx?cFind=" & hidPOID.Value & "&RID=" & hidRID.Value
@@ -757,7 +802,7 @@ Partial Public Class PurchasingView
             Exit Sub
         End If
 
-       
+
     End Sub
 
 #End Region

@@ -2,6 +2,8 @@
 Imports PurchaseLocalStock
 Imports PurchaseLocalData
 Imports System.Data.SqlClient
+Imports PINE.Common.DocumentTrace.BL
+Imports PINE.Common.DocumentTrace.Data
 
 Partial Public Class PurchasingReceiveView
     Inherits System.Web.UI.Page
@@ -58,7 +60,7 @@ Partial Public Class PurchasingReceiveView
                     lblStatus.Text = "Updated"
                 End If
             Next
-            
+
         Catch ex As Exception
             Throw ex
         End Try
@@ -140,7 +142,7 @@ Partial Public Class PurchasingReceiveView
             Dim litReceiveNote As Literal = e.Item.FindControl("litReceiveNote")
             Dim litNetUnitCost As Literal = e.Item.FindControl("litNetUnitCost")
             Dim litLotID As Literal = e.Item.FindControl("litLotID")
-            litNetUnitCost.Text = FormatNumber( _
+            litNetUnitCost.Text = FormatNumber(
                                   Utility.Divide(e.Item.DataItem("Amount") - e.Item.DataItem("SharingDisCount"), Utility.ConvertNumberObject(e.Item.DataItem("TotalQty"))) _
                                   , 2)
             Dim ReceiveID As Integer = e.Item.DataItem("ReceiveID")
@@ -252,7 +254,7 @@ Partial Public Class PurchasingReceiveView
         Dim url As String = "PurchasingReceiveEntry.aspx?cFind=" & hidPOID.Value.Trim & "&RID=" & hidRID.Value.Trim & "&ReceiveID=0&btMode=add"
         Response.Redirect(url)
     End Sub
-     
+
 #End Region
 
 
@@ -452,7 +454,10 @@ Partial Public Class PurchasingReceiveView
                 oPO.UpdateRollBackPurchaseOrder(hidPOID.Value, hidRID.Value) 'ไปเคลียร์ UpdateStock ที่ PO
             End If
 
-
+            ' Document Trace
+            Dim BL As New DocumentTraceBL(conn)
+            BL.Transaction = transaction
+            BL.Insert(New DocumentTraceClass(0, "P/O", hidPOID.Value, hidPOID.Value & "R" & hidRID.Value, Session("UserName"), Now, "R"))
             transaction.Commit()
             ExcuteSuccess = True
         Catch ex As Exception
@@ -731,6 +736,10 @@ Partial Public Class PurchasingReceiveView
                 oPO.UpdatePurchasing(hidPOID.Value, hidRID.Value, _LotShipment)
             End If
             '----------------END มาเช็คว่า รับเข้าครบ หรือยัง ถ้าครบจะไป updatestock = 1 ที่ Purchasing ---------------------------------------
+            ' Document Trace
+            Dim BL As New DocumentTraceBL(conn)
+            BL.Transaction = transaction
+            BL.Insert(New DocumentTraceClass(0, "P/O", hidPOID.Value, Trim(hidPOID.Value) & "R" & Trim(hidRID.Value), Session("UserName"), Now, "U"))
             transaction.Commit()
             ExcuteSuccess = True
         Catch ex As Exception
@@ -756,6 +765,10 @@ Partial Public Class PurchasingReceiveView
             oReceive.DeleteReceive(ReceiveID)
             oReceive.DeleteReceiveDetail(ReceiveID)
             '------------
+            ' Document Trace
+            Dim BL As New DocumentTraceBL(conn)
+            BL.Transaction = transaction
+            BL.Insert(New DocumentTraceClass(0, "P/O", hidPOID.Value, Trim(hidPOID.Value) & "R" & Trim(hidRID.Value), Session("UserName"), Now, "I"))
             transaction.Commit()
             ExcuteSuccess = True
         Catch ex As Exception
