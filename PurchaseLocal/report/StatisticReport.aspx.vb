@@ -58,7 +58,7 @@ Public Class StatisticReport
                 For i As Integer = 1 To 12
                     sizes(0, i - 1) = New DataView(dt, "Month=" & i & " AND KPIDays = " & kpiday, "PRNo", DataViewRowState.CurrentRows).ToTable(True, "PRNo").Rows.Count
                     sizes(1, i - 1) = New DataView(dt, "Month=" & i & " AND KPIDays = " & kpiday & " AND Status = 3", "PRNo", DataViewRowState.CurrentRows).ToTable(True, "PRNo").Rows.Count
-                    sizes(2, i - 1) = New DataView(dt, "Month=" & i & " AND KPIDays = " & kpiday & " AND Delivery > " & i & " AND SpecialSpec  = 1 AND Status <> 3 ", "PRNo", DataViewRowState.CurrentRows).ToTable(True, "PRNo").Rows.Count
+                    sizes(2, i - 1) = New DataView(dt, "Month=" & i & " AND KPIDays = " & kpiday & " AND Delivery > " & i & " AND SpecialSpec  = 1 AND Status <> 3 AND UpdateStock = 0 ", "PRNo", DataViewRowState.CurrentRows).ToTable(True, "PRNo").Rows.Count
                     sizes(3, i - 1) = sizes(0, i - 1) - sizes(1, i - 1) - sizes(2, i - 1)
                     sizes(4, i - 1) = New DataView(dt, "Month=" & i & " AND KPIDays = " & kpiday & " AND Status <> 3 AND SpecialSpec  = 0 ", "PRNo", DataViewRowState.CurrentRows).ToTable(True, "PRNo").Rows.Count
                     sizes(5, i - 1) = New DataView(dt, "Month=" & i & " AND KPIDays = " & kpiday & " AND Status <> 3 AND SpecialSpec  = 1 ", "PRNo", DataViewRowState.CurrentRows).ToTable(True, "PRNo").Rows.Count

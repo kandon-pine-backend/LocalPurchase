@@ -209,7 +209,7 @@ Public Class Utility
     End Function
 
     '-- แปลงวันที่ให้อยู่ในรูป d MMM yyyy
-    Public Shared Function FDate(ByVal dDate As Date, Optional ByVal culture As CultureInfo = Nothing) As String
+    Public Shared Function FMDate(ByVal dDate As Date, Optional ByVal culture As CultureInfo = Nothing) As String
         If IsDBNull(dDate) Or dDate = Nothing Then
             Return ""
         Else
@@ -222,7 +222,13 @@ Public Class Utility
             Return dDate.ToString("d MMM yyyy", cul)
         End If
     End Function
-
+    Public Shared Function FDate(ByVal strDate As Object) As String
+        Dim result As String = String.Empty
+        If strDate IsNot DBNull.Value AndAlso Not String.IsNullOrEmpty(strDate.ToString) Then
+            result = CDate(strDate).ToString("dd MMM yyyy")
+        End If
+        Return result
+    End Function
     Public Shared Function PureName(ByVal varTemp As String) As String
         Try
             Dim Name As String = String.Empty

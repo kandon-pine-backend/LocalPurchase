@@ -118,15 +118,15 @@ Partial Public Class PurchaseAssessment
                     If prno <> Utility.NullToString(dr("PRNo")) Then
                         prno = Utility.NullToString(dr("PRNo"))
                         ltReport.Text &= "<tr onclick='showLayer(A" & prno.Replace("-", "") & ")';>
-                                            <td>" & Utility.FDate(Utility.NullToDateTime(dr("RequestDate"))) & "</td>
+                                            <td>" & Utility.FMDate(Utility.NullToDateTime(dr("RequestDate"))) & "</td>
                                             <td><a href='../../WebPurchaseRequest/PRView.aspx?btMove=Find&cFind=" & prno & "'>" & prno & "</a></td>
                                             <td>" & Utility.NullToString(dr("RequestBy")) & "</td>
                                             <td>" & Utility.NullToString(dr("Purpose")) & "</td>
                                             <td>" & Utility.NullToString(dr("AcknowledgeBy")) & "</td>
-                                            <td>" & Utility.FDate(Utility.NullToDateTime(dr("AcknowledgeDate"))) & "</td>
+                                            <td>" & Utility.FMDate(Utility.NullToDateTime(dr("AcknowledgeDate"))) & "</td>
                                             <td>" & Utility.FNumber(Utility.NullToInteger(dr("TimingAck")), 2, True, "") & "</td>
                                             <td>" & Utility.NullToString(dr("ApprovedBy")) & "</td>
-                                            <td>" & Utility.FDate(Utility.NullToDateTime(dr("ApprovedDate"))) & "</td>
+                                            <td>" & Utility.FMDate(Utility.NullToDateTime(dr("ApprovedDate"))) & "</td>
                                             <td>" & Utility.FNumber(Utility.NullToInteger(dr("ClearSpec")), 2, True, "") & "</td>
                                             <td>" & IIf(Utility.NullToInteger(dr("TotalDateReceive")) > kpiday, "<img src='../images/icCheck_No.gif' />", "<img src='../images/icCheck_Approve.gif' />") & "</td>
                                             <td>" & Utility.NullToString(dr("CauseName")) & "</td>
@@ -148,11 +148,11 @@ Partial Public Class PurchaseAssessment
                             If purchasdId <> Utility.NullToInteger(r("PurchaseID")) Then
                                 purchasdId = Utility.NullToInteger(r("PurchaseID"))
                                 ltReport.Text &= "<tr>
-                                                <td>" & Utility.FDate(Utility.NullToDateTime(r("DateOrder"))) & "</td>
+                                                <td>" & Utility.FMDate(Utility.NullToDateTime(r("DateOrder"))) & "</td>
                                                 <td><a href='../PurchasingView.aspx?btMove=Find&cFind=" & purchasdId & "'>" & purchasdId & "</a></td>
                                                 <td><a href='../../Entry/SupplierView.asp?btMove=Find&cFind=" & Utility.NullToString(r("SupplierID")) & "'>" & Utility.NullToString(r("SupplierName")) & "</a></td>
-                                                <td>" & Utility.FDate(Utility.NullToDateTime(r("ETD"))) & "</td>
-                                                <td>" & Utility.FDate(Utility.NullToDateTime(r("DateArrive"))) & "</td>
+                                                <td>" & Utility.FMDate(Utility.NullToDateTime(r("ETD"))) & "</td>
+                                                <td>" & Utility.FMDate(Utility.NullToDateTime(r("DateArrive"))) & "</td>
                                                 <td>" & Utility.NullToInteger(r("TotalDateReceive")) & "</td>
                                               </tr>"
                             End If
@@ -190,15 +190,15 @@ Partial Public Class PurchaseAssessment
             If _prno <> Utility.NullToString(dr("PRNo")) Then
                 _prno = Utility.NullToString(dr("PRNo"))
                 ltReport.Text &= "<tr onclick='showLayer(A" & _prno.Replace("-", "") & ")';>
-                                            <td>" & Utility.FDate(Utility.NullToDateTime(dr("RequestDate"))) & "</td>
+                                            <td>" & Utility.FMDate(Utility.NullToDateTime(dr("RequestDate"))) & "</td>
                                             <td><a href='../../WebPurchaseRequest/PRView.aspx?btMove=Find&cFind=" & _prno & "'>" & _prno & "</a></td>
                                             <td>" & Utility.NullToString(dr("RequestBy")) & "</td>
                                             <td>" & Utility.NullToString(dr("Purpose")) & "</td>
                                             <td>" & Utility.NullToString(dr("AcknowledgeBy")) & "</td>
-                                            <td>" & Utility.FDate(Utility.NullToDateTime(dr("AcknowledgeDate"))) & "</td>
+                                            <td>" & Utility.FMDate(Utility.NullToDateTime(dr("AcknowledgeDate"))) & "</td>
                                             <td>" & Utility.FNumber(Utility.NullToInteger(dr("TimingAck")), 2, True, "") & "</td>
                                             <td>" & Utility.NullToString(dr("ApprovedBy")) & "</td>
-                                            <td>" & Utility.FDate(Utility.NullToDateTime(dr("ApprovedDate"))) & "</td>
+                                            <td>" & Utility.FMDate(Utility.NullToDateTime(dr("ApprovedDate"))) & "</td>
                                             <td>" & Utility.FNumber(Utility.NullToInteger(dr("ClearSpec")), 2, True, "") & "</td>
                                             <td>" & IIf(Utility.NullToInteger(dr("TotalDateReceive")) > kpiday, "<img src='../images/icCheck_No.gif' />", "<img src='../images/icCheck_Approve.gif' />") & "</td>
                                             <td>" & Utility.NullToString(dr("CauseName")) & "</td>
@@ -220,11 +220,11 @@ Partial Public Class PurchaseAssessment
                     If purchasdId <> Utility.NullToInteger(r("PurchaseID")) Then
                         purchasdId = Utility.NullToInteger(r("PurchaseID"))
                         ltReport.Text &= "<tr>
-                                                <td>" & Utility.FDate(Utility.NullToDateTime(r("DateOrder"))) & "</td>
+                                                <td>" & Utility.FMDate(Utility.NullToDateTime(r("DateOrder"))) & "</td>
                                                 <td><a href='../PurchasingView.aspx?btMove=Find&cFind=" & purchasdId & "'>" & purchasdId & "</a></td>
                                                 <td><a href='../../Entry/SupplierView.asp?btMove=Find&cFind=" & Utility.NullToString(r("SupplierID")) & "'>" & Utility.NullToString(r("SupplierName")) & "</a></td>
-                                                <td>" & Utility.FDate(Utility.NullToDateTime(r("ETD"))) & "</td>
-                                                <td>" & Utility.FDate(Utility.NullToDateTime(r("DateArrive"))) & "</td>
+                                                <td>" & Utility.FMDate(Utility.NullToDateTime(r("ETD"))) & "</td>
+                                                <td>" & Utility.FMDate(Utility.NullToDateTime(r("DateArrive"))) & "</td>
                                                 <td>" & Utility.NullToInteger(r("TotalDateReceive")) & "</td>
                                               </tr>"
                     End If
