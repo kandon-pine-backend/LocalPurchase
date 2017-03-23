@@ -624,28 +624,12 @@ Partial Public Class PurchasingView
     End Sub
 
     Protected Sub btDel_Click(ByVal sender As Object, ByVal e As EventArgs) Handles btDel.Click
-        Dim conn As SqlConnection = DBConnection.connection
-        conn.Open()
-        Dim transaction As SqlTransaction = conn.BeginTransaction()
         Try
-            Dim clsPurchaseLocal = New clsPurchaseLocal(conn, transaction)
-            clsPurchaseLocal.DeletePurchasing(hidPOID.Value)
-            clsPurchaseLocal.DeleteDetailedPurchasing(hidPOID.Value)
-            'Clear PR
-            clsPurchaseLocal.ClearPR(hidPOID.Value)
-
-            ' Document Trace
-            Dim BL As New DocumentTraceBL(conn)
-            BL.Insert(New DocumentTraceClass(0, "P/O", hidPOID.Value, Trim(hidPOID.Value) & "R" & Trim(hidRID.Value), Session("UserName"), Now, "D"))
-            BL.Transaction = transaction
-            transaction.Commit()
-        Catch ex As Exception
-            transaction.Rollback()
-            Throw ex
-        Finally
-            conn.Close()
+            Delete(hidPOID.Value)
             Dim url As String = "PurchasingList.aspx"
             Response.Redirect(url)
+        Catch ex As Exception
+            Throw ex
         End Try
     End Sub
 
@@ -1025,6 +1009,31 @@ Partial Public Class PurchasingView
                     clsPurchaseLocal.InsertEvaluation(hidPOID.Value, Str)
                 Next
             End If
+            transaction.Commit()
+        Catch ex As Exception
+            transaction.Rollback()
+            Throw ex
+        Finally
+            transaction = Nothing
+            conn.Close()
+        End Try
+    End Sub
+
+    Private Sub Delete(purchaseId As Integer)
+        Dim conn As SqlConnection = DBConnection.connection
+        conn.Open()
+        Dim transaction As SqlTransaction = conn.BeginTransaction()
+        Try
+            Dim clsPurchaseLocal = New clsPurchaseLocal(conn, transaction)
+            clsPurchaseLocal.DeletePurchasing(purchaseId)
+            clsPurchaseLocal.DeleteDetailedPurchasing(purchaseId)
+            'Clear PR
+            clsPurchaseLocal.ClearPR(purchaseId)
+
+            ' Document Trace
+            Dim BL As New DocumentTraceBL(conn)
+            BL.Transaction = transaction
+            BL.Insert(New DocumentTraceClass(0, "P/O", purchaseId, Trim(purchaseId) & "R" & Trim(hidRID.Value), Session("UserName"), Now, "D"))
             transaction.Commit()
         Catch ex As Exception
             transaction.Rollback()

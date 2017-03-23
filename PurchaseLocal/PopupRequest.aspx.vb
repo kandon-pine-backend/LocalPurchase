@@ -43,12 +43,14 @@ Partial Public Class PopupRequest
                     condition &= " AND Status = 3 "
                 Case "NotCancel"
                     condition &= " AND Status <> 3 "
+                Case "ByKPI"
+                    condition &= " AND Status <> 3 AND SpecialSpec  = 0 AND Status <> 3 AND SpecialSpec  = 0 "
                 Case "KPIOK"
                     condition &= " AND Status <> 3 AND SpecialSpec  = 0 AND  TotalPR <= KPIDays "
                 Case "Confirm"
                     condition &= " AND Status <> 3 AND SpecialSpec  = 1 "
                 Case "NotKPI"
-                    condition &= " AND ((Status <> 3   AND TotalPR > " & hidKPIDay.Value & " AND SpecialSpec  = 0) OR (SpecialSpec  = 1 AND Confirm > 0 AND Status <> 3 ))  "
+                    condition &= " AND ((Status <> 3   AND TotalPR > " & hidKPIDay.Value & " AND SpecialSpec  = 0) OR (SpecialSpec  = 1 AND Confirm > 0 AND Status <> 3 AND UpdateStock = 1))  "
                 Case "Ship"
                     condition &= " AND Status <> 3 AND SpecialSpec  = 1 AND Delivery > " & hidMonth.Value
             End Select

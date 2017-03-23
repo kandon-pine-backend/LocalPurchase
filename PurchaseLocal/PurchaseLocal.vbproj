@@ -133,6 +133,7 @@
     <Content Include="report\ReportEvaluationSupplier.aspx" />
     <Content Include="report\ReportProblemOrderLate.aspx" />
     <Content Include="report\SearchPurchaseGroupOfYear.aspx" />
+    <Content Include="report\StatisticReport.aspx" />
     <Content Include="script\jquery-1.4.4.min.js" />
     <Content Include="script\jquery-ui-1.8.10.custom.min.js" />
     <Content Include="script\jscalendar\bugtest-hidden-selects.html" />
@@ -410,6 +411,13 @@
     <None Include="script\jscalendar\test.php" />
     <None Include="script\jscalendar\Thumbs.db" />
     <Content Include="bin\AjaxControlToolkit.dll" />
+    <Compile Include="report\StatisticReport.aspx.designer.vb">
+      <DependentUpon>StatisticReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="report\StatisticReport.aspx.vb">
+      <DependentUpon>StatisticReport.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
     <Compile Include="StoreChkStockRemainView.aspx.designer.vb">
       <DependentUpon>StoreChkStockRemainView.aspx</DependentUpon>
     </Compile>

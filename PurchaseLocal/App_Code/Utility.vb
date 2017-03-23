@@ -1,14 +1,24 @@
-﻿Option Strict On
-Option Explicit On
-
-Imports System.Data
+﻿Imports System.Data
 Imports System.Text.RegularExpressions
 Imports System.Xml
 Imports System.Collections.Generic
 Imports System.IO
-
+Imports System.Globalization
 Public Class Utility
     'GetLastDayOfMonth
+    Private Shared culEN As New System.Globalization.CultureInfo("en-US")
+    Private Shared culTH As New System.Globalization.CultureInfo("th-TH")
+    Public Shared ReadOnly Property CultureEn() As CultureInfo
+        Get
+            Return culEN
+        End Get
+    End Property
+
+    Public Shared ReadOnly Property CultureTh() As CultureInfo
+        Get
+            Return culTH
+        End Get
+    End Property
     Public Shared Function GetLastDayOfMonth(ByVal CurrentDate As DateTime) As DateTime
         With CurrentDate
             Return (New DateTime(.Year, .Month, Date.DaysInMonth(.Year, .Month)))
@@ -198,12 +208,19 @@ Public Class Utility
         Return reuslt
     End Function
 
-    Public Shared Function FDate(ByVal strDate As Object) As String
-        Dim result As String = String.Empty
-        If strDate IsNot DBNull.Value AndAlso Not String.IsNullOrEmpty(strDate.ToString) Then
-            result = CDate(strDate).ToString("dd MMM yyyy")
+    '-- แปลงวันที่ให้อยู่ในรูป d MMM yyyy
+    Public Shared Function FDate(ByVal dDate As Date, Optional ByVal culture As CultureInfo = Nothing) As String
+        If IsDBNull(dDate) Or dDate = Nothing Then
+            Return ""
+        Else
+            Dim cul As CultureInfo
+            If culture Is Nothing Then
+                cul = culEN
+            Else
+                cul = culture
+            End If
+            Return dDate.ToString("d MMM yyyy", cul)
         End If
-        Return result
     End Function
 
     Public Shared Function PureName(ByVal varTemp As String) As String
@@ -265,5 +282,221 @@ Public Class Utility
             output = dr(ColName).ToString
         End If
         Return output
+    End Function
+    Public Shared Function Devide(ByVal number As Single, ByVal devider As Single) As Single
+        If devider = 0 Then
+            Return 0
+        Else
+            Return number / devider
+        End If
+    End Function
+
+#Region "STRING TO ..."
+
+    Public Shared Function StringToDouble(ByVal value As String) As Double
+        If value Is Nothing Or value = "" Then
+            Return 0
+        Else
+            Dim nAmt As Double
+            If Double.TryParse(value, nAmt) Then
+                Return nAmt
+            Else
+                Return 0
+            End If
+        End If
+    End Function
+
+    Public Shared Function StringToDate(ByVal value As String) As Date
+        Dim d As Date
+        If Date.TryParse(value, culEN, Globalization.DateTimeStyles.None, d) Then
+            Return d
+        ElseIf Date.TryParse(value, culTH, Globalization.DateTimeStyles.None, d) Then
+            Return d
+        Else
+            Return Nothing
+        End If
+    End Function
+
+    Public Shared Function StringToTime(ByVal value As String) As Date
+        value = value.Replace(".", ":")
+        Dim d As Date
+        If Date.TryParse(value, culEN, Globalization.DateTimeStyles.None, d) Then
+            Return Date.MinValue.AddTicks(d.TimeOfDay.Ticks)
+        Else
+            Return Nothing
+        End If
+    End Function
+
+    Public Shared Function StringToInt(ByVal val As String) As Integer
+        If val = String.Empty Then
+            Return 0
+        Else
+            Dim n As Integer
+            If Integer.TryParse(val, n) Then
+                Return n
+            Else
+                Return 0
+            End If
+        End If
+    End Function
+
+    Public Shared Function StringToLong(ByVal val As String) As Long
+        If val = String.Empty Then
+            Return 0
+        Else
+            Dim n As Long
+            If Long.TryParse(val, n) Then
+                Return n
+            Else
+                Return 0
+            End If
+        End If
+    End Function
+
+    Public Shared Function StringToBoolean(ByVal val As String) As Boolean
+        If val = String.Empty Then
+            Return False
+        ElseIf val.ToUpper = "TRUE" Or val.ToUpper = "YES" Then
+            Return True
+        ElseIf val.ToUpper = "FALSE" Or val.ToUpper = "NO" Then
+            Return False
+        ElseIf IsNumeric(val) Then
+            If CInt(val) = 0 Then
+                Return False
+            Else
+                Return True
+            End If
+        Else
+            Return False
+        End If
+    End Function
+
+#End Region
+
+#Region "NULL TO ..."
+
+    Public Shared Function NullToString(ByVal value) As String
+        If IsDBNull(value) Then
+            Return ""
+        ElseIf value Is Nothing Or value = Nothing Then
+            Return ""
+        ElseIf (TypeOf value Is String Or TypeOf value Is Char) AndAlso value = Chr(0) Then
+            Return ""
+        Else
+            Return value.ToString()
+        End If
+    End Function
+
+    Public Shared Function NullToInteger(ByVal value) As Integer
+        If IsDBNull(value) Then
+            Return 0
+        Else
+            Return value
+        End If
+    End Function
+
+    Public Shared Function NullToDouble(ByVal value) As Double
+        If IsDBNull(value) Then
+            Return 0
+        Else
+            Return value
+        End If
+    End Function
+
+    Public Shared Function NullToSingle(ByVal value) As Single
+        If IsDBNull(value) Then
+            Return 0
+        Else
+            Return value
+        End If
+    End Function
+
+    Public Shared Function NullToDateTime(ByVal value) As DateTime
+        If IsDBNull(value) Then
+            Return Nothing
+        Else
+            Return value
+        End If
+    End Function
+
+    Public Shared Function NullToBoolean(ByVal value) As Boolean
+        If IsDBNull(value) Then
+            Return False
+        Else
+            Return value
+        End If
+    End Function
+
+    Public Shared Function NullToTriState(ByVal value) As TriState
+        If IsDBNull(value) Then
+            Return TriState.UseDefault
+        ElseIf value Then
+            Return TriState.True
+        Else
+            Return TriState.False
+        End If
+    End Function
+
+    'Public Shared Function NullToObject(ByVal value) As Object
+    '    If IsDBNull(value) Then
+    '        Return Nothing
+    '    Else
+    '        Return value
+    '    End If
+    'End Function
+
+    Public Shared Function NullToObject(ByVal row As DataRow, ByVal columnName As String) As Object
+        'Dim col As DataColumn = row.Table.Columns(columnName)
+        'Select Case col.DataType.Name
+        '    Case "String"
+        '        Return NullToString(row(columnName))
+        '    Case "Interger"
+        '        Return NullToInteger(row(columnName))
+        '    Case "Double"
+        '        Return NullToDouble(row(columnName))
+        '    Case Else
+        '        Return NullToObject(row(columnName))
+        'End Select
+        Return NullToObject(row.Table.Columns(columnName).DataType.Name, row(columnName))
+    End Function
+
+    Public Shared Function NullToObject(ByVal row As DataRowView, ByVal columnName As String) As Object
+        Return NullToObject(row.DataView.Table.Columns(columnName).DataType.Name, row(columnName))
+    End Function
+
+    Public Shared Function NullToObject(ByVal typeName As String, ByVal value As Object) As Object
+
+        Select Case typeName
+            Case "String", "Char"
+                Return NullToString(value)
+            Case "Interger", "Int16", "Int32", "Int64"
+                Return NullToInteger(value)
+            Case "Double"
+                Return NullToDouble(value)
+            Case Else
+                'Return NullToObject(row(columnName))
+                Return value
+        End Select
+    End Function
+
+#End Region
+    '-- แปลงตัวเลขใหนอยู่ในรูป #,##0.00 (กำหนดตำแหน่งทศนิยมได้)
+    Public Shared Function FNumber(ByVal value As Double, Optional ByVal digit As Integer = 2, Optional ByVal isHideZeroDecimal As Boolean = False, Optional ByVal zerotext As String = "#.##") As String
+        If value = 0 AndAlso zerotext <> "#.##" Then
+            Return zerotext
+        Else
+            Dim sFormat As String = "#,##0"
+            If digit > 0 Then
+                sFormat &= "."
+                sFormat = sFormat.PadRight(6 + digit, "0")
+            End If
+            If isHideZeroDecimal Then
+                Dim sDot As String = "."
+                sDot = sDot.PadRight(digit + 1, "0")
+                Return value.ToString(sFormat).Replace(sDot, "")
+            Else
+                Return value.ToString(sFormat)
+            End If
+        End If
     End Function
 End Class

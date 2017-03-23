@@ -64,8 +64,8 @@ Partial Public Class PurchasingPreview
 
 #Region "GetParameter"
     Private Sub GetParameter()
-        hidPOID.Value = Request("PurchaseID")
-        hidRID.Value = Request("RevisionID")
+        hidPOID.Value = Trim(Request("PurchaseID"))
+        hidRID.Value = Trim(Request("RevisionID"))
     End Sub
 #End Region
 

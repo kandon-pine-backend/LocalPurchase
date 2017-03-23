@@ -434,11 +434,24 @@
                         Dim division As Double = 0.0
                         For s As Integer = c7Quater To (f * 3)
                             division += (dt.Compute("Count(PRNO)", "Month=" & s & " AND KPIDays = 7 ") - dt.Compute("Count(PRNO)", "Month=" & s & " AND KPIDays = 7 AND Status = 3 ")) - dt.Compute("Count(PRNO)", "SpecialSpec  = 1 AND Status <> 3 AND KPIDays = 7 AND Delivery > " & s & " AND Month = " & s)
-                            quater += dt.Compute("Count(PRNO)", "Month=" & s & " AND KPIDays = 7 AND SpecialSpec  = 0 AND Status <> 3") + dt.Compute("Count(PRNO)", "Month=" & s & " AND KPIDays = 7 AND SpecialSpec  = 1 AND Status <> 3") - _
-                                                                                             (dt.Compute("Count(PRNO)", "Month=" & s & " AND KPIDays = 7 AND TotalPR > KPIDays AND Status <> 3 AND SpecialSpec  = 0") + _
+                            quater += dt.Compute("Count(PRNO)", "Month=" & s & " AND KPIDays = 7 AND SpecialSpec  = 0 AND Status <> 3") + dt.Compute("Count(PRNO)", "Month=" & s & " AND KPIDays = 7 AND SpecialSpec  = 1 AND Status <> 3") -
+                                                                                             (dt.Compute("Count(PRNO)", "Month=" & s & " AND KPIDays = 7 AND TotalPR > KPIDays AND Status <> 3 AND SpecialSpec  = 0") +
                                                                                               +dt.Compute("Count(PRNO)", "Month=" & s & " AND KPIDays = 7 AND SpecialSpec  = 1 AND Confirm > 0 AND Status <> 3"))
                             c7Quater += 1
+                            Dim d As Double = (dt.Compute("Count(PRNO)", "Month=" & s & " AND KPIDays = 7 ") - dt.Compute("Count(PRNO)", "Month=" & s & " AND KPIDays = 7 AND Status = 3 ")) - dt.Compute("Count(PRNO)", "SpecialSpec  = 1 AND Status <> 3 AND KPIDays = 7 AND Delivery > " & s & " AND Month = " & s)
+                            Dim q As Double = dt.Compute("Count(PRNO)", "Month=" & s & " AND KPIDays = 7 AND SpecialSpec  = 0 AND Status <> 3") + dt.Compute("Count(PRNO)", "Month=" & s & " AND KPIDays = 7 AND SpecialSpec  = 1 AND Status <> 3") -
+                                                                                                             (dt.Compute("Count(PRNO)", "Month=" & s & " AND KPIDays = 7 AND TotalPR > KPIDays AND Status <> 3 AND SpecialSpec  = 0") +
+                                                                                                              +dt.Compute("Count(PRNO)", "Month=" & s & " AND KPIDays = 7 AND SpecialSpec  = 1 AND Confirm > 0 AND Status <> 3"))
+                            If q > 0 Then
+                                Response.Write("Month : " & d & " = " & dt.Compute("Count(PRNO)", "Month=" & s & " AND KPIDays = 7 ") & " -  " & dt.Compute("Count(PRNO)", "Month=" & s & " AND KPIDays = 7 AND Status = 3 ") & " - " & dt.Compute("Count(PRNO)", "SpecialSpec  = 1 AND Status <> 3 AND KPIDays = 7 AND Delivery > " & s & " AND Month = " & s) & "<br/>")
+                                Response.Write("Divsion :" & q & " = " & dt.Compute("Count(PRNO)", "Month=" & s & " AND KPIDays = 7 AND SpecialSpec  = 0 AND Status <> 3") & " + " & dt.Compute("Count(PRNO)", "Month=" & s & " AND KPIDays = 7 AND SpecialSpec  = 1 AND Status <> 3") & " - (" & dt.Compute("Count(PRNO)", "Month=" & s & " AND KPIDays = 7 AND TotalPR > KPIDays AND Status <> 3 AND SpecialSpec  = 0") & " + " & dt.Compute("Count(PRNO)", "Month=" & s & " AND KPIDays = 7 AND SpecialSpec  = 1 AND Confirm > 0 AND Status <> 3") & ") <br/>")
+                            End If
                         Next
+
+                        If quater > 0 Then
+                            Response.Write(quater & "<br/>")
+                            Response.Write(division & "<br/>")
+                        End If
                         Dim result As Double = 0.0
                         If division > 0 Then
                             result = (quater / division) * 100

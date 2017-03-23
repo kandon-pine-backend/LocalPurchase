@@ -31,6 +31,7 @@ Partial Public Class StaticPurchaseOrder
     End Sub
 
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
+        Response.Redirect("StatisticReport.aspx")
         Try
             If Not IsPostBack Then
                 If Request("QMon") IsNot Nothing Then Session("Month") = Request("QMon")
