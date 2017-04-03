@@ -60,11 +60,17 @@
     <Reference Include="CrystalDecisions.Shared, Version=10.5.3700.0, Culture=neutral, PublicKeyToken=692fbea5521e1304" />
     <Reference Include="PINE.Common.DocumentTrace.BL, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\PINE\DLL\PINE.Common.DocumentTrace.BL.dll</HintPath>
+      <HintPath>..\..\..\GitRepo\PINE\DLL\PINE.Common.DocumentTrace.BL.dll</HintPath>
     </Reference>
     <Reference Include="PINE.Common.DocumentTrace.Data, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\PINE\DLL\PINE.Common.DocumentTrace.Data.dll</HintPath>
+      <HintPath>..\..\..\GitRepo\PINE\DLL\PINE.Common.DocumentTrace.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="PINE.Stock.Location.BL">
+      <HintPath>..\..\..\GitRepo\PINE\DLL\PINE.Stock.Location.BL.dll</HintPath>
+    </Reference>
+    <Reference Include="PINE.Stock.Location.Data">
+      <HintPath>..\..\..\GitRepo\PINE\DLL\PINE.Stock.Location.Data.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />
@@ -365,6 +371,7 @@
       <Generator>MyApplicationCodeGenerator</Generator>
       <LastGenOutput>Application.Designer.vb</LastGenOutput>
     </None>
+    <None Include="My Project\PublishProfiles\Localhost.pubxml" />
     <None Include="My Project\PublishProfiles\WebPurchaseLocal.pubxml" />
     <None Include="My Project\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
@@ -381,19 +388,12 @@
     <Content Include="StoreChkStockMonthEntry.aspx" />
     <Content Include="Products\ProductNameCompareSTO.aspx" />
     <Content Include="Products\testReplace.aspx" />
-    <Content Include="StockTransferList.aspx" />
     <Content Include="PopupLot.aspx" />
-    <Content Include="StockTransferEntry.aspx" />
     <Content Include="StockBalance.aspx" />
     <Content Include="StockSummary.aspx" />
-    <Content Include="StockTransferView.aspx" />
     <Content Include="StoreChkStockMonthList.aspx" />
     <Content Include="StoreChkStockRangeEntry.aspx" />
     <Content Include="StoreChkStockFinalView.aspx" />
-    <Content Include="StoreRedirect.aspx" />
-    <Content Include="StoreView.aspx" />
-    <Content Include="StoreEntry.aspx" />
-    <Content Include="StoreList.aspx" />
     <Content Include="index.htm" />
     <Content Include="PurchasingReceiveView.aspx" />
     <Content Include="PurchasingReceiveEntry.aspx" />
@@ -459,13 +459,6 @@
       <DependentUpon>testReplace.aspx</DependentUpon>
       <SubType>ASPXCodebehind</SubType>
     </Compile>
-    <Compile Include="StockTransferList.aspx.designer.vb">
-      <DependentUpon>StockTransferList.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="StockTransferList.aspx.vb">
-      <DependentUpon>StockTransferList.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
     <Compile Include="PopupLot.aspx.designer.vb">
       <DependentUpon>PopupLot.aspx</DependentUpon>
     </Compile>
@@ -474,13 +467,6 @@
       <SubType>ASPXCodebehind</SubType>
     </Compile>
     <Compile Include="ListManagement.vb" />
-    <Compile Include="StockTransferEntry.aspx.designer.vb">
-      <DependentUpon>StockTransferEntry.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="StockTransferEntry.aspx.vb">
-      <DependentUpon>StockTransferEntry.aspx</DependentUpon>
-      <SubType>ASPXCodebehind</SubType>
-    </Compile>
     <Compile Include="StockBalance.aspx.designer.vb">
       <DependentUpon>StockBalance.aspx</DependentUpon>
     </Compile>
@@ -493,13 +479,6 @@
     </Compile>
     <Compile Include="StockSummary.aspx.vb">
       <DependentUpon>StockSummary.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="StockTransferView.aspx.designer.vb">
-      <DependentUpon>StockTransferView.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="StockTransferView.aspx.vb">
-      <DependentUpon>StockTransferView.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="StoreChkStockMonthList.aspx.designer.vb">
@@ -522,34 +501,6 @@
     <Compile Include="StoreChkStockFinalView.aspx.vb">
       <DependentUpon>StoreChkStockFinalView.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="StoreRedirect.aspx.designer.vb">
-      <DependentUpon>StoreRedirect.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="StoreRedirect.aspx.vb">
-      <DependentUpon>StoreRedirect.aspx</DependentUpon>
-      <SubType>ASPXCodebehind</SubType>
-    </Compile>
-    <Compile Include="StoreView.aspx.designer.vb">
-      <DependentUpon>StoreView.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="StoreView.aspx.vb">
-      <DependentUpon>StoreView.aspx</DependentUpon>
-      <SubType>ASPXCodebehind</SubType>
-    </Compile>
-    <Compile Include="StoreEntry.aspx.designer.vb">
-      <DependentUpon>StoreEntry.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="StoreEntry.aspx.vb">
-      <DependentUpon>StoreEntry.aspx</DependentUpon>
-      <SubType>ASPXCodebehind</SubType>
-    </Compile>
-    <Compile Include="StoreList.aspx.designer.vb">
-      <DependentUpon>StoreList.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="StoreList.aspx.vb">
-      <DependentUpon>StoreList.aspx</DependentUpon>
-      <SubType>ASPXCodebehind</SubType>
     </Compile>
     <Compile Include="PurchasingReceiveView.aspx.designer.vb">
       <DependentUpon>PurchasingReceiveView.aspx</DependentUpon>
@@ -608,13 +559,6 @@
       <DependentUpon>ProductEntry.aspx</DependentUpon>
       <SubType>ASPXCodebehind</SubType>
     </Compile>
-    <Compile Include="testR.aspx.designer.vb">
-      <DependentUpon>testR.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="testR.aspx.vb">
-      <DependentUpon>testR.aspx</DependentUpon>
-      <SubType>ASPXCodebehind</SubType>
-    </Compile>
     <Compile Include="Web References\DeliveryJobServices\Reference.vb">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -628,7 +572,6 @@
     <Content Include="css\print.css" />
     <Content Include="Products\ProductEntry.aspx" />
     <Content Include="script\utility.js" />
-    <Content Include="testR.aspx" />
     <None Include="Web References\DeliveryJobServices\DeliveryJobService.disco" />
     <None Include="Web References\DeliveryJobServices\DeliveryJobService.wsdl" />
     <None Include="Web References\DeliveryJobServices\Reference.map">

@@ -294,10 +294,11 @@
                                                         </table>
                                                     </FooterTemplate>
                                                 </asp:Repeater>
+                       <div style="text-align:right" >Set Location : <asp:Literal ID="litSetLocation" runat="server"></asp:Literal></div>
+                       <br />
                      </ItemTemplate> 
                      </asp:Repeater>
-                     
-                          
+
                                 
                             
             </td>

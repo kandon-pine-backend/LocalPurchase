@@ -137,13 +137,13 @@ Public Class DBConnection
     'End Function
     Public Shared Function GetConnByCompanyID(ByVal CompanyID As Integer) As SqlConnection
         Select Case CompanyID
-            Case 7
+            Case 3, 7
                 'PIM
-                Return connection1
-            Case 6
+                Return connection1()
+            Case 2, 6
                 'P/M
-                Return connection2
-            Case 5
+                Return connection2()
+            Case 1, 5
                 'P/P
                 Return connection3
             Case Else

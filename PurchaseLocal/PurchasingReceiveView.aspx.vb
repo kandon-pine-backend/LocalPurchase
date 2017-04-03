@@ -4,11 +4,16 @@ Imports PurchaseLocalData
 Imports System.Data.SqlClient
 Imports PINE.Common.DocumentTrace.BL
 Imports PINE.Common.DocumentTrace.Data
+Imports PINE.Stock.Location.Data
+Imports PINE.Stock.Location.BL
+
 
 Partial Public Class PurchasingReceiveView
     Inherits System.Web.UI.Page
     Public dtWH As New DataTable
     Dim thisCluster As String = "2P"
+
+
 
 #Region " Binding Head "
     Private Sub BindingHeadControl()
@@ -83,6 +88,7 @@ Partial Public Class PurchasingReceiveView
             Dim btDel As Button = e.Item.FindControl("btDel")
             Dim btRollback As Button = e.Item.FindControl("btRollback")
             Dim litReceiveDate As Literal = e.Item.FindControl("litReceiveDate")
+            Dim litSetLocation As Literal = e.Item.FindControl("litSetLocation")
             Dim rptReceive As Repeater = e.Item.FindControl("rptReceive")
             AddHandler rptReceive.ItemDataBound, AddressOf rptReceive_ItemDataBound
 
@@ -112,6 +118,10 @@ Partial Public Class PurchasingReceiveView
             rptReceive.DataSource = dt
             rptReceive.DataBind()
             '----------------------------------------------------------
+
+            '--------------- SHOW Location -------------------------
+            ShowSetLocation(litSetLocation, ReceiveID)
+            '-------------------------------------------------------
         End If
     End Sub
     Private Sub rptReceiveAll_ItemCommand(ByVal source As Object, ByVal e As System.Web.UI.WebControls.RepeaterCommandEventArgs) Handles rptReceiveAll.ItemCommand
@@ -175,7 +185,28 @@ Partial Public Class PurchasingReceiveView
 
         End If
     End Sub
+    Private Sub ShowSetLocation(litSetLocation As Literal, ReceiveID As Integer)
+        Dim BL As New StoreBL(DBConnection.GetConnByCompanyID(DBConnection.CompanyID))
+        Dim store As StoreClass = BL.GetClassByID_Cluster(ReceiveID, thisCluster)
+        Dim imgLocation As String = ""
+        If store Is Nothing Then
+            store = New StoreClass(ReceiveID, thisCluster, Nothing, False, "", Nothing, "")
+            'ช่องว่าง
+            imgLocation = "/ImageLibrary/icChecking.gif"
+        Else
+            Select Case store.UpdateStock
+                Case True
+                    'เครื่องหมายถูกสีเขียว
+                    imgLocation = "/ImageLibrary/icCheck_Approve.gif"
+                Case False
+                    'เครื่องหมายถูกสีดำ
+                    imgLocation = "/ImageLibrary/icChecked.gif"
+            End Select
+        End If
 
+        litSetLocation.Text = String.Format("<img src='{0}' style='cursor:pointer' onclick='window.location={1}' />", imgLocation, ChrW(34) & BL.GetLink(store) & ChrW(34))
+
+    End Sub
 #End Region
 
 #Region " Utility "
@@ -261,17 +292,14 @@ Partial Public Class PurchasingReceiveView
     Private Function RollbackProcess(ByVal e As System.Web.UI.WebControls.RepeaterCommandEventArgs) As Boolean
         Dim ReceiveID As String = e.CommandArgument ' ถ้ามีการ จัด Shelf ไปแล้วห้าม Rollback
         ' **** ถ้าจะ clsPCGลายทาง ต้อง ใช้ Connection ของ db ปลายทาง connTo
-        Dim oSforRollback As New clsStore(DBConnection.connection, DBConnection.GetCompanyID(DBConnection.poCompany))
-        Dim _dtStore As New DataTable
-        _dtStore = oSforRollback.GetByDocID(ReceiveID, thisCluster)
-        If _dtStore.Rows.Count > 0 Then
-            If _dtStore.Rows(0)("LocationID") IsNot DBNull.Value Then
-                Dim _popup As String = "window.open('StoreRedirect.aspx?DocID=" & ReceiveID & "&Cluster=" & thisCluster & "'," & _
-                                     "'popup_window'," & _
-                                     "'');"
-                ClientScript.RegisterStartupScript(Me.GetType(), "script", _popup, True)
-                Exit Function
-            End If
+        Dim oSforRollback As New StoreBL(DBConnection.GetConnByCompanyID(DBConnection.CompanyID))
+        Dim ObjStore As StoreClass = oSforRollback.GetClassByID_Cluster(ReceiveID, thisCluster)
+        If ObjStore IsNot Nothing AndAlso ObjStore.DocID <> 0 Then
+            Dim _popup As String = "window.open('/StockWeb/Location/StoreRedirect.aspx?DocID=" & ReceiveID & "&Cluster=" & thisCluster & "'," &
+                                 "'popup_window'," &
+                                 "'');"
+            ClientScript.RegisterStartupScript(Me.GetType(), "script", _popup, True)
+            Exit Function
         End If
         ' -------------------------------------------
 

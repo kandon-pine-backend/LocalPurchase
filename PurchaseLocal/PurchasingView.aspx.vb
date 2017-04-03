@@ -636,8 +636,8 @@ Partial Public Class PurchasingView
 
             ' Document Trace
             Dim BL As New DocumentTraceBL(conn)
-            BL.Insert(New DocumentTraceClass(0, "P/O", hidPOID.Value, Trim(hidPOID.Value) & "R" & Trim(hidRID.Value), Session("UserName"), Now, "D"))
             BL.Transaction = transaction
+            BL.Insert(New DocumentTraceClass(0, "P/O", hidPOID.Value, Trim(hidPOID.Value) & "R" & Trim(hidRID.Value), Session("UserName"), Now, "D"))
             transaction.Commit()
         Catch ex As Exception
             transaction.Rollback()
