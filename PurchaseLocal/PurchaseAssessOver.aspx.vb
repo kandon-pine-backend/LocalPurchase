@@ -18,9 +18,9 @@ Partial Public Class PurchaseAssessOver
             Dim dt As New DataTable
 
             Dim condition As String = String.Empty
-            condition = " AND datediff(DAY, RequestDate, isnull(DateArrive, getdate())) - dbo.CountSunday(RequestDate, isnull(DateArrive, getdate())) > 3 " & _
-                         "AND SpecialSpec = 0 " & _
-                         "AND KPIDays = 3 "
+            condition = " AND datediff(DAY, RequestDate, isnull(DateArrive, getdate())) - dbo.CountSunday(RequestDate, isnull(DateArrive, getdate())) > 5 " &
+                         "AND SpecialSpec = 0 " &
+                         "AND KPIDays = 5 "
 
             If InStr(Session("Division"), "PL") > 0 Or InStr(Session("Division"), "PC") > 0 Then
                 condition &= " AND ( AcknowledgeBy = '" & Session("UserName") & "' Or AcknowledgeBy IS NULL) "
@@ -251,5 +251,4 @@ Partial Public Class PurchaseAssessOver
 
 #End Region
 
-  
 End Class

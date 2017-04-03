@@ -2066,27 +2066,57 @@ Public Class clsPurchaseLocal
         End Try
     End Function
 
+    Public Function GetReportAssessmentByDate(ByVal dDate As Date)
+        Try
+            Dim ds As New DataSet
+            Dim cSQL As String = "SELECT DISTINCT PR.PRNO, PR.RequestDate PRDate, AcknowledgeBy, AcknowledgeDate, month(RequestDate) [Month] " &
+                                ", P.KPIDays, PRD.SpecialSpec, PR.Status, SpecialSpec, isnull(datediff(DAY, PO.EstimateDep1, isnull(DateArrive, getdate())) - dbo.CountSunday(PO.EstimateDep1, DateArrive),0) Confirm " &
+                                ", max(datediff(DAY, RequestDate, isnull(DateArrive, getdate())) - dbo.CountSunday(RequestDate, DateArrive)) AS TotalPR,  max(isnull(month(EstimateDep1),0)) Delivery,PO.UpdateStock " &
+                               "FROM PurchaseRequest PR INNER JOIN PurchaseRequestDetail PRD ON PR.PRNO = PRD.PRNO " &
+                               "LEFT JOIN (SELECT DetailedPurchasing.* FROM  DetailedPurchasing INNER JOIN ( " &
+                               "SELECT PurchaseID MPurchaseID,MAX(RevisionID)MRevision FROM Purchasing GROUP BY PurchaseID " &
+                               ") TPO ON PurchaseID = TPO.MPurchaseID AND RevisionID = MRevision " &
+                               ") DP ON PRD.PurchaseID = DP.PurchaseID AND PRD.PurchaseItem = DP.[No] " &
+                               "LEFT JOIN (SELECT Purchasing.* FROM Purchasing INNER JOIN ( " &
+                               "SELECT PurchaseID MPurchaseID,MAX(RevisionID)MRevision FROM Purchasing GROUP BY PurchaseID " &
+                               ") TPO ON Purchasing.PurchaseID = TPO.MPurchaseID AND RevisionID = MRevision) PO ON PO.PurchaseID = DP.PurchaseID " &
+                               "LEFT JOIN Supplier S ON PO.SupplierID = S.SupplierID " &
+                               "LEFT JOIN Products P ON DP.ProductID = P.ProductID OR PRD.ProductID = P.ProductID " &
+                               "LEFT JOIN PurchasingCauseLate PCL ON PR.CauseID = PCL.CauseID " &
+                               "WHERE year(RequestDate) = " & dDate.Year &
+                               "  AND PRD.isCancel = 0 AND PR.Status NOT IN (2)  " &
+                               " GROUP by PR.PRNO, PR.RequestDate, AcknowledgeBy, AcknowledgeDate, P.KPIDays, PRD.SpecialSpec, PR.Status, SpecialSpec, PR.Status " &
+                               ", SpecialSpec, isnull(datediff(DAY, PO.EstimateDep1, isnull(DateArrive, getdate())) - dbo.CountSunday(PO.EstimateDep1, DateArrive), 0), PO.UpdateStock " &
+                               " ORDER BY RequestDate, PRNO ASC "
+            Dim adapter As New SqlDataAdapter(cSQL, conn)
+            adapter.Fill(ds)
+            Return ds.Tables(0)
+        Catch ex As Exception
+            Throw ex
+        End Try
+    End Function
+
     Public Function GetKPIPRNo(ByVal Month As String, ByVal year As String) As DataTable
         Try
             Dim ds As New DataSet
-            Dim cSQL As String = "SELECT DISTINCT PR.PRNO, PR.RequestDate PRDate,RequestBy, AcknowledgeBy, AcknowledgeDate, month(RequestDate) [Month] " & _
-                                ", P.KPIDays, PRD.SpecialSpec, PR.Status, SpecialSpec, isnull(datediff(DAY, PO.EstimateDep1, isnull(DateArrive, getdate())) - dbo.CountSunday(PO.EstimateDep1, DateArrive),0) Confirm " & _
-                                ", max(datediff(DAY, RequestDate, isnull(DateArrive, getdate())) - dbo.CountSunday(RequestDate, DateArrive)) AS TotalPR,  max(isnull(month(EstimateDep1),0)) Delivery " & _
-                               "FROM PurchaseRequest PR INNER JOIN PurchaseRequestDetail PRD ON PR.PRNO = PRD.PRNO " & _
-                               "LEFT JOIN (SELECT DetailedPurchasing.* FROM  DetailedPurchasing INNER JOIN ( " & _
-                               "SELECT PurchaseID MPurchaseID,MAX(RevisionID)MRevision FROM Purchasing GROUP BY PurchaseID " & _
-                               ") TPO ON PurchaseID = TPO.MPurchaseID AND RevisionID = MRevision " & _
-                               ") DP ON PRD.PurchaseID = DP.PurchaseID AND PRD.PurchaseItem = DP.[No] " & _
-                               "LEFT JOIN (SELECT Purchasing.* FROM Purchasing INNER JOIN ( " & _
-                               "SELECT PurchaseID MPurchaseID,MAX(RevisionID)MRevision FROM Purchasing GROUP BY PurchaseID " & _
-                               ") TPO ON Purchasing.PurchaseID = TPO.MPurchaseID AND RevisionID = MRevision) PO ON PO.PurchaseID = DP.PurchaseID " & _
-                               "LEFT JOIN Supplier S ON PO.SupplierID = S.SupplierID " & _
-                               "LEFT JOIN Products P ON DP.ProductID = P.ProductID OR PRD.ProductID = P.ProductID " & _
-                               "LEFT JOIN PurchasingCauseLate PCL ON PR.CauseID = PCL.CauseID " & _
-                               "WHERE year(RequestDate) = " & year & " AND Month(RequestDate) = " & Month & _
-                               " AND PRD.isCancel = 0 AND PR.Status NOT IN (2,3) " & _
-                               " GROUP by PR.PRNO, PR.RequestDate,RequestBy, AcknowledgeBy, AcknowledgeDate, P.KPIDays, PRD.SpecialSpec, PR.Status, SpecialSpec, PR.Status " & _
-                               ", SpecialSpec, isnull(datediff(DAY, PO.EstimateDep1, isnull(DateArrive, getdate())) - dbo.CountSunday(PO.EstimateDep1, DateArrive), 0) " & _
+            Dim cSQL As String = "SELECT DISTINCT PR.PRNO, PR.RequestDate PRDate,RequestBy, AcknowledgeBy, AcknowledgeDate, month(RequestDate) [Month] " &
+                                ", P.KPIDays, PRD.SpecialSpec, PR.Status, SpecialSpec, isnull(datediff(DAY, PO.EstimateDep1, isnull(DateArrive, getdate())) - dbo.CountSunday(PO.EstimateDep1, DateArrive),0) Confirm " &
+                                ", max(datediff(DAY, RequestDate, isnull(DateArrive, getdate())) - dbo.CountSunday(RequestDate, DateArrive)) AS TotalPR,  max(isnull(month(EstimateDep1),0)) Delivery,PO.UpdateStock " &
+                               "FROM PurchaseRequest PR INNER JOIN PurchaseRequestDetail PRD ON PR.PRNO = PRD.PRNO " &
+                               "LEFT JOIN (SELECT DetailedPurchasing.* FROM  DetailedPurchasing INNER JOIN ( " &
+                               "SELECT PurchaseID MPurchaseID,MAX(RevisionID)MRevision FROM Purchasing GROUP BY PurchaseID " &
+                               ") TPO ON PurchaseID = TPO.MPurchaseID AND RevisionID = MRevision " &
+                               ") DP ON PRD.PurchaseID = DP.PurchaseID AND PRD.PurchaseItem = DP.[No] " &
+                               "LEFT JOIN (SELECT Purchasing.* FROM Purchasing INNER JOIN ( " &
+                               "SELECT PurchaseID MPurchaseID,MAX(RevisionID)MRevision FROM Purchasing GROUP BY PurchaseID " &
+                               ") TPO ON Purchasing.PurchaseID = TPO.MPurchaseID AND RevisionID = MRevision) PO ON PO.PurchaseID = DP.PurchaseID " &
+                               "LEFT JOIN Supplier S ON PO.SupplierID = S.SupplierID " &
+                               "LEFT JOIN Products P ON DP.ProductID = P.ProductID OR PRD.ProductID = P.ProductID " &
+                               "LEFT JOIN PurchasingCauseLate PCL ON PR.CauseID = PCL.CauseID " &
+                               "WHERE year(RequestDate) = " & year & " AND Month(RequestDate) = " & Month &
+                               " AND PRD.isCancel = 0 AND PR.Status NOT IN (2) " &
+                               " GROUP by PR.PRNO, PR.RequestDate,RequestBy, AcknowledgeBy, AcknowledgeDate, P.KPIDays, PRD.SpecialSpec, PR.Status, SpecialSpec, PR.Status " &
+                               ", SpecialSpec, isnull(datediff(DAY, PO.EstimateDep1, isnull(DateArrive, getdate())) - dbo.CountSunday(PO.EstimateDep1, DateArrive), 0), PO.UpdateStock " &
                                " ORDER BY RequestDate, PRNO ASC "
             Dim adapter As New SqlDataAdapter(cSQL, conn)
             adapter.Fill(ds)
