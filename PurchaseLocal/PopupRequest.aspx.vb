@@ -52,7 +52,7 @@ Partial Public Class PopupRequest
                 Case "NotKPI"
                     condition &= " AND ((Status <> 3   AND TotalPR > " & hidKPIDay.Value & " AND SpecialSpec  = 0) OR (SpecialSpec  = 1 AND Confirm > 0 AND Status <> 3 AND UpdateStock = 1))  "
                 Case "Ship"
-                    condition &= " AND Status <> 3 AND SpecialSpec  = 1 AND Delivery > " & hidMonth.Value
+                    condition &= " AND Status <> 3 AND SpecialSpec  = 1 AND Delivery > " & hidMonth.Value & " AND UpdateStock = 0 "
             End Select
 
             Dim dv As DataView = New DataView(dt, condition, "PRDate ASC ", DataViewRowState.CurrentRows)
