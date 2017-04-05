@@ -70,7 +70,7 @@
                     cursor: hand;" />
                 <%If hidApprovedStatus.Value = "1" Then%>
                 <input type="button" value="Preview" style="font-family:  Tahoma; font-size: 9pt;
-                    cursor: hand;" name="btMode" class="BUTTON" onclick="window.open('report/PurchasingPreview.aspx?PurchaseID=<%=hidPOID.value %>    &RevisionID=<%=hidRID.value %>    ', 'DisplayWindow', 'menubar=yes, scrollbars=yes, top=0, left=0, height=728, width=1024' )" />
+                    cursor: hand;" name="btMode" class="BUTTON" onclick="window.open('report/PurchasingPreview.aspx?PurchaseID=<%=hidPOID.value %>&RevisionID=<%=hidRID.value %>', 'DisplayWindow', 'menubar=yes, scrollbars=yes, top=0, left=0, height=728, width=1024' )" />
                 <%End If%>
                 <font color="#00FFFF">P.O. ID:</font> &nbsp;<asp:TextBox ID="txtPurchse" runat="server"
                     Width="100px"></asp:TextBox>
@@ -92,7 +92,7 @@
             </td>
             <td align="right" bgcolor="#808000">
                 <%If (CBool(hidCancelPO.Value) = False And (InStr(Session("Division"), "PL") > 0 Or InStr(Session("Division"), "IT") > 0)) And hidApprovedStatus.Value = "1" Then%>
-                <input type="button" value="Post Request" style="font-family:  Tahoma;font-size: 9pt; cursor: pointer;" onclick="window.open('<%=PurchaseLocal.DBConnection.PostRequest %>    ?JobType=16&DocID=<%=hidPOID.value %>    ','', 'menubar=yes, scrollbars=yes, top=0, left=0, height=728, width=1024' )" />
+                <input type="button" value="Post Request" style="font-family:  Tahoma;font-size: 9pt; cursor: pointer;" onclick="window.open('<%=PurchaseLocal.DBConnection.PostRequest %>?JobType=16&DocID=<%=hidPOID.value %>','', 'menubar=yes, scrollbars=yes, top=0, left=0, height=728, width=1024' )" />
                 <asp:Literal ID="litBtPostTransfer" runat="server"></asp:Literal>                
                 <%End If%>
                 <asp:Button ID="btnAdd" runat="server" Text=" Add " CssClass="button" Style="font-family:  Tahoma;
@@ -103,7 +103,7 @@
                     font-size: 9pt; cursor: hand;" />
                 <%If (CBool(hidCancelPO.Value) = False And CBool(hidUpdate.Value) = False) And (hidApprovedStatus.Value = "0" Or String.IsNullOrEmpty(hidApprovedStatus.Value)) Then%>
                 <input type="button" value="Insert P/R" name="btInsertPR" style="font-family:  Tahoma;
-                    font-size: 9pt; cursor: hand;" class="BUTTON" onclick="window.location.href='PurchasingSelectPR.aspx?btMode=Insert P/R&POID=<%=hidPOID.value %>    &RID=<%=hidRID.value %>    '" />
+                    font-size: 9pt; cursor: hand;" class="BUTTON" onclick="window.location.href='PurchasingSelectPR.aspx?btMode=Insert P/R&POID=<%=hidPOID.value %>&RID=<%=hidRID.value %>'" />
                 <%End If%>
                 <asp:Button ID="btDel" runat="server" Text=" Delete " Style="font-family:  Tahoma;
                     font-size: 9pt; cursor: hand;" CssClass="button" ForeColor="Red" />
