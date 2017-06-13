@@ -114,7 +114,7 @@ Partial Public Class StoreChkStockSelectPrint
                 CurrRuning = "&nbsp;"
             End If
 
-            _tr &= "<tr>"
+            _tr &= "<tr height='25'>"
             _tr &= "<td align='center'>" & CurrRuning & "</td>"
             _tr &= "<td >" & CurrPname & "</td>"
             _tr &= "<td align='center'>" & _LocationID & "</td>"

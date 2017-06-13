@@ -22,6 +22,10 @@ Partial Public Class ProductEntry
         If Request("btmode") IsNot Nothing Then
             HbtMode.Value = Request("btmode").ToString.Trim.ToLower
         End If
+        '****************** ย้าย ระบบ Product ไปอยู่ที่ Project LocalCommonWeb ************************
+        Response.Redirect("/LocalCommonWeb/Product/ProductEntry.aspx?productid=" & HProductID.Value & "&btmode=" & HbtMode.Value)
+        '*********************************************
+
         If Not IsPostBack Then
             ShowDLL()
             '----- Load ค่าตาม โหมด ----------------------

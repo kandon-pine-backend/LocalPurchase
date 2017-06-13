@@ -139,21 +139,19 @@ Partial Public Class StoreChkStockSelectEntry
     End Sub
 
 #Region "Product Level For Search"
+    Enum ProductLevel
+        Level1 = 1
+        Level2 = 2
+        Level3 = 3
+    End Enum
     Private Sub LoadProductLevel()
-        Dim clsProducts As New PurchaseLocalStock.clsProducts(DBConnection.connection)
-        Dim dtProductID_L1 As DataTable = clsProducts.GetProductID_L1("")
+
+        Dim listOfProductL1 As New List(Of off_ProductID_L1Class)
+        listOfProductL1 = GetProductL1BL.GetListOf()
         With ddlProductLevel1
-            .DataSource = dtProductID_L1
+            .DataSource = listOfProductL1
             .DataValueField = "L1_ID"
             .DataTextField = "L1_Name"
-            .DataBind()
-            .Items.Insert(0, New ListItem("", ""))
-        End With
-        Dim dtProductID_L2 As DataTable = clsProducts.GetProductID_L2("")
-        With ddlProductLevel2
-            .DataSource = dtProductID_L2
-            .DataValueField = "L2_ID"
-            .DataTextField = "L2_Name"
             .DataBind()
             .Items.Insert(0, New ListItem("", ""))
         End With
@@ -161,32 +159,86 @@ Partial Public Class StoreChkStockSelectEntry
     Private Sub ddlProductLevel1_SelectedIndexChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles ddlProductLevel1.SelectedIndexChanged
         Dim ddl As DropDownList = sender
         Dim Val As String = ddl.SelectedValue.Trim
-        ShowProductID(Val, ddlProductLevel2.SelectedValue.Trim, ddlProductLevel3.SelectedValue.Trim)
+        FillLable(ProductLevel.Level1, Val, "", "")
     End Sub
     Private Sub ddlProductLevel2_SelectedIndexChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles ddlProductLevel2.SelectedIndexChanged
         Dim ddl As DropDownList = sender
         Dim Val As String = ddl.SelectedValue.Trim
-        If Val <> "" Then
-            '--  Assign Data To  DDL and Clear Lable ON L3
-            Dim clsProducts As New PurchaseLocalStock.clsProducts(DBConnection.connection)
+        FillLable(ProductLevel.Level2, ddlProductLevel1.SelectedValue.Trim(), Val, "")
+    End Sub
+    Protected Sub ddlProductLevel3_SelectedIndexChanged(ByVal sender As Object, ByVal e As EventArgs) Handles ddlProductLevel3.SelectedIndexChanged
+        Dim ddl As DropDownList = sender
+        Dim Val As String = ddl.SelectedValue.Trim
+        FillLable(ProductLevel.Level3, ddlProductLevel1.SelectedValue.Trim(), ddlProductLevel2.SelectedValue.Trim(), Val)
+    End Sub
+
+    Private Sub BindDDL_L2(L1_ID As String)
+        If L1_ID = "" Then
+            ddlProductLevel2.Items.Clear()
+            txtProductID.Text = ""
+        Else
+            '--  Assign Data To  DDL 
+            Dim listOfL2 As New List(Of off_ProductID_L2Class)
+            listOfL2 = GetProductL2BL.GetListOfBy_L1_ID(L1_ID)
+            With ddlProductLevel2
+                .DataSource = listOfL2
+                .DataValueField = "L2_ID"
+                .DataTextField = "L2_Name"
+                .DataBind()
+                .Items.Insert(0, New ListItem("", ""))
+            End With
+            '-- END Assign -----------------------------
+        End If
+    End Sub
+    Private Sub BindDDL_L3(L1_ID As String, L2_ID As String)
+        If L1_ID = "" Or L2_ID = "" Then
+            ddlProductLevel3.Items.Clear()
+            txtProductID.Text = ""
+        Else
+            '--  Assign Data To  DDL 
+            Dim listOfL3 As New List(Of off_ProductID_L3Class)
+            listOfL3 = GetProductL3BL.GetListOfBy_L1_ID_L2_ID(L1_ID, L2_ID)
             With ddlProductLevel3
-                .DataSource = clsProducts.GetProductID_L3("", Val, ddlProductLevel1.SelectedValue.Trim())
+                .DataSource = listOfL3
                 .DataValueField = "L3_ID"
                 .DataTextField = "L3_Name"
                 .DataBind()
                 .Items.Insert(0, New ListItem("", ""))
             End With
+            '-- END Assign -----------------------------
         End If
-        ShowProductID(ddlProductLevel1.SelectedValue.Trim(), Val, ddlProductLevel3.SelectedValue.Trim)
     End Sub
-    Protected Sub ddlProductLevel3_SelectedIndexChanged(ByVal sender As Object, ByVal e As EventArgs) Handles ddlProductLevel3.SelectedIndexChanged
-        Dim ddl As DropDownList = sender
-        Dim Val As String = ddl.SelectedValue.Trim
-        ShowProductID(ddlProductLevel1.SelectedValue.Trim, ddlProductLevel2.SelectedValue.Trim, Val)
+    Private Sub ClearL_L4()
+        ' litL4_ID.Text = ""
+        txtProductID.Text = ""
+        txtProductName.Text = ""
     End Sub
-    Private Sub ShowProductID(ByVal L1_ID As String, ByVal L2_ID As String, ByVal L3_ID As String)
-        txtProductID.Text = L1_ID & L2_ID & L3_ID
+    Private Sub FillLable(ByVal cluster As ProductLevel, ByVal L1_ID As String, ByVal L2_ID As String, ByVal L3_ID As String)
+        Dim L4_ID As String = ""
+        ClearL_L4()
+        Select Case cluster
+            Case ProductLevel.Level1
+                If L1_ID = "" Then
+                    BindDDL_L2("") ' เคลียร์ค่าออกไปก่อน
+                    BindDDL_L3("", "")  ' เคลียร์ค่าออก 
+                Else
+                    Dim objL1 As off_ProductID_L1Class = GetProductL1BL.GetClassByID(L1_ID)
+
+                    BindDDL_L2("") ' เคลียร์ค่าออกไปก่อน
+                    BindDDL_L2(L1_ID) ' ใส่ค่าใหม่
+                    BindDDL_L3("", "")  ' เคลียร์ค่าออก
+                End If
+            Case ProductLevel.Level2
+                Dim objL2 As off_ProductID_L2Class = GetProductL2BL.GetClassByID(L1_ID, L2_ID)
+                '--- Clear ProductID เผื่อในกรณีเลือกไว้ แล้วเปลี่ยน
+                BindDDL_L3("", "")  ' เคลียร์ค่าออก
+                BindDDL_L3(L1_ID, L2_ID) ' ใส่ค่าใหม่
+            Case ProductLevel.Level3
+
+        End Select
+        txtProductID.Text = L1_ID & L2_ID & L3_ID & L4_ID
     End Sub
+
 #End Region
 #Region " BindHead "
     Private Sub BindMonth()

@@ -17,6 +17,10 @@ Partial Public Class ProductView
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
         If Not IsPostBack Then
             If Request("productid") IsNot Nothing Then 'ต้องเอาค่ามาเก็บใน HiddenField ก่อนเนื่องจากส่งค่ามาแบบ Post เพราะ Refresh ตอน PostBack ค่ามันจะหาย
+
+                '****************** ย้าย ระบบ Product ไปอยู่ที่ Project LocalCommonWeb ************************
+                Response.Redirect("/LocalCommonWeb/Product/ProductView.aspx?productid=" & Request("productid"))
+                '*********************************************
                 txtProductID.Text = Request("productid").ToString
                 litProductID.Text = Request("productid").ToString
             End If

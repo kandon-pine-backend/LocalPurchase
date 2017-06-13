@@ -103,17 +103,17 @@
 <table width="100%" border="0" cellspacing="0" cellpadding="5"  bordercolor ="#FFFFFF" class='BG_LightRed2' >
   <tr>
     <td width="120" align="right"  class='BG_LightRed TdBorderThin' style='color:#F33; font-weight:bold;'>Group Level 1:&nbsp;</td>
-    <td class="TdBorderThin" align="left"><asp:DropDownList ID="ddlProductLevel1" runat="server" Width="250" AutoPostBack="true"></asp:DropDownList></td>
+    <td class="TdBorderThin" align="left"><asp:DropDownList ID="ddlProductLevel1" runat="server" Width="500" AutoPostBack="true"></asp:DropDownList></td>
     <td class="TdBorderThin" width="20%">&nbsp;</td>
   </tr>
   <tr>
     <td align="right" class='BG_LightRed TdBorderThin' style='color:#F33; font-weight:bold;'>Group Level 2:&nbsp;</td>
-    <td class="TdBorderThin" align="left"><asp:DropDownList ID="ddlProductLevel2" runat="server" Width="250" AutoPostBack="true"></asp:DropDownList></td>
+    <td class="TdBorderThin" align="left"><asp:DropDownList ID="ddlProductLevel2" runat="server" Width="500" AutoPostBack="true"></asp:DropDownList></td>
     <td class="TdBorderThin">&nbsp;</td>
   </tr>
   <tr>
     <td align="right" class='BG_LightRed TdBorderThin' style='color:#F33; font-weight:bold;'>Group Level 3:&nbsp;</td>
-    <td class="TdBorderThin" align="left"><asp:DropDownList ID="ddlProductLevel3" runat="server" Width="250" AutoPostBack="true"></asp:DropDownList></td>
+    <td class="TdBorderThin" align="left"><asp:DropDownList ID="ddlProductLevel3" runat="server" Width="500" AutoPostBack="true"></asp:DropDownList></td>
     <td class="TdBorderThin">&nbsp;</td>
   </tr>
   <tr>
