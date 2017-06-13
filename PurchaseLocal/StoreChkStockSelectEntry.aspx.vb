@@ -1,4 +1,9 @@
 ﻿Imports PurchaseLocalStock
+Imports PINE.Local.Common.Product.BL
+Imports PINE.Local.Common.Product.Data
+Imports PINE.DBUtil
+
+
 Partial Public Class StoreChkStockSelectEntry
     Inherits System.Web.UI.Page
     Dim dtSource As DataTable
@@ -23,6 +28,29 @@ Partial Public Class StoreChkStockSelectEntry
             ProductsBL = New clsChkStockProductsBL(DBConnection.connection)
         End If
         Return ProductsBL
+    End Function
+
+    Private Function GetProductL1BL() As off_ProductID_L1BL
+        Static ProductL1BL As off_ProductID_L1BL = Nothing
+        If ProductL1BL Is Nothing Then
+            ProductL1BL = New off_ProductID_L1BL(ConnectionManagement.GetConnection(ConnectionManagement.DBType.Enterprise, Application("CompanyID")))
+        End If
+        Return ProductL1BL
+    End Function
+    Private Function GetProductL2BL() As off_ProductID_L2BL
+        Static ProductL2BL As off_ProductID_L2BL = Nothing
+        If ProductL2BL Is Nothing Then
+            ProductL2BL = New off_ProductID_L2BL(ConnectionManagement.GetConnection(ConnectionManagement.DBType.Enterprise, Application("CompanyID")))
+        End If
+        Return ProductL2BL
+    End Function
+
+    Private Function GetProductL3BL() As off_ProductID_L3BL
+        Static ProductL3BL As off_ProductID_L3BL = Nothing
+        If ProductL3BL Is Nothing Then
+            ProductL3BL = New off_ProductID_L3BL(ConnectionManagement.GetConnection(ConnectionManagement.DBType.Enterprise, Application("CompanyID")))
+        End If
+        Return ProductL3BL
     End Function
 #End Region
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load

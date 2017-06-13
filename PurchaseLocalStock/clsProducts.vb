@@ -426,7 +426,7 @@ Public Class clsProducts
             cSQL &= "      ,substring(ProductID,3,3) as L3_ID "
             cSQL &= "      ,substring(ProductID,6,5) as L4_ID "
             cSQL &= " FROM   Products "
-            cSQL &= " WHERE  (SUBSTRING(ProductID, 7, 1) <> '-') " 'ไม่เอา Products ตัวคลุม มาเกี่ยวข้องด้วย
+            cSQL &= " WHERE  (SUBSTRING(ProductID, 7, 1) <> '-') AND ProductID NOT LIKE '8%' AND ProductID NOT LIKE '9%' " 'ไม่เอา Products ตัวคลุม มาเกี่ยวข้องด้วย
             If ID <> "" Then
                 cSQL &= " AND  ProductID  = '" & ID & "'"
             End If
