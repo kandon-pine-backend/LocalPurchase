@@ -25,8 +25,8 @@
 <asp:Content ID="Content3" ContentPlaceHolderID="CPHButton2" runat="server">
         <asp:Button ID="btActive" runat="server" Text=" Active "  CssClass="ACTION_BUTTON_GREEN"  Visible="false"  />&nbsp;&nbsp;
         <asp:Button ID="btInactive" runat="server" Text=" InActive "  CssClass="ACTION_BUTTON_Orange"   Visible="false"  />&nbsp;&nbsp;
-        <asp:Button ID="btAdd" runat="server" Text=" Add "  CssClass="ACTION_BUTTON_MID"   />&nbsp;&nbsp;              
-        <asp:Button ID="btEdit" runat="server" Text=" Edit "  CssClass="ACTION_BUTTON_MID"   />
+        <asp:Button ID="btAdd" runat="server" Text=" Add "  CssClass="ACTION_BUTTON_MID" Visible="false"   />&nbsp;&nbsp;              
+        <asp:Button ID="btEdit" runat="server" Text=" Edit "  CssClass="ACTION_BUTTON_MID" Visible="false"   />
                 </asp:Content>
 <asp:Content ID="Content4" ContentPlaceHolderID="CPHBody" runat="server">
 
