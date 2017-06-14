@@ -1,4 +1,5 @@
 ﻿Imports System.Data.SqlClient
+Imports PINE.DBUtil
 
 Public Class clsReport
     Private conn As SqlConnection
@@ -33,7 +34,7 @@ Public Class clsReport
     Public Function LoadHeaderReportPurchaseGroup() As DataTable
         Try
             Dim ds As New DataSet
-            Dim cSQL As String = "SELECT GroupID,GroupName,substring(P.ProductID,8,10) SubGroup,ProductName " & _
+            Dim cSQL As String = "SELECT GroupID,GroupName,substring(P.ProductID,8,10) SubGroup,ProductName " &
                                  "FROM Products P INNER JOIN ProductsGroup PG ON substring(P.ProductID,1,6) = PG.GroupID WHERE substring(P.ProductID,7,1) = '-' "
             Dim adapter As New SqlDataAdapter(cSQL, conn)
             adapter.Fill(ds)
@@ -42,7 +43,6 @@ Public Class clsReport
             Throw ex
         End Try
     End Function
-
     Public Function LoadDataReportPurchaseGroup(ByVal SearchBy As String, ByVal FromDate As String, ByVal ToDate As String, ByVal SortBy As String) As DataTable
         Try
             Dim ds As New DataSet
@@ -77,8 +77,7 @@ Public Class clsReport
             Throw ex
         End Try
     End Function
-
-    Public Function LoadDataReportPurchaseGroupOfYear(ByVal ProductID As String, ByVal ProductName As String, ByVal SearchBy As String, _
+    Public Function LoadDataReportPurchaseGroupOfYear(ByVal ProductID As String, ByVal ProductName As String, ByVal SearchBy As String,
                                                       ByVal Year As String, ByVal GroupID As String) As DataTable
         Try
             Dim ds As New DataSet
@@ -108,13 +107,12 @@ Public Class clsReport
             Throw ex
         End Try
     End Function
-
     Public Function GetHeaderPurchaseReport(ByVal PurchaseId As Integer, ByVal RevisionId As Integer) As DataTable
         Try
             Dim ds As New DataSet
-            Dim cSQL As String = "SELECT Purchasing.*, Supplier.SupplierName AS SupplierName, Signature.Signature AS PicSignature, " & _
-                                 "Supplier.Tel, Supplier.Fax, Supplier.Address FROM Purchasing LEFT OUTER JOIN Supplier ON " & _
-                                 "Purchasing.SupplierID = Supplier.SupplierID LEFT OUTER JOIN Signature ON Purchasing.ApprovedBy = Signature.Name " & _
+            Dim cSQL As String = "SELECT Purchasing.*, Supplier.SupplierName AS SupplierName, Signature.Signature AS PicSignature, " &
+                                 "Supplier.Tel, Supplier.Fax, Supplier.Address FROM Purchasing LEFT OUTER JOIN Supplier ON " &
+                                 "Purchasing.SupplierID = Supplier.SupplierID LEFT OUTER JOIN Signature ON Purchasing.ApprovedBy = Signature.Name " &
                                  "WHERE (Purchasing.PurchaseID = " & PurchaseId & " AND Purchasing.RevisionID = " & RevisionId & " )"
             Dim adapter As New SqlDataAdapter(cSQL, conn)
             adapter.Fill(ds)
@@ -123,12 +121,11 @@ Public Class clsReport
             Throw ex
         End Try
     End Function
-
     Public Function GetDetailPurchaseReport(ByVal PurchaseId As Integer, ByVal RevisionId As Integer) As DataTable
         Try
             Dim ds As New DataSet
-            Dim cSQL As String = "SELECT DP.*, convert(varchar(10),Pack.Qty)+' '+Pack.Unit+'/'+Pack.Pack as Pack , P.ProductID, P.ProductName , P.ProductNameShow " & _
-                                 "FROM DetailedPurchasing DP  LEFT OUTER JOIN Pack ON DP.PackID=Pack.PackID LEFT JOIN Products P ON DP.ProductID = P.ProductID " & _
+            Dim cSQL As String = "SELECT DP.*, convert(varchar(10),Pack.Qty)+' '+Pack.Unit+'/'+Pack.Pack as Pack , P.ProductID, P.ProductName , P.ProductNameShow " &
+                                 "FROM DetailedPurchasing DP  LEFT OUTER JOIN Pack ON DP.PackID=Pack.PackID LEFT JOIN Products P ON DP.ProductID = P.ProductID " &
                                  "WHERE (PurchaseID = " & PurchaseId & " AND RevisionID = " & RevisionId & ")"
             Dim adapter As New SqlDataAdapter(cSQL, conn)
             adapter.Fill(ds)
@@ -137,5 +134,32 @@ Public Class clsReport
             Throw ex
         End Try
     End Function
-
+    Public Function GetSearchDT_Level1(ByVal searchCriteria As String, Optional ByVal maxRecord As Integer = 0) As DataTable
+        Dim cSQL As String = "SELECT * FROM off_ProductID_L1 " & " " & searchCriteria
+        If maxRecord > 0 Then
+            cSQL = "Select TOP(" & maxRecord & ") " & cSQL.Substring(6)
+        End If
+        Return SqlReader.ExecuteTable(cSQL, Connection, trn)
+    End Function
+    Public Function GetReportDT_Level1(ByVal searchCriteria As String, issueDate As String, Optional ByVal maxRecord As Integer = 0) As DataTable
+        Dim cSQL As String = "SELECT * FROM (
+                                SELECT YEAR(" & issueDate & ") YR,
+                                MONTH(" & issueDate & ") MN,
+                                L1.L1_ID,
+                                L1.L1_Name,
+                                D.Quantity1 * (D.UnitCost - D.Discount) Quantity
+                                FROM Purchasing P 
+                                INNER JOIN DetailedPurchasing D
+                                ON P.PurchaseID = D.PurchaseID
+                                INNER JOIN Ent_db.dbo.off_ProductID_L1 L1
+                                ON SUBSTRING(D.ProductID,1,2) = L1.L1_ID " &
+                                 searchCriteria & "
+                                ) T PIVOT(
+	                                SUM(Quantity)
+	                                FOR MN IN ([1],[2],[3],[4],[5],[6],[7],[8],[9],[10],[11],[12])) AS Pvt "
+        If maxRecord > 0 Then
+            cSQL = "Select TOP(" & maxRecord & ") " & cSQL.Substring(6)
+        End If
+        Return SqlReader.ExecuteTable(cSQL, Connection, trn)
+    End Function
 End Class
