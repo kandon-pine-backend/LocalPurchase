@@ -1,11 +1,14 @@
 ﻿Imports System.Web.SessionState
 Imports AcessData
-
+Imports PINE.DBUtil
 Public Class Global_asax
     Inherits System.Web.HttpApplication
 
     Sub Application_Start(ByVal sender As Object, ByVal e As EventArgs)
         ' Fires when the application is started
+        Application("CompanyID") = ConfigurationManager.AppSettings("CompanyID")
+        Dim DatabaseType = ConnectionManagement.DBType.IELocal
+        ConnectionManagement.DefaultConnection = ConnectionManagement.GetConnection(DatabaseType, Application("CompanyID"))
     End Sub
 
     Sub Session_Start(ByVal sender As Object, ByVal e As EventArgs)
