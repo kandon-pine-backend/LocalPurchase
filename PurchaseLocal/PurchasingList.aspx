@@ -85,7 +85,7 @@
                             </th>
                             <th width="9%" nowrap>Date Order
                             </th>
-                            <th width="40%" nowrap>SupplerName
+                            <th width="30%" nowrap>SupplerName
                             </th>
                             <th width="8%" nowrap>Date of Delivery
                             </th>
@@ -96,6 +96,9 @@
                             </th>
                             <th width="5%" nowrap>CP
                             </th>
+                            <th width="10%">
+                                Purchase Officer
+                            </th>
                             <th width="5%" nowrap>Status
                             </th>
                             <th width="5%" nowrap>Invoice No.
@@ -103,7 +106,7 @@
                             <th width="5%" nowrap>Update
                             </th>
                             <th width="5%" nowrap>Costing
-                            </th>
+                            </th>                            
                         </tr>
                 </HeaderTemplate>
                 <ItemTemplate>
@@ -139,6 +142,9 @@
                     <td nowrap align="center">
                         <%#Eval("CP")%>&nbsp;
                     </td>
+                    <td>
+                        <%#Left(Eval("PurchaseOfficer"), InStr(Eval("PurchaseOfficer"), " "))%>
+                    </td>
                     <td nowrap align="center">
                         <asp:Label ID='lblApprove' runat="server"></asp:Label>
                         <asp:HiddenField ID="hidApprove" runat="server" Value='<%#Eval("ApprovedStaus") %>' />
@@ -147,6 +153,7 @@
                     <td>
                         <%#Eval("INVNO")%>&nbsp;
                     </td>
+                    
                     <td nowrap style="text-align: center">
                         <asp:Label ID='lblStatus' runat="server"></asp:Label>
                         &nbsp;
@@ -187,10 +194,13 @@
                         <%#FormatNumber(Eval("Discount"), 2)%>
                     </td>
                     <td nowrap align="right">
-                        <%#FormatNumber(Eval("GrandTotal"),2)%>
+                        <%#FormatNumber(Eval("GrandTotal"), 2)%>
                     </td>
                     <td nowrap align="center">
                         <%#Eval("CP")%>&nbsp;
+                    </td>
+                   <td>
+                        <%#Left(Eval("PurchaseOfficer"), InStr(Eval("PurchaseOfficer"), " "))%>
                     </td>
                     <td nowrap align="center">
                         <asp:Label ID='lblApprove' runat="server"></asp:Label>
@@ -200,6 +210,7 @@
                     <td>
                         <%#Eval("INVNO")%>&nbsp;
                     </td>
+                    
                     <td nowrap align="center">
                         <asp:Label ID='lblStatus' runat="server"></asp:Label>
                         &nbsp;
