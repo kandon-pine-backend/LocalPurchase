@@ -36,7 +36,12 @@ Public Class clsProducts
         Try
             Dim ds As New DataSet
             Dim cSQL As String = ""
-            cSQL = "SELECT L1_ID, L1_Name, L1_Desc  FROM  off_ProductID_Level1"
+            'cSQL = "SELECT L1_ID, L1_Name, L1_Desc  FROM  off_ProductID_Level1"
+            'If L1_ID <> "" Then
+            '    cSQL &= " WHERE L1_ID = '" & L1_ID & "'"
+            'End If
+            'cSQL &= " ORDER BY L1_Order "
+            cSQL = "SELECT L1_ID, L1_Name, L1_Desc  FROM  Ent_db.dbo.off_ProductID_L1 "
             If L1_ID <> "" Then
                 cSQL &= " WHERE L1_ID = '" & L1_ID & "'"
             End If
@@ -53,7 +58,7 @@ Public Class clsProducts
         Try
             Dim ds As New DataSet
             Dim cSQL As String = ""
-            cSQL = "SELECT    L2_ID, L2_Name, L2_Desc    FROM off_ProductID_Level2"
+            cSQL = "SELECT    L2_ID, L2_Name, L2_Desc FROM Ent_db.dbo.off_ProductID_L2 "
             If L2_ID <> "" Then
                 cSQL &= " WHERE L2_ID = '" & L2_ID & "'"
             End If
@@ -70,7 +75,7 @@ Public Class clsProducts
         Try
             Dim ds As New DataSet
             Dim cSQL As String = ""
-            cSQL = " SELECT L3_ID, L3_Name, L3_Desc, L2_ID ,L1_ID FROM off_ProductID_Level3 "
+            cSQL = " SELECT L3_ID, L3_Name, L3_Desc, L2_ID ,L1_ID FROM Ent_db.dbo.off_ProductID_L3  "
             cSQL &= " WHERE  0=0 "
 
             If L3_ID <> "" Then

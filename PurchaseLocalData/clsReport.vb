@@ -142,7 +142,9 @@ Public Class clsReport
         Return SqlReader.ExecuteTable(cSQL, Connection, trn)
     End Function
     Public Function GetReportDT_Level1(ByVal searchCriteria As String, issueDate As String, Optional ByVal maxRecord As Integer = 0) As DataTable
-        Dim cSQL As String = "SELECT * FROM (
+        Dim cSQL As String = "SELECT *,ISNULL([1],0) + ISNULL([2],0) + ISNULL([3],0) + ISNULL([4],0) + ISNULL([5],0) + ISNULL([6],0) +
+                                       ISNULL([7],0) + ISNULL([8],0) + ISNULL([9],0) + ISNULL([10],0) + ISNULL([11],0) + ISNULL([12],0) Total
+                                FROM (
                                 SELECT YEAR(" & issueDate & ") YR,
                                 MONTH(" & issueDate & ") MN,
                                 L1.L1_ID,
@@ -157,6 +159,69 @@ Public Class clsReport
                                 ) T PIVOT(
 	                                SUM(Quantity)
 	                                FOR MN IN ([1],[2],[3],[4],[5],[6],[7],[8],[9],[10],[11],[12])) AS Pvt "
+        If maxRecord > 0 Then
+            cSQL = "Select TOP(" & maxRecord & ") " & cSQL.Substring(6)
+        End If
+        Return SqlReader.ExecuteTable(cSQL, Connection, trn)
+    End Function
+
+    Public Function GetReportDT_Level2(ByVal searchCriteria As String, issueDate As String, Optional ByVal maxRecord As Integer = 0) As DataTable
+        Dim cSQL As String = "SELECT *,ISNULL([1],0) + ISNULL([2],0) + ISNULL([3],0) + ISNULL([4],0) + ISNULL([5],0) + ISNULL([6],0) +
+                                       ISNULL([7],0) + ISNULL([8],0) + ISNULL([9],0) + ISNULL([10],0) + ISNULL([11],0) + ISNULL([12],0) Total
+                                FROM (
+                                SELECT YEAR(" & issueDate & ") YR,
+                                MONTH(" & issueDate & ") MN,
+                                L1.L1_ID,
+	                            L1.L1_Name,
+	                            L2.L2_ID,
+	                            L2.L2_Name,
+                                D.Quantity1 * (D.UnitCost - D.Discount) Quantity
+                                FROM Purchasing P 
+                                INNER JOIN DetailedPurchasing D
+                                ON P.PurchaseID = D.PurchaseID
+                                INNER JOIN Ent_db.dbo.off_ProductID_L1 L1
+                                ON SUBSTRING(D.ProductID,1,2) = L1.L1_ID 
+                                INNER JOIN Ent_db.dbo.off_ProductID_L2 L2
+	                            ON L1.L1_ID = L2.L1_ID AND SUBSTRING(D.ProductID,3,3) = L2.L2_ID " &
+                                 searchCriteria & "
+                                ) T PIVOT(
+	                                SUM(Quantity)
+	                                FOR MN IN ([1],[2],[3],[4],[5],[6],[7],[8],[9],[10],[11],[12])) AS Pvt 
+                                "
+        If maxRecord > 0 Then
+            cSQL = "Select TOP(" & maxRecord & ") " & cSQL.Substring(6)
+        End If
+        Return SqlReader.ExecuteTable(cSQL, Connection, trn)
+    End Function
+    Public Function GetReportDT_Level3(ByVal searchCriteria As String, issueDate As String, Optional ByVal maxRecord As Integer = 0) As DataTable
+        Dim cSQL As String = "SELECT *,ISNULL([1],0) + ISNULL([2],0) + ISNULL([3],0) + ISNULL([4],0) + ISNULL([5],0) + ISNULL([6],0) +
+                                       ISNULL([7],0) + ISNULL([8],0) + ISNULL([9],0) + ISNULL([10],0) + ISNULL([11],0) + ISNULL([12],0) Total
+                                FROM (
+                                SELECT YEAR(" & issueDate & ") YR,
+                                MONTH(" & issueDate & ") MN,
+                                L1.L1_ID,
+	                            L1.L1_Name,
+	                            L2.L2_ID,
+	                            L2.L2_Name,
+                                L3.L3_ID,
+	                            L3.L3_Name,
+                                D.Quantity1 * (D.UnitCost - D.Discount) Quantity
+                                FROM Purchasing P 
+                                INNER JOIN DetailedPurchasing D
+                                ON P.PurchaseID = D.PurchaseID
+                                INNER JOIN Ent_db.dbo.off_ProductID_L1 L1
+                                ON SUBSTRING(D.ProductID,1,2) = L1.L1_ID 
+                                INNER JOIN Ent_db.dbo.off_ProductID_L2 L2
+	                            ON L1.L1_ID = L2.L1_ID AND SUBSTRING(D.ProductID,3,3) = L2.L2_ID 
+                                INNER JOIN Ent_db.dbo.off_ProductID_L3 L3
+	                            ON L1.L1_ID = L3.L1_ID
+	                            AND L2.L2_ID = L3.L2_ID
+	                            AND SUBSTRING(D.ProductID, 6, 2) = L3.L3_ID " &
+                                 searchCriteria & "
+                                ) T PIVOT(
+	                                SUM(Quantity)
+	                                FOR MN IN ([1],[2],[3],[4],[5],[6],[7],[8],[9],[10],[11],[12])) AS Pvt 
+                                "
         If maxRecord > 0 Then
             cSQL = "Select TOP(" & maxRecord & ") " & cSQL.Substring(6)
         End If

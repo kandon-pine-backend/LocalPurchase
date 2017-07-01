@@ -82,6 +82,9 @@
     <Reference Include="PINE.Stock.Location.Data">
       <HintPath>..\..\..\GitRepo\PINE\DLL\PINE.Stock.Location.Data.dll</HintPath>
     </Reference>
+    <Reference Include="PINE.Utility">
+      <HintPath>..\..\..\..\PINE\DLL\PINE.Utility.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />
     <Reference Include="System.Data.DataSetExtensions" />
@@ -125,6 +128,8 @@
     <Content Include="css\MoveLight.css" />
     <Content Include="css\popup.css" />
     <Content Include="Global.asax" />
+    <Content Include="images\arrow-down.png" />
+    <Content Include="images\arrow-right.png" />
     <Content Include="images\Back2.jpg" />
     <Content Include="images\calendar.gif" />
     <Content Include="images\form_exit.png" />
@@ -144,6 +149,8 @@
     <Content Include="PurchasingView.aspx" />
     <Content Include="report\PurchaseByProduct.aspx" />
     <Content Include="report\PurchaseByProductOfYear.aspx" />
+    <Content Include="report\PurchaseGroupReport.aspx" />
+    <Content Include="report\PurchaseGroupReportForm.aspx" />
     <Content Include="report\PurchasingPreview.aspx" />
     <Content Include="report\ReportEvaluationDetail.aspx" />
     <Content Include="report\ReportEvaluationSupplier.aspx" />
@@ -152,6 +159,7 @@
     <Content Include="report\StatisticReport.aspx" />
     <Content Include="script\jquery-1.4.4.min.js" />
     <Content Include="script\jquery-ui-1.8.10.custom.min.js" />
+    <Content Include="script\jquery.js" />
     <Content Include="script\jscalendar\bugtest-hidden-selects.html" />
     <Content Include="script\jscalendar\calendar-blue.css" />
     <Content Include="script\jscalendar\calendar-blue2.css" />
@@ -324,6 +332,20 @@
     <Compile Include="report\PurchaseByProductOfYear.aspx.vb">
       <DependentUpon>PurchaseByProductOfYear.aspx</DependentUpon>
       <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="report\PurchaseGroupReport.aspx.designer.vb">
+      <DependentUpon>PurchaseGroupReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="report\PurchaseGroupReport.aspx.vb">
+      <DependentUpon>PurchaseGroupReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="report\PurchaseGroupReportForm.aspx.designer.vb">
+      <DependentUpon>PurchaseGroupReportForm.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="report\PurchaseGroupReportForm.aspx.vb">
+      <DependentUpon>PurchaseGroupReportForm.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="report\PurchasingPreview.aspx.designer.vb">
       <DependentUpon>PurchasingPreview.aspx</DependentUpon>

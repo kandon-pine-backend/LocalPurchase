@@ -66,4 +66,22 @@ Partial Public Class PurchaseGroupReport
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents ltTotal As Global.System.Web.UI.WebControls.Literal
+    
+    '''<summary>
+    '''hidYear control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents hidYear As Global.System.Web.UI.WebControls.HiddenField
+    
+    '''<summary>
+    '''hidIssue control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents hidIssue As Global.System.Web.UI.WebControls.HiddenField
 End Class
