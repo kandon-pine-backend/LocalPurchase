@@ -41,7 +41,7 @@ Public Class StatisticReport
                 Dim allPRSkip As String = "<tr><td>จำนวน PR ที่ไม่สามารถสรุปได้ภายในเดือน</td>{0}</tr>"
                 Dim allPRTotal As String = "<tr><td>คงเหลือ</td>{0}</tr>"
                 Dim allKPI As String = "<tr><td>จัดซื้ออะไหล่ภายใน " & kpiday & " วัน</td>{0}</tr>"
-                Dim allKPIComfirm As String = "<tr><td>จัดซื้ออะไหล่เกิน " & kpiday & " วันแต่เป็นวันที่ตามที่ Supplier กำหนด</td>{0}</tr>"
+                Dim allKPIComfirm As String = "<tr><td>จัดซื้ออะไหล่เกิน " & kpiday & " วันแต่เป็นวันที่ confirm กับ Supplier</td>{0}</tr>"
                 Dim allKPIError As String = "<tr><td>ไม่สามารถทำได้ตาม KPI</td>{0}</tr>"
                 Dim allKPIM As String = "<tr><td>KPI/Month (%)</td>{0}</tr>"
 
