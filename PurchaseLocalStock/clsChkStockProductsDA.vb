@@ -42,12 +42,12 @@ Public Class clsChkStockProductsDA
                                                 "        ON M.ID = R.ID " & _
                                                 "       INNER JOIN " & _
                                                 "       StoreChkStockProducts AS P ON R.ID = P.ID AND R.ItemNo = P.ItemNo "
-    Const sqlInsertSelect As String = "INSERT INTO  StoreChkStockProducts ( " & _
-                               " ID, ItemNo, ProductID, ProductNameShow ,LotID  " & _
-                               " )" & _
-                               " VALUES " & _
-                               " ( " & _
-                               " @ID, @ItemNo, @ProductID, @ProductNameShow ,0  " & _
+    Const sqlInsertSelect As String = "INSERT INTO  StoreChkStockProducts ( " &
+                               " ID, ItemNo, ProductID, ProductNameShow ,LotID , LocationID  " &
+                               " )" &
+                               " VALUES " &
+                               " ( " &
+                               " @ID, @ItemNo, @ProductID, @ProductNameShow ,0 , '' " &
                                " )"
     Const sqlInsert As String = "INSERT INTO  StoreChkStockProducts ( " & _
                                " ID, ItemNo, ProductID, ProductNameShow, StockMin, StockMax, WHID, LocationID, LotID, DateInStock, StockIE, StockReal, Diff ,Unit , Complete,Note " & _

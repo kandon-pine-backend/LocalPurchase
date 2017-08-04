@@ -60,30 +60,29 @@
     <Reference Include="CrystalDecisions.Shared, Version=10.5.3700.0, Culture=neutral, PublicKeyToken=692fbea5521e1304" />
     <Reference Include="PINE.Common.DocumentTrace.BL, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\GitRepo\PINE\DLL\PINE.Common.DocumentTrace.BL.dll</HintPath>
+      <HintPath>..\..\..\PINE\DLL\PINE.Common.DocumentTrace.BL.dll</HintPath>
     </Reference>
     <Reference Include="PINE.Common.DocumentTrace.Data, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\GitRepo\PINE\DLL\PINE.Common.DocumentTrace.Data.dll</HintPath>
+      <HintPath>..\..\..\PINE\DLL\PINE.Common.DocumentTrace.Data.dll</HintPath>
     </Reference>
-    <Reference Include="PINE.DBUtil, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\GitRepo\PINE\DLL\PINE.DBUtil.dll</HintPath>
+    <Reference Include="PINE.DBUtil">
+      <HintPath>..\..\..\PINE\DLL\PINE.DBUtil.dll</HintPath>
     </Reference>
     <Reference Include="PINE.Local.Common.Product.BL">
-      <HintPath>..\..\..\GitRepo\PINE\DLL\PINE.Local.Common.Product.BL.dll</HintPath>
+      <HintPath>..\..\..\PINE\DLL\PINE.Local.Common.Product.BL.dll</HintPath>
     </Reference>
     <Reference Include="PINE.Local.Common.Product.Data">
-      <HintPath>..\..\..\GitRepo\PINE\DLL\PINE.Local.Common.Product.Data.dll</HintPath>
+      <HintPath>..\..\..\PINE\DLL\PINE.Local.Common.Product.Data.dll</HintPath>
     </Reference>
     <Reference Include="PINE.Stock.Location.BL">
-      <HintPath>..\..\..\GitRepo\PINE\DLL\PINE.Stock.Location.BL.dll</HintPath>
+      <HintPath>..\..\..\PINE\DLL\PINE.Stock.Location.BL.dll</HintPath>
     </Reference>
     <Reference Include="PINE.Stock.Location.Data">
-      <HintPath>..\..\..\GitRepo\PINE\DLL\PINE.Stock.Location.Data.dll</HintPath>
+      <HintPath>..\..\..\PINE\DLL\PINE.Stock.Location.Data.dll</HintPath>
     </Reference>
     <Reference Include="PINE.Utility">
-      <HintPath>..\..\..\..\PINE\DLL\PINE.Utility.dll</HintPath>
+      <HintPath>..\..\..\PINE\DLL\PINE.Utility.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />
@@ -411,9 +410,6 @@
       <CustomToolNamespace>My</CustomToolNamespace>
       <LastGenOutput>Settings.Designer.vb</LastGenOutput>
     </None>
-    <Content Include="bin\PurchaseLocalStock.dll" />
-    <Content Include="bin\PurchaseLocalStock.pdb" />
-    <Content Include="bin\PurchaseLocalStock.xml" />
     <Content Include="StoreChkStockRemainView.aspx" />
     <Content Include="StoreChkStockSelectPrint.aspx" />
     <Content Include="StoreChkStockSelectInsert.aspx" />
@@ -604,9 +600,6 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.map</DependentUpon>
     </Compile>
-    <Content Include="bin\PurchaseLocalData.dll" />
-    <Content Include="bin\PurchaseLocalData.pdb" />
-    <Content Include="bin\PurchaseLocalData.xml" />
     <Content Include="css\dataentry.css" />
     <Content Include="css\head_red.css" />
     <Content Include="css\print.css" />

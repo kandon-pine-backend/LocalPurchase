@@ -248,26 +248,28 @@ Partial Public Class StoreChkStockFinalView
             '               Group By CountryName = cust.Country
             'Into RegionalCustomers = Group, Count() 
             '               Order By CountryName
-            Dim _DuplicateData = From x In listP _
-                                 Group By x.ProductID, x.ProductNameShow, x.WHID, x.LotID _
-                                 Into CountOfD = Group, Count()
+            '' ************* Modify Date : 2017 08 04 อนุญาตให้ 1 Lot วางได้มากว่า 1 Location พี่บุ๋มแจ้งมา ****************************
+            'Dim _DuplicateData = From x In listP _
+            '                     Group By x.ProductID, x.ProductNameShow, x.WHID, x.LotID _
+            '                     Into CountOfD = Group, Count()
 
-            Dim ErrMsg As String = ""
-            For Each CountOfDuplicate In _DuplicateData
-                If CountOfDuplicate.Count > 1 Then
-                    ErrMsg &= "<a href ='StoreList.aspx?productid=" & CountOfDuplicate.ProductID & "&lotid=" & CountOfDuplicate.LotID & "' target='_blank'>" & _
-                                " [" & CountOfDuplicate.ProductID & "] " & _
-                                CountOfDuplicate.ProductNameShow & _
-                                             " WH : " & CountOfDuplicate.WHID & _
-                                             " LotID : " & CountOfDuplicate.LotID & _
-                                             " Count : " & CountOfDuplicate.Count & _
-                                             "</a></br>"
-                End If
-            Next
-            If ErrMsg <> "" Then
-                litMsg.Text = "The same lot number have different locations. </br>" & ErrMsg
-                Exit Sub
-            End If
+            'Dim ErrMsg As String = ""
+            'For Each CountOfDuplicate In _DuplicateData
+            '    If CountOfDuplicate.Count > 1 Then
+            '        ErrMsg &= "<a href ='StoreList.aspx?productid=" & CountOfDuplicate.ProductID & "&lotid=" & CountOfDuplicate.LotID & "' target='_blank'>" & _
+            '                    " [" & CountOfDuplicate.ProductID & "] " & _
+            '                    CountOfDuplicate.ProductNameShow & _
+            '                                 " WH : " & CountOfDuplicate.WHID & _
+            '                                 " LotID : " & CountOfDuplicate.LotID & _
+            '                                 " Count : " & CountOfDuplicate.Count & _
+            '                                 "</a></br>"
+            '    End If
+            'Next
+            'If ErrMsg <> "" Then
+            '    litMsg.Text = "The same lot number have different locations. </br>" & ErrMsg
+            '    Exit Sub
+            'End If
+            '' *************************************************************************************
             '-------------------------------------------------------
 
             Dim Success As Boolean = False
