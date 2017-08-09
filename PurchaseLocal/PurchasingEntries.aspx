@@ -108,7 +108,7 @@
         <table border="0" width="100%" cellspacing="1">
             <tr>
                 <td>
-                    &nbsp;
+                    <asp:Label ID="lbError" runat="server" ForeColor="Red" Font-Bold="true" Visible="false"></asp:Label>
                 </td>
                 <td align="right">
                     <asp:CheckBox ID="ChkCancelPO" runat="server" Text="Cancel P.O." />
@@ -229,9 +229,12 @@
             </tr>
             <tr>
                 <td nowrap class="Label1">
-                    <font style="display: none">EstimateDep (date) :</font>
+                   Lot Shipment <asp:RadioButton ID="rdEN" runat="server" GroupName="LotShipment" Text=" EN " AutoPostBack="true" />/
+                    <asp:RadioButton ID="rdLC" runat="server" GroupName="LotShipment" Text="LC " AutoPostBack="true" />
+                    : <font style="display: none">EstimateDep (date) :</font>
                 </td>
                 <td class="Data1" nowrap>
+                    <asp:TextBox ID="txtLotShipment" runat="server"></asp:TextBox>
                     <asp:Label ID="lblEstimateDep1" runat="server" CssClass="ETD" Visible="false"></asp:Label>
                     <asp:Label ID="lblEstimateDep2" runat="server" CssClass="ETD" Visible="false"></asp:Label>
                     <asp:Label ID="lblEstimateDep3" runat="server" CssClass="ETD" Visible="false"></asp:Label>

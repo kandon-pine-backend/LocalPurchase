@@ -110,23 +110,45 @@ Public Class clsPurchaseLocal
             Throw ex
         End Try
     End Function
+    Public Function NextLotShipment(dDate As Date, type As String) As String
+        Try
+            Dim cSQL As String = "SELECT MAX(CAST(REPLACE(SUBSTRING(LotShipment, 3, 9),'/','') AS INT)) MaxID FROM Purchasing 
+                                 WHERE SUBSTRING(LotShipment, 1, 2) = '" & type & "' AND YEAR(DateArrive) = " & dDate.Year & " AND MONTH(DateArrive) =  " & dDate.Month
 
+            Dim cmd As SqlCommand
+            cmd = New SqlCommand(cSQL, conn)
+            Dim result As String = ""
+            If conn.State = ConnectionState.Closed Then conn.Open()
+            Dim obj As New Object
+            obj = cmd.ExecuteScalar
+            If obj Is DBNull.Value Then
+                result = type & dDate.AddYears(543).ToString("yy") & "/" & dDate.ToString("MM") & "001"
+            Else
+                Dim nextId As Integer = CInt(obj) + 1
+                result = type & nextId.ToString.Substring(0, 2) & "/" & nextId.ToString.Substring(2, 5)
+            End If
+
+            Return result
+        Catch ex As Exception
+            Throw ex
+        End Try
+    End Function
     Public Function StepFindPurchaseOrder(ByVal action As String, ByVal poId As Integer, ByVal rId As Integer) As DataTable
         Try
             Dim cSQL As String = String.Empty
             Select Case action
                 Case "FirstPrev"
-                    cSQL = "SELECT MIN(PurchaseID) POID, MAX(RevisionID) RID FROM Purchasing WHERE PurchaseID = (SELECT MIN(PurchaseID) POID  FROM Purchasing )"
+                    cSQL = "Select MIN(PurchaseID) POID, MAX(RevisionID) RID FROM Purchasing WHERE PurchaseID = (Select MIN(PurchaseID) POID  FROM Purchasing )"
                 Case "Prev"
-                    cSQL = "SELECT PurchaseID POID,MAX(RevisionID) RID FROM Purchasing " & _
-                            "WHERE PurchaseID=(SELECT max(PurchaseID) FROM Purchasing WHERE PurchaseID < " & poId & " ) " & _
+                    cSQL = "Select PurchaseID POID,MAX(RevisionID) RID FROM Purchasing " & _
+                            "WHERE PurchaseID=(Select max(PurchaseID) FROM Purchasing WHERE PurchaseID < " & poId & " ) " & _
                             "GROUP By PurchaseID "
                 Case "Next"
-                    cSQL = "SELECT PurchaseID POID,MAX(RevisionID) RID FROM Purchasing " & _
-                           "WHERE PurchaseID=(SELECT MIN(PurchaseID) FROM Purchasing WHERE PurchaseID > " & poId & " )" & _
+                    cSQL = "Select PurchaseID POID,MAX(RevisionID) RID FROM Purchasing " & _
+                           "WHERE PurchaseID=(Select MIN(PurchaseID) FROM Purchasing WHERE PurchaseID > " & poId & " )" & _
                             "GROUP By PurchaseID "
                 Case "EndNext"
-                    cSQL = "SELECT MAX(PurchaseID) POID, MAX(RevisionID) RID FROM Purchasing WHERE PurchaseID = (SELECT MAX(PurchaseID) POID  FROM Purchasing )"
+                    cSQL = "Select MAX(PurchaseID) POID, MAX(RevisionID) RID FROM Purchasing WHERE PurchaseID = (Select MAX(PurchaseID) POID  FROM Purchasing )"
             End Select
             If conn.State = ConnectionState.Closed Then conn.Open()
             Using cmd As New SqlCommand(cSQL, conn)
@@ -149,7 +171,7 @@ Public Class clsPurchaseLocal
 
     Public Function GetMaxPurchaseID(ByVal dateOrder As String) As Integer
         Try
-            Dim cSQL As String = "SELECT MAX(PurchaseID) AS MaxID FROM Purchasing WHERE (SUBSTRING (CONVERT (varchar, PurchaseID), 1, 6) = '" & Year(CDate(dateOrder)) + 543 & CDate(dateOrder).ToString("MM") & "')"
+            Dim cSQL As String = "Select MAX(PurchaseID) As MaxID FROM Purchasing WHERE (SUBSTRING (CONVERT (varchar, PurchaseID), 1, 6) = '" & Year(CDate(dateOrder)) + 543 & CDate(dateOrder).ToString("MM") & "')"
             Dim cmd As SqlCommand
             cmd = New SqlCommand(cSQL, conn)
             Dim result As Integer
@@ -625,13 +647,13 @@ Public Class clsPurchaseLocal
         End Try
     End Sub
 
-    Public Sub UpdatePurchaseOrder(ByVal PurchaseID As Integer, ByVal RevisionID As Integer, _
-                                   ByVal Invoice As String, ByVal InvoiceDate As String, ByVal BLNO As String, _
-                                   ByVal BLDate As String, ByVal DateArrive As String, ByVal InsuranceNo As String, _
-                                   ByVal NoteForShipmentReport As String, ByVal CancelPO As Boolean, ByVal CP As String)
+    Public Sub UpdatePurchaseOrder(ByVal PurchaseID As Integer, ByVal RevisionID As Integer,
+                                   ByVal Invoice As String, ByVal InvoiceDate As String, ByVal BLNO As String,
+                                   ByVal BLDate As String, ByVal DateArrive As String, ByVal InsuranceNo As String,
+                                   ByVal NoteForShipmentReport As String, ByVal CancelPO As Boolean, ByVal CP As String, LotShipment As String)
         Try
-            Dim cSQL As String = "Update Purchasing Set InvNo = @InvNo,InvDate = @InvDate, BLNo = @BLNo, BLDate = @BLDate ,DateArrive = @DateArrive " & _
-                                 ",InsuranceNo = @InsuranceNo,NoteForShipmentReport = @NoteForShipmentReport,CancelPO = @CancelPO,CP = @CP WHERE PurchaseID = @PurchaseID AND RevisionID = @RevisionID "
+            Dim cSQL As String = "Update Purchasing Set InvNo = @InvNo,InvDate = @InvDate, BLNo = @BLNo, BLDate = @BLDate ,DateArrive = @DateArrive " &
+                                 ",InsuranceNo = @InsuranceNo,NoteForShipmentReport = @NoteForShipmentReport,CancelPO = @CancelPO,CP = @CP,LotShipment=@LotShipment WHERE PurchaseID = @PurchaseID AND RevisionID = @RevisionID "
             Dim cmd As SqlCommand
             If trn Is Nothing Then
                 cmd = New SqlCommand(cSQL, conn)
@@ -649,6 +671,7 @@ Public Class clsPurchaseLocal
             cmd.Parameters.AddWithValue("@NoteForShipmentReport", NoteForShipmentReport)
             cmd.Parameters.AddWithValue("@CancelPO", CancelPO)
             cmd.Parameters.AddWithValue("@CP", CP)
+            cmd.Parameters.AddWithValue("@LotShipment", LotShipment)
             cmd.ExecuteNonQuery()
         Catch ex As Exception
             Throw ex

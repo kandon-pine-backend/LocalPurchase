@@ -23,6 +23,15 @@ Partial Public Class PurchasingEntries
     Protected WithEvents form1 As Global.System.Web.UI.HtmlControls.HtmlForm
     
     '''<summary>
+    '''lbError control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents lbError As Global.System.Web.UI.WebControls.Label
+    
+    '''<summary>
     '''ChkCancelPO control.
     '''</summary>
     '''<remarks>
@@ -156,6 +165,33 @@ Partial Public Class PurchasingEntries
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents txtTaxDate As Global.System.Web.UI.WebControls.TextBox
+    
+    '''<summary>
+    '''rdEN control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents rdEN As Global.System.Web.UI.WebControls.RadioButton
+    
+    '''<summary>
+    '''rdLC control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents rdLC As Global.System.Web.UI.WebControls.RadioButton
+    
+    '''<summary>
+    '''txtLotShipment control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtLotShipment As Global.System.Web.UI.WebControls.TextBox
     
     '''<summary>
     '''lblEstimateDep1 control.

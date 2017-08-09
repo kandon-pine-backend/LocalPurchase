@@ -4,6 +4,8 @@ Imports PurchaseLocalData
 Imports System.Data.SqlClient
 Imports PINE.Common.DocumentTrace.Data
 Imports PINE.Common.DocumentTrace.BL
+Imports PINE.Utility.DataConvertion
+Imports PINE.Utility.DataFormating
 
 Partial Public Class PurchasingEntries
     Inherits System.Web.UI.Page
@@ -54,6 +56,21 @@ Partial Public Class PurchasingEntries
             Throw ex
         End Try
     End Sub
+    Private Function RunningLotShipment(dDate As Date, type As String) As String
+        Dim result As String = ""
+        If dDate = Nothing Then
+            ShowError("Please input data receive date.")
+            Return result
+        Else
+            Try
+                Dim clsPurchaseLocal As New clsPurchaseLocal(DBConnection.connection)
+                result = clsPurchaseLocal.NextLotShipment(dDate, type)
+            Catch ex As Exception
+                ShowError(ex.Message)
+            End Try
+            Return result
+        End If
+    End Function
 
     Private Sub IntialControl(ByVal dt As DataTable)
         Try
@@ -71,6 +88,7 @@ Partial Public Class PurchasingEntries
                 txtInvoiceDate.Text = Utility.FDate(row("INVDate").ToString)
                 txtTax.Text = row("BLNO").ToString
                 txtTaxDate.Text = Utility.FDate(row("BLDate").ToString)
+                txtLotShipment.Text = row("LotShipment").ToString
                 lblEstimateDep1.Text = Utility.FDate(row("EstimateDep1").ToString)
                 lblEstimateDep2.Text = Utility.FDate(row("EstimateDep2").ToString)
                 lblEstimateDep3.Text = Utility.FDate(row("EstimateDep3").ToString)
@@ -139,7 +157,14 @@ Partial Public Class PurchasingEntries
             Throw ex
         End Try
     End Sub
-
+    Private Sub ShowError(ByVal msg As String)
+        lbError.Text = msg
+        lbError.Visible = True
+    End Sub
+    Private Sub HideError()
+        lbError.Text = ""
+        lbError.Visible = False
+    End Sub
 #End Region
 
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
@@ -149,6 +174,8 @@ Partial Public Class PurchasingEntries
                 DefaultControl()
                 IntialControl(TablePurchaseOrder)
                 'AssginJavaScriptControl()
+            Else
+                HideError()
             End If
         Catch ex As Exception
             Throw ex
@@ -200,7 +227,7 @@ Partial Public Class PurchasingEntries
             clsPurchaseLocal.UpdatePurchaseOrder(hidPOID.Value, hidRID.Value, txtInvoice.Text.Trim, txtInvoiceDate.Text.Trim,
                                                  txtTax.Text.Trim, txtTaxDate.Text.Trim, txtDateArrive.Text.Trim,
                                                  txtReceiveBy.Text, Utility.LineFeed(txtNoteForShipment), ChkCancelPO.Checked,
-                                                 ddlCompare.SelectedValue)
+                                                 ddlCompare.SelectedValue, txtLotShipment.Text.Trim)
 
             ' Document Trace
             Dim BL As New DocumentTraceBL(conn)
@@ -219,5 +246,15 @@ Partial Public Class PurchasingEntries
     Protected Sub btCancel_Click(ByVal sender As Object, ByVal e As EventArgs) Handles btCancel.Click
         Dim url As String = "PurchasingView.aspx?btMode=Find&cFind=" & hidPOID.Value & "&RID=" & hidRID.Value
         Response.Redirect(url)
+    End Sub
+
+    Protected Sub rdEN_CheckedChanged(sender As Object, e As EventArgs) Handles rdEN.CheckedChanged
+        Dim dDate As Date = StringToDate(txtDateArrive.Text)
+        txtLotShipment.Text = RunningLotShipment(dDate, "EN")
+    End Sub
+
+    Protected Sub rdLC_CheckedChanged(sender As Object, e As EventArgs) Handles rdLC.CheckedChanged
+        Dim dDate As Date = StringToDate(txtDateArrive.Text)
+        txtLotShipment.Text = RunningLotShipment(dDate, "LC")
     End Sub
 End Class
