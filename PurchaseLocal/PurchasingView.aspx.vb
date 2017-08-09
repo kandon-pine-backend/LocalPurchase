@@ -101,9 +101,10 @@ Partial Public Class PurchasingView
                 txtNoteForApprove.Text = Utility.DeFeed(row("NoteForApprove").ToString)
                 lblApproveBy.Text = row("ApprovedBy").ToString
                 lblApproveDate.Text = Utility.FDate(row("ApprovedDate").ToString)
+                lLotShipment.Text = row("LotShipment").ToString
 
                 If DBConnection.poCompany = "PS" Then
-                    lLotShipment.Text = row("LotShipment").ToString
+                    'lLotShipment.Text = row("LotShipment").ToString
                     LotShipment.Text = row("LotShipment").ToString
                 End If
 
@@ -935,7 +936,7 @@ Partial Public Class PurchasingView
                     HideControl(btNeedCorrect, False)
                     HideControl(txtNoteForApprove, False)
                     HideControl(lblNoteForApprove, True)
-                    lLotShipment.Visible = False
+                    'lLotShipment.Visible = False
                     If InStr(Session("Division"), "IT") > 0 Or InStr(Session("Division"), "MM") > 0 Then
                         HideControl(btReApprove, True)
                     ElseIf Session("UserName") = "Patthawadee Suanyim" And Session("UserName") = lblApproveBy.Text Then

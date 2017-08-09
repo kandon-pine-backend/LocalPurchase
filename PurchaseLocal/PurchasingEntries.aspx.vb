@@ -88,7 +88,18 @@ Partial Public Class PurchasingEntries
                 txtInvoiceDate.Text = Utility.FDate(row("INVDate").ToString)
                 txtTax.Text = row("BLNO").ToString
                 txtTaxDate.Text = Utility.FDate(row("BLDate").ToString)
-                txtLotShipment.Text = row("LotShipment").ToString
+
+                Dim lotShipment As String = row("LotShipment").ToString
+                txtLotShipment.Text = lotShipment
+                If lotShipment.Length > 2 Then
+                    If lotShipment.Substring(0, 2) = "EN" Then
+                        rdEN.Checked = True
+                    ElseIf lotShipment.Substring(0, 2) = "LC" Then
+                        rdLC.Checked = True
+                    End If
+                End If
+
+
                 lblEstimateDep1.Text = Utility.FDate(row("EstimateDep1").ToString)
                 lblEstimateDep2.Text = Utility.FDate(row("EstimateDep2").ToString)
                 lblEstimateDep3.Text = Utility.FDate(row("EstimateDep3").ToString)

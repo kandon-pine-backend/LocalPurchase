@@ -238,6 +238,7 @@
                 <td nowrap class="Label1">
                     <font style="display: none">EstimateDep (date) :</font><asp:Label ID="lblLotShipment"
                         runat="server" Text="Lot Shipment :" Visible="False"></asp:Label>
+                    LotShipment :
                 </td>
                 <td class="Data1" nowrap>
                     <asp:TextBox ID="LotShipment" runat="server" Visible="false" Width="100px"></asp:TextBox>

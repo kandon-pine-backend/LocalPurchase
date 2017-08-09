@@ -510,7 +510,7 @@ Partial Public Class PurchasingReceiveView
         Dim LotID As Integer = clsPurchaseLocal_ForGetID.FindLotID
         Dim litReceiveDate As Literal = e.Item.FindControl("litReceiveDate")
 
-        Dim _LotShipment As String = hidPOID.Value 'ถ้าไม่มี LotShipment ให้เอา  POID  
+        Dim _LotShipment As String = lLotShipment.Text 'hidPOID.Value 'ถ้าไม่มี LotShipment ให้เอา  POID  
         Dim SupplierCertificate As String = String.Empty
         If DBConnection.poCompany = "PP" Then
             SupplierCertificate = "http://pinepacific/Product/"
@@ -520,7 +520,7 @@ Partial Public Class PurchasingReceiveView
             SupplierCertificate = "http://pinepacific/MProduct/"
         ElseIf DBConnection.poCompany = "PS" Then
             SupplierCertificate = "http://pinepacific/Product/"
-            _LotShipment = lLotShipment.Text
+            '_LotShipment = lLotShipment.Text
         End If
 
         '--------------     Declear Variable In Loop --------------------
