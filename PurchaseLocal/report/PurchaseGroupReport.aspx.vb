@@ -19,7 +19,7 @@ Public Class PurchaseGroupReport
             ltYear.Text = YR
             ltPrint.Text = FDate(Now)
 
-            Dim searchByCriteria As String = "WHERE YEAR(" & issueDate & ") = " & YR & " AND L1_ID IN (" & catageory & ") "
+            Dim searchByCriteria As String = "WHERE YEAR(" & issueDate & ") = " & YR & " AND L1_ID IN (" & catageory & ") AND CancelPO = 0 "
             If productId <> "" Then searchByCriteria &= " AND ProductID = '" & productId & "' "
             If productName <> "" And productName <> "%" Then searchByCriteria &= " AND ProductName LIKE '" & productName & "' "
             Dim clsReport As New clsReport(ConnectionManagement.DefaultConnection)
@@ -73,7 +73,7 @@ Public Class PurchaseGroupReport
 #End Region
     <WebMethod()>
     Public Shared Function GetData(level1 As Integer, year As Integer, issueDate As String) As String
-        Dim searchByCriteria As String = "WHERE YEAR(" & issueDate & ") = " & year & " AND L1.L1_ID = " & level1
+        Dim searchByCriteria As String = "WHERE YEAR(" & issueDate & ") = " & year & " AND L1.L1_ID = " & level1 & " AND CancelPO = 0  "
         Dim clsReport As New clsReport(ConnectionManagement.DefaultConnection)
         Dim dt As DataTable = clsReport.GetReportDT_Level2(searchByCriteria, issueDate)
         Dim serializer As New JavaScriptSerializer
@@ -92,7 +92,7 @@ Public Class PurchaseGroupReport
     End Function
     <WebMethod()>
     Public Shared Function GetDataLevel3(level1 As Integer, level2 As String, year As Integer, issueDate As String) As String
-        Dim searchByCriteria As String = "WHERE YEAR(" & issueDate & ") = " & year & " AND L1.L1_ID = " & level1 & " AND L2.L2_ID = '" & level2 & "' "
+        Dim searchByCriteria As String = "WHERE YEAR(" & issueDate & ") = " & year & " AND L1.L1_ID = " & level1 & " AND L2.L2_ID = '" & level2 & "' AND CancelPO = 0  "
         Dim clsReport As New clsReport(ConnectionManagement.DefaultConnection)
         Dim dt As DataTable = clsReport.GetReportDT_Level3(searchByCriteria, issueDate)
         Dim serializer As New JavaScriptSerializer

@@ -64,7 +64,7 @@ Public Class StatisticReport
                     sizes(5, i - 1) = New DataView(dt, "Month=" & i & " AND KPIDays = " & kpiday & " AND Status <> 3 AND SpecialSpec  = 1 ", "PRNo", DataViewRowState.CurrentRows).ToTable(True, "PRNo").Rows.Count
                     'sizes(6, i - 1) = New DataView(dt, "Month=" & i & " AND KPIDays = " & kpiday & " AND ((Status <> 3   AND TotalPR > " & kpiday & " AND SpecialSpec  = 0) OR (SpecialSpec  = 1 AND Confirm > 0 AND Status <> 3 AND Delivery <= " & i & " ))", "PRNo", DataViewRowState.CurrentRows).ToTable(True, "PRNo").Rows.Count
                     sizes(6, i - 1) = New DataView(dt, "Month=" & i & "AND KPIDays = " & kpiday & " AND ((Status <> 3   AND TotalPR > " & kpiday & " AND SpecialSpec  = 0) OR (SpecialSpec  = 1 AND Confirm > 0 AND Status <> 3 AND UpdateStock = 1))", "PRNo", DataViewRowState.CurrentRows).ToTable(True, "PRNo").Rows.Count
-                    sizes(7, i - 1) = IIf(Utility.Devide(sizes(6, i - 1), sizes(3, i - 1)) <> 0, 1 - Utility.Devide(sizes(6, i - 1), sizes(3, i - 1)), 0)
+                    sizes(7, i - 1) = IIf(sizes(6, i - 1) = 0 And sizes(3, i - 1) = 0, 0, 1 - Utility.Devide(sizes(6, i - 1), sizes(3, i - 1))) 'IIf(Utility.Devide(sizes(6, i - 1), sizes(3, i - 1)) <> 0, 1 - Utility.Devide(sizes(6, i - 1), sizes(3, i - 1)), 0)
 
 
                     allPRDetail &= "<td style='text-align:center'><a onclick='popup_request(" & i & "," & dDate.Year & "," & kpiday & ",""All"")'>" & sizes(0, i - 1) & "</a></td>"

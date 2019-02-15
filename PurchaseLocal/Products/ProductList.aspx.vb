@@ -16,7 +16,7 @@ Partial Public Class ProductList
 
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
         '****************** ย้าย ระบบ Product ไปอยู่ที่ Project LocalCommonWeb ************************
-        Response.Redirect("/LocalCommonWeb/Product/ProductList.aspx")
+        'Response.Redirect("/LocalCommonWeb/Product/ProductList.aspx")
         '*********************************************
         If Not IsPostBack Then
             ShowData("")

@@ -152,9 +152,12 @@ Public Class clsReport
                                 D.Quantity1 * (D.UnitCost - D.Discount) Quantity
                                 FROM Purchasing P 
                                 INNER JOIN DetailedPurchasing D
-                                ON P.PurchaseID = D.PurchaseID
+                                ON P.PurchaseID = D.PurchaseID AND P.RevisionID = D.RevisionID
                                 INNER JOIN Ent_db.dbo.off_ProductID_L1 L1
-                                ON SUBSTRING(D.ProductID,1,2) = L1.L1_ID " &
+                                ON SUBSTRING(D.ProductID,1,2) = L1.L1_ID 
+                                INNER JOIN (SELECT PurchaseID , MAX(RevisionID) R FROM Purchasing WHERE CancelPO = 0 GROUP BY PurchaseID) A
+                                ON P.PurchaseID = A.PurchaseID AND P.RevisionID = A.R
+                                " &
                                  searchCriteria & "
                                 ) T PIVOT(
 	                                SUM(Quantity)
@@ -178,11 +181,14 @@ Public Class clsReport
                                 D.Quantity1 * (D.UnitCost - D.Discount) Quantity
                                 FROM Purchasing P 
                                 INNER JOIN DetailedPurchasing D
-                                ON P.PurchaseID = D.PurchaseID
+                                ON P.PurchaseID = D.PurchaseID AND P.RevisionID = D.RevisionID
                                 INNER JOIN Ent_db.dbo.off_ProductID_L1 L1
                                 ON SUBSTRING(D.ProductID,1,2) = L1.L1_ID 
                                 INNER JOIN Ent_db.dbo.off_ProductID_L2 L2
-	                            ON L1.L1_ID = L2.L1_ID AND SUBSTRING(D.ProductID,3,3) = L2.L2_ID " &
+	                            ON L1.L1_ID = L2.L1_ID AND SUBSTRING(D.ProductID,3,3) = L2.L2_ID 
+                                INNER JOIN (SELECT PurchaseID , MAX(RevisionID) R FROM Purchasing WHERE CancelPO = 0 GROUP BY PurchaseID) A
+                                ON P.PurchaseID = A.PurchaseID AND P.RevisionID = A.R
+                                " &
                                  searchCriteria & "
                                 ) T PIVOT(
 	                                SUM(Quantity)
@@ -208,7 +214,7 @@ Public Class clsReport
                                 D.Quantity1 * (D.UnitCost - D.Discount) Quantity
                                 FROM Purchasing P 
                                 INNER JOIN DetailedPurchasing D
-                                ON P.PurchaseID = D.PurchaseID
+                                ON P.PurchaseID = D.PurchaseID AND P.RevisionID = D.RevisionID
                                 INNER JOIN Ent_db.dbo.off_ProductID_L1 L1
                                 ON SUBSTRING(D.ProductID,1,2) = L1.L1_ID 
                                 INNER JOIN Ent_db.dbo.off_ProductID_L2 L2
@@ -216,7 +222,10 @@ Public Class clsReport
                                 INNER JOIN Ent_db.dbo.off_ProductID_L3 L3
 	                            ON L1.L1_ID = L3.L1_ID
 	                            AND L2.L2_ID = L3.L2_ID
-	                            AND SUBSTRING(D.ProductID, 6, 2) = L3.L3_ID " &
+	                            AND SUBSTRING(D.ProductID, 6, 2) = L3.L3_ID 
+                                INNER JOIN (SELECT PurchaseID , MAX(RevisionID) R FROM Purchasing WHERE CancelPO = 0 GROUP BY PurchaseID) A
+                                ON P.PurchaseID = A.PurchaseID AND P.RevisionID = A.R
+                                " &
                                  searchCriteria & "
                                 ) T PIVOT(
 	                                SUM(Quantity)
