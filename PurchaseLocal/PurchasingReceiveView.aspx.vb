@@ -179,7 +179,7 @@ Partial Public Class PurchasingReceiveView
                 If i = (dt.Rows.Count - 1) Then litReceiveNote.Text &= "</table>"
 
                 If i = 0 Then litLotID.Text = "<table width='100%' border='0' cellspacing='2' cellpadding='0'  bordercolor = '#FFCCFF'>"
-                litLotID.Text &= "<tr><td class='TdBorderThinBottom'>" & _LotID & "</td></tr>"
+                litLotID.Text &= "<tr><td class='TdBorderThinBottom'><a href='/Entry/LotView.asp?btMove=Find&cFind=" & _LotID & "'>" & _LotID & "</a></td></tr>"
                 If i = (dt.Rows.Count - 1) Then litLotID.Text &= "</table>"
             Next
 

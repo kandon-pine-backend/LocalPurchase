@@ -71,7 +71,8 @@
                 <font class="FontMS8" color="#00FFFF">&nbsp;Mode : Entry</font>
             </td>
             <td align="right" bgcolor="#808000">
-                 
+                 <input type="button" value="Print" style="font-family:  Tahoma; font-size: 9pt;
+                    cursor: hand;" name="btMode" class="BUTTON" onclick="window.open('../Entry/StockReceivePreview.asp?LotShipment=<%=lLotShipment.Text %>', 'DisplayWindow', 'menubar=yes, scrollbars=yes, top=0, left=0, height=728, width=1024' )" />
             </td>
         </tr>
     </table>
@@ -112,7 +113,7 @@
                 </td>
                 <td class="Data" nowrap colspan="3" style='vertical-align: middle'>
                     <asp:HiddenField ID="hidSupplierID" runat="server" />
-                    <a href="../Entry/SupplierView.asp?btMove=Find&cFind=<%=hidSupplierID.value %>">
+                    <a href="../Entry/SupplierView.asp?btMove=Find&cFind=<%=hidSupplierID.Value %>">
                         <asp:Label ID="lblSupplier" runat="server"></asp:Label></a>
                 </td>
             </tr>
