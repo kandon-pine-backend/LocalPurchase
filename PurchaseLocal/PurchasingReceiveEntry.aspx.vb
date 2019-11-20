@@ -53,9 +53,9 @@ Partial Public Class PurchasingReceiveEntry
                 lblPurchaseOfficer.Text = row("PurchaseOfficer").ToString
                 lblApproveBy.Text = row("ApprovedBy").ToString
                 lblApproveDate.Text = Utility.FDate(row("ApprovedDate").ToString)
-                If DBConnection.poCompany = "PS" Then
-                    lLotShipment.Text = row("LotShipment").ToString
-                End If
+                'If DBConnection.poCompany = "PS" Then
+                lLotShipment.Text = row("LotShipment").ToString
+                'End If
                 lblCompare.Text = row("CP").ToString & " " & row("Compare").ToString
 
                 hidPOID.Value = row("PurchaseID").ToString
