@@ -207,6 +207,7 @@
                                                                 <td class="BG_SoftRedB TdBorderThin" width="2%">No.</td>
                                                                 <td class="BG_SoftRedB TdBorderThin" width="30%">Description</td>
                                                                 <td class="BG_SoftRedB TdBorderThin" style="font-size:smaller" width="3%">LotID</td>
+                                                                <td class="BG_SoftRedB TdBorderThin" >LotSupplier</td>
                                                                 <td class="BG_SoftRedB TdBorderThin" width="5%">PO. Qty</td>
                                                                 <td class="BG_SoftRedB TdBorderThin" width="5%">Unit</td>   
                                                                 <td class="BG_SoftRedB TdBorderThin" style="font-size:smaller"  width="5%">Net Unit Cost</td>                                                 
@@ -233,8 +234,11 @@
                                                             <td valign="top" align="right" class="TdBorderThin"  style="padding:0 0 0 0;" >
                                                                 <asp:Literal ID="litLotID" runat="server"></asp:Literal>   
                                                             </td>
+                                                            <td valign="top" align="center" class="TdBorderThin"  style="padding:0 0 0 0;" >
+                                                                <asp:Literal ID="litLotSupplier" runat="server"></asp:Literal>   
+                                                            </td>
                                                             <td valign="top" align="right" class="TdBorderThin"  style="font-weight:bold; padding:0 5px 0 0;" >
-                                                                <asp:Label ID="lblTotalQty" runat="server" Text='<%#FormatNumber(Eval("TotalQty"),2) %>'></asp:Label>
+                                                                <asp:Label ID="lblTotalQty" runat="server" Text='<%#FormatNumber(Eval("TotalQty"), 2) %>'></asp:Label>
                                                             </td>
                                                             <td valign="top" class="TdBorderThin"  align="center">
                                                                 <asp:Label ID="lblPUnit" runat="server" Text='<%#Eval("Unit") %>'></asp:Label>
@@ -270,6 +274,9 @@
                                                             </td>
                                                             <td valign="top" align="right" class="TdBorderThin"  style="padding:0 0 0 0;" >
                                                                 <asp:Literal ID="litLotID" runat="server"></asp:Literal>   
+                                                            </td>
+                                                            <td valign="top" align="center" class="TdBorderThin"  style="padding:0 0 0 0;" >
+                                                                <asp:Literal ID="litLotSupplier" runat="server"></asp:Literal>   
                                                             </td>
                                                             <td valign="top" align="right" class="TdBorderThin"  style="font-weight:bold; padding:0 5px 0 0;" >
                                                                 <asp:Label ID="lblTotalQty" runat="server" Text='<%#FormatNumber(Eval("TotalQty"),2) %>'></asp:Label>

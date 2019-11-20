@@ -235,7 +235,9 @@
                                                 <th>No.</th>
                                                 <th>Description</th>
                                                 <th>PO. Qty</th>
-                                                <th>Unit</th>                                                
+                                                <th>Unit</th>  
+                                                <th>Pack</th>
+                                                <th>Lot Supplier</th>                                              
                                                 <th>Receive Qty</th>
                                                 <th>Location</th>                                           
                                                 <th>Note</th>
@@ -261,7 +263,19 @@
                                             </td>
                                             <td valign="top">
                                                 <asp:Label ID="lblPUnit" runat="server" Text='<%#Eval("Unit") %>'></asp:Label>
-                                            </td>                                            
+                                            </td>  
+                                            <td valign="top">
+                                                <asp:Label ID="lblPack" runat="server" Text='<%#Eval("Pack") %>'></asp:Label>                                                
+                                            </td>                      
+                                            <td valign="top" align="center">
+                                                    <table width="100%" border="0" cellspacing="2" cellpadding="0"  bordercolor = "#FFCCFF">
+                                                      <tr><td class="TdBorderThinBottom"><asp:TextBox ID="txtLotSupplier1" runat="server" Width='100px' style="text-align:center" ></asp:TextBox></td></tr>
+                                                      <tr><td class="TdBorderThinBottom">&nbsp;</td></tr>
+                                                      <tr><td class="TdBorderThinBottom">&nbsp;</tr>
+                                                      <tr><td class="TdBorderThinBottom">&nbsp;</tr>
+                                                      <tr><td class="TdBorderThinBottom">&nbsp;</tr>
+                                                    </table>
+                                            </td>                      
                                             <td valign="top" align="right">
                                                     <table width="100%" border="0" cellspacing="2" cellpadding="0"  bordercolor = "#FFCCFF">
                                                       <tr><td class="TdBorderThinBottom"><asp:TextBox ID="txtReceiveQuantity1" runat="server" Width='100px' style="text-align:center" ></asp:TextBox></td></tr>
@@ -311,7 +325,19 @@
                                             </td>
                                             <td valign="top">
                                                 <asp:Label ID="lblPUnit" runat="server" Text='<%#Eval("Unit") %>'></asp:Label>
-                                            </td>                                            
+                                            </td>      
+                                            <td valign="top">
+                                                <asp:Label ID="lblPack" runat="server" Text='<%#Eval("Pack") %>'></asp:Label>                                                
+                                            </td>            
+                                            <td valign="top" align="center">
+                                                    <table width="100%" border="0" cellspacing="2" cellpadding="0"  bordercolor = "#FFCCFF">
+                                                      <tr><td class="TdBorderThinBottom"><asp:TextBox ID="txtLotSupplier1" runat="server" Width='100px' style="text-align:center" ></asp:TextBox></td></tr>
+                                                      <tr><td class="TdBorderThinBottom">&nbsp;</td></tr>
+                                                      <tr><td class="TdBorderThinBottom">&nbsp;</tr>
+                                                      <tr><td class="TdBorderThinBottom">&nbsp;</tr>
+                                                      <tr><td class="TdBorderThinBottom">&nbsp;</tr>
+                                                    </table>
+                                            </td>                             
                                             <td valign="top" align="right">
                                                     <table width="100%" border="0" cellspacing="2" cellpadding="0"  bordercolor = "#FFCCFF">
                                                       <tr><td class="TdBorderThinBottom"><asp:TextBox ID="txtReceiveQuantity1" runat="server" Width='100px' style="text-align:center" ></asp:TextBox></td></tr>

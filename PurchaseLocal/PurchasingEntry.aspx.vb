@@ -4,6 +4,7 @@ Imports System.Data.SqlClient
 Imports AcessData
 Imports PINE.Common.DocumentTrace.Data
 Imports PINE.Common.DocumentTrace.BL
+Imports PINE.Utility.DataConvertion
 
 Partial Public Class PurchasingEntry
     Inherits System.Web.UI.Page
@@ -11,6 +12,7 @@ Partial Public Class PurchasingEntry
 #Region "Field"
     Private _Count As Integer = 0
     Private _Validation As Boolean = True
+    Private ListManagement As New ListManagement
 #End Region
 
 #Region "Function Defualt Data"
@@ -447,7 +449,7 @@ Partial Public Class PurchasingEntry
                 Dim hidProductId As New HiddenField
                 Dim txtSProductName As New TextBox
                 Dim txtTotalQty As New TextBox
-                Dim txtPUnit As New TextBox
+                Dim cboUnit As New DropDownList
                 Dim txtPUnitCost As New TextBox
                 Dim txtAmount As New TextBox
                 Dim ddlAsset As New DropDownList
@@ -457,13 +459,15 @@ Partial Public Class PurchasingEntry
                 Dim hidAmount As New HiddenField
                 Dim txtPRNo As New TextBox
                 Dim txtPRItem As New TextBox
+                Dim cboPack As New DropDownList
+                'Dim chkPrint As New CheckBox
                 'Dim hidPRNO As New HiddenField
                 'Dim hidItemPRNo As New HiddenField
                 If Items.ItemType = ListItemType.Item OrElse Items.ItemType = ListItemType.AlternatingItem Then
                     hidProductId = CType(Items.FindControl("hidProductId"), WebControls.HiddenField)
                     txtSProductName = CType(Items.FindControl("txtSProductName"), WebControls.TextBox)
                     txtTotalQty = CType(Items.FindControl("txtTotalQty"), WebControls.TextBox)
-                    txtPUnit = CType(Items.FindControl("txtPUnit"), WebControls.TextBox)
+                    cboUnit = CType(Items.FindControl("cboUnit"), WebControls.DropDownList)
                     txtPUnitCost = CType(Items.FindControl("txtPUnitCost"), WebControls.TextBox)
                     txtAmount = CType(Items.FindControl("txtAmount"), WebControls.TextBox)
                     ddlAsset = CType(Items.FindControl("ddlAsset"), WebControls.DropDownList)
@@ -472,10 +476,11 @@ Partial Public Class PurchasingEntry
                     hidAmount = CType(Items.FindControl("hidAmount"), WebControls.HiddenField)
                     txtPRNo = CType(Items.FindControl("txtPRNo"), WebControls.TextBox)
                     txtPRItem = CType(Items.FindControl("txtPRItem"), WebControls.TextBox)
+                    cboPack = CType(Items.FindControl("cboPack"), DropDownList)
                     'hidPRNO = CType(Items.FindControl("hidPRNO"), WebControls.HiddenField)
                     'hidItemPRNo = CType(Items.FindControl("hidItemPRNo"), WebControls.HiddenField)
                     txtDiscount = CType(Items.FindControl("txtDiscount"), WebControls.TextBox)
-
+                    'chkPrint = CType(Items.FindControl("chkPrint"), CheckBox)
                 End If
                 If Not String.IsNullOrEmpty(txtTotalQty.Text.Trim) AndAlso txtTotalQty.Text > 0 Then
                     count += 1
@@ -487,7 +492,7 @@ Partial Public Class PurchasingEntry
                     row("ProductName") = txtProduct.Text.Trim
                     row("SProductName") = txtSProductName.Text.Trim
                     row("TotalQty") = IIf(String.IsNullOrEmpty(txtTotalQty.Text), 0, txtTotalQty.Text)
-                    row("Unit") = txtPUnit.Text
+                    row("Unit") = cboUnit.SelectedValue
                     row("UnitCost") = IIf(String.IsNullOrEmpty(txtPUnitCost.Text), 0, txtPUnitCost.Text)
                     row("Amount") = IIf(String.IsNullOrEmpty(hidAmount.Value), 0, hidAmount.Value)
                     row("AssetID") = ddlAsset.SelectedValue
@@ -497,9 +502,10 @@ Partial Public Class PurchasingEntry
                     row("Discount") = IIf(String.IsNullOrEmpty(txtDiscount.Text), 0, txtDiscount.Text)
                     row("PCGroup") = pcGroup
                     row("PCSubGroup") = pcSubGroup
-                    row("PackID") = 0
+                    row("PackID") = cboPack.SelectedValue
                     row("PRNO") = txtPRNo.Text
                     row("ItemNo") = IIf(String.IsNullOrEmpty(txtPRItem.Text), 0, txtPRItem.Text)
+                    row("GShow") = False 'chkPrint.Checked
                     'row("PRNO") = hidPRNo.Value
                     'row("ItemNo") = IIf(String.IsNullOrEmpty(hidItemPRNo.Value), 0, hidItemPRNo.Value)
                     dt.Rows.Add(row)
@@ -572,7 +578,8 @@ Partial Public Class PurchasingEntry
                 clsPurchaseLocal.InsertPurchaseOrderDetailed(nextPOID, nextRID, row("No"), row("ProductID"), row("TotalQty"), row("Unit"),
                                                              row("UnitCost"), row("Amount"), String.Empty, row("SProductName"), row("PackID"),
                                                              row("PriceNote"), row("PCGroup"), row("PCSubGroup"), row("assetID"), row("Discount"),
-                                                             row("Amount") * priceafterdiscount, If(row("PRNO") IsNot DBNull.Value, row("PRNo"), ""), If(row("ItemNo") IsNot DBNull.Value, row("ItemNo"), 0))
+                                                             row("Amount") * priceafterdiscount, If(row("PRNO") IsNot DBNull.Value, row("PRNo"), ""),
+                                                             If(row("ItemNo") IsNot DBNull.Value, row("ItemNo"), 0), row("GShow"))
                 If row("PRNO") IsNot DBNull.Value And Not String.IsNullOrEmpty(row("PRNO").ToString) Then
                     clsPurchaseLocal.UpdatePurchaseRequestDetail(nextPOID, row("NO"), row("PRNO"), row("ItemNo"))
                 End If
@@ -639,7 +646,8 @@ Partial Public Class PurchasingEntry
                 clsPurchaseLocal.InsertPurchaseOrderDetailed(nextPOID, nextRID, row("No"), row("ProductID"), row("TotalQty"), row("Unit"),
                                                              row("UnitCost"), row("Amount"), String.Empty, row("SProductName"), row("PackID"),
                                                              row("PriceNote"), row("PCGroup"), row("PCSubGroup"), row("assetID"), row("Discount"),
-                                                             row("Amount") * priceafterdiscount, If(row("PRNO") IsNot DBNull.Value, row("PRNo"), ""), If(row("ItemNo") IsNot DBNull.Value, row("ItemNo"), 0))
+                                                             row("Amount") * priceafterdiscount, If(row("PRNO") IsNot DBNull.Value, row("PRNo"), ""),
+                                                             If(row("ItemNo") IsNot DBNull.Value, row("ItemNo"), 0), row("GShow"))
                 If row("PRNO") IsNot DBNull.Value And Not String.IsNullOrEmpty(row("PRNO").ToString) Then
                     clsPurchaseLocal.UpdatePurchaseRequestDetail(nextPOID, row("NO"), row("PRNO"), row("ItemNo"))
                 End If
@@ -714,7 +722,8 @@ Partial Public Class PurchasingEntry
                 clsPurchaseLocal.InsertPurchaseOrderDetailed(hidPOID.Value, hidRID.Value, row("No"), row("ProductID"), row("TotalQty"), row("Unit"),
                                                              row("UnitCost"), row("Amount"), String.Empty, row("SProductName"), row("PackID"),
                                                              row("PriceNote"), row("PCGroup"), row("PCSubGroup"), row("assetID"), row("Discount"),
-                                                             row("Amount") * priceafterdiscount, If(row("PRNO") IsNot DBNull.Value, row("PRNo"), ""), If(row("ItemNo") IsNot DBNull.Value, row("ItemNo"), 0))
+                                                             row("Amount") * priceafterdiscount, If(row("PRNO") IsNot DBNull.Value, row("PRNo"), ""),
+                                                             If(row("ItemNo") IsNot DBNull.Value, row("ItemNo"), 0), row("GShow"))
                 If row("PRNO") IsNot DBNull.Value And Not String.IsNullOrEmpty(row("PRNO").ToString) Then
                     clsPurchaseLocal.UpdatePurchaseRequestDetail(hidPOID.Value, row("NO"), row("PRNO"), row("ItemNo"))
                 End If
@@ -758,7 +767,7 @@ Partial Public Class PurchasingEntry
             Dim hidProductId As New HiddenField
             Dim txtProduct As New TextBox
             Dim txtSProductName As New TextBox
-            Dim txtPUnit As New TextBox
+            'Dim txtPUnit As New TextBox
             Dim txtTotalQty As New TextBox
             Dim txtPUnitCost As New TextBox
             Dim txtDiscountItem As New TextBox
@@ -766,6 +775,10 @@ Partial Public Class PurchasingEntry
             Dim hidAmount As New HiddenField
             Dim Image As New Image
             Dim lblError As New Label
+            Dim cboUnit As New DropDownList
+            Dim cboPack As New DropDownList
+            Dim hidPackID As New HiddenField
+            'Dim chkPrint As New CheckBox
             If e.Item.ItemType = ListItemType.Item Or e.Item.ItemType = ListItemType.AlternatingItem Then
                 ddlAsset = CType(e.Item.FindControl("ddlAsset"), DropDownList)
                 hidAsset = CType(e.Item.FindControl("hidAsset"), HiddenField)
@@ -773,12 +786,16 @@ Partial Public Class PurchasingEntry
                 hidProductId = CType(e.Item.FindControl("hidProductId"), HiddenField)
                 txtProduct = CType(e.Item.FindControl("txtProduct"), TextBox)
                 txtSProductName = CType(e.Item.FindControl("txtSProductName"), TextBox)
-                txtPUnit = CType(e.Item.FindControl("txtPUnit"), TextBox)
+                'txtPUnit = CType(e.Item.FindControl("txtPUnit"), TextBox)
+                cboUnit = CType(e.Item.FindControl("cboUnit"), DropDownList)
+                cboPack = CType(e.Item.FindControl("cboPack"), DropDownList)
+                hidPackID = CType(e.Item.FindControl("hidPackID"), HiddenField)
                 txtTotalQty = CType(e.Item.FindControl("txtTotalQty"), TextBox)
                 txtPUnitCost = CType(e.Item.FindControl("txtPUnitCost"), TextBox)
                 txtAmount = CType(e.Item.FindControl("txtAmount"), TextBox)
                 hidAmount = CType(e.Item.FindControl("hidAmount"), HiddenField)
                 txtDiscountItem = CType(e.Item.FindControl("txtDiscount"), TextBox)
+                'chkPrint = CType(e.Item.FindControl("chkPrint"), CheckBox)
                 lblError = CType(e.Item.FindControl("lblError"), Label)
 
                 If String.IsNullOrEmpty(txtDiscountItem.Text.Trim) Then txtDiscountItem.Text = 0
@@ -786,6 +803,12 @@ Partial Public Class PurchasingEntry
                 If txtSProductName.Text.Trim.Length > 100 Then
                     lblError.Text = "The supplier product exceeds 100 characters"
                 End If
+
+                ListManagement.FormatCboUnit(cboUnit, Application, True)
+                cboUnit.SelectedValue = NullToString(DataBinder.Eval(e.Item.DataItem, "Unit"))
+                ListManagement.FormatCboPacking(cboPack, Application, True)
+                cboPack.SelectedValue = StringToInt(hidPackID.Value)
+                'chkPrint.Checked = NullToBoolean(DataBinder.Eval(e.Item.DataItem, "GShow"))
 
                 Dim dt As New DataTable
                 Dim clsPurchaseLocal As New clsPurchaseLocal(DBConnection.connection)
@@ -800,8 +823,8 @@ Partial Public Class PurchasingEntry
                 ddlAsset.SelectedValue = hidAsset.Value
 
                 'Assing Javascript function open popup product
-                Dim eventHandler As String = String.Format("popup_product('{0}','{1}','{2}','{3}')", hidProductId.ClientID, txtProduct.ClientID, _
-                                                          txtSProductName.ClientID, txtPUnit.ClientID)
+                Dim eventHandler As String = String.Format("popup_product('{0}','{1}','{2}','{3}')", hidProductId.ClientID, txtProduct.ClientID,
+                                                          txtSProductName.ClientID, cboUnit.ClientID)
                 Image.Attributes.Add("onclick", eventHandler)
                 eventHandler = String.Format("calulateAmount('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}','{10}')", txtTotalQty.ClientID, txtPUnitCost.ClientID, txtAmount.ClientID, _Count, _
                                              txtTotal.ClientID, txtVat.ClientID, txtVatRate.ClientID, txtGrandTotal.ClientID, hidAmount.ClientID, txtDiscountItem.ClientID, txtDiscount.ClientID)

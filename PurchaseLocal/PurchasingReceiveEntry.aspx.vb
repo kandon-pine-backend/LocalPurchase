@@ -139,6 +139,7 @@ Partial Public Class PurchasingReceiveEntry
                 Dim ddlReceiveWHID As DropDownList = e.Item.FindControl("ddlReceiveWHID" & i)
                 Dim txtReceiveQuantity As TextBox = e.Item.FindControl("txtReceiveQuantity" & i)
                 Dim txtReceiveNote As TextBox = e.Item.FindControl("txtReceiveNote" & i)
+                Dim txtLotSupplier As TextBox = e.Item.FindControl("txtLotSupplier1") ' & i)
                 'Binding ค่าใส่  ddlReceiveWHID เช่นค่า STO,MN,PD ..
                 LoadDDLInRepeater(ddlReceiveWHID, dtWH, "WHID", "WHID")
 
@@ -151,6 +152,7 @@ Partial Public Class PurchasingReceiveEntry
                         InReceiveQty = CDbl(InReceiveQty)
                         If TotalQtyInPO > InReceiveQty Then
                             txtReceiveQuantity.Text = TotalQtyInPO - InReceiveQty
+                            If dtReceiveByPO.Select("ItemNo=" & PO_ItemNo).Count > 0 Then txtLotSupplier.Text = dtReceiveByPO.Select("ItemNo=" & PO_ItemNo)(0)("LotSupplier").ToString
                         ElseIf InReceiveQty >= TotalQtyInPO Then
                             txtReceiveQuantity.Text = 0
                         End If
@@ -165,6 +167,7 @@ Partial Public Class PurchasingReceiveEntry
                             txtReceiveQuantity.Text = FormatNumber(.Item("Quantity"), 2)
                             ddlReceiveWHID.SelectedValue = .Item("WHID").ToString
                             txtReceiveNote.Text = .Item("Note").ToString.Trim
+                            txtLotSupplier.Text = .Item("LotSupplier").ToString.Trim
                         End With
                     End If
                 End If
@@ -253,7 +256,7 @@ Partial Public Class PurchasingReceiveEntry
         Dim _ddlReceiveWHID As DropDownList
         Dim _txtReceiveQuantity As TextBox
         Dim _txtReceiveNote As TextBox
-
+        Dim _txtLotSupplier As TextBox
         Dim MyReceiveQuantity As Double = 0
         Dim MyOKValues As Boolean = True 'เช็คว่า ค่าที่ใส่ครบถ้วนหรือไม่ 
 
@@ -266,6 +269,7 @@ Partial Public Class PurchasingReceiveEntry
                 _ddlReceiveWHID = it.FindControl("ddlReceiveWHID" & ControlsInRow)
                 _txtReceiveQuantity = it.FindControl("txtReceiveQuantity" & ControlsInRow)
                 _txtReceiveNote = it.FindControl("txtReceiveNote" & ControlsInRow)
+                _txtLotSupplier = it.FindControl("txtLotSupplier" & ControlsInRow)
                 MyOKValues = True
                 '--- Check Data 
                 If _txtReceiveQuantity.Text.Trim = "" Then
@@ -289,6 +293,7 @@ Partial Public Class PurchasingReceiveEntry
                         row("ProductID") = _hidProductId.Value.Trim
                         row("LotID") = 0 'ยังไม่รู้ Lot
                         row("WHID") = _ddlReceiveWHID.SelectedValue
+                        row("LotSupplier") = _txtLotSupplier.Text
                         row("Quantity") = MyReceiveQuantity
                         row("Note") = _txtReceiveNote.Text
                         .Rows.Add(row)
@@ -344,13 +349,14 @@ Partial Public Class PurchasingReceiveEntry
                         _dtReceiveDetail = GetDataFromUI()
                         With _dtReceiveDetail
                             For i As Integer = 0 To .Rows.Count - 1
-                                oReceive.InsertReceiveDetailID(_NewReceiveDetailID, _NewReceiveID, _
-                                                           .Rows(i)("ItemNo"), _
-                                                           .Rows(i)("ProductID"), _
-                                                           .Rows(i)("LotID"), _
-                                                           .Rows(i)("WHID").ToString, _
-                                                           .Rows(i)("Quantity"), _
-                                                           .Rows(i)("Note").ToString _
+                                oReceive.InsertReceiveDetailID(_NewReceiveDetailID, _NewReceiveID,
+                                                           .Rows(i)("ItemNo"),
+                                                           .Rows(i)("ProductID"),
+                                                           .Rows(i)("LotID"),
+                                                           .Rows(i)("WHID").ToString,
+                                                           .Rows(i)("Quantity"),
+                                                           .Rows(i)("Note").ToString,
+                                                           .Rows(i)("LotSupplier").ToString
                                                            )
                                 _NewReceiveDetailID += 1
                             Next
@@ -391,13 +397,14 @@ Partial Public Class PurchasingReceiveEntry
                         _dtReceiveDetail = GetDataFromUI()
                         With _dtReceiveDetail
                             For i As Integer = 0 To .Rows.Count - 1
-                                oReceive.InsertReceiveDetailID(_NewReceiveDetailID, ReceiveID, _
-                                                           .Rows(i)("ItemNo"), _
-                                                           .Rows(i)("ProductID"), _
-                                                           .Rows(i)("LotID"), _
-                                                           .Rows(i)("WHID").ToString, _
-                                                           .Rows(i)("Quantity"), _
-                                                           .Rows(i)("Note").ToString _
+                                oReceive.InsertReceiveDetailID(_NewReceiveDetailID, ReceiveID,
+                                                           .Rows(i)("ItemNo"),
+                                                           .Rows(i)("ProductID"),
+                                                           .Rows(i)("LotID"),
+                                                           .Rows(i)("WHID").ToString,
+                                                           .Rows(i)("Quantity"),
+                                                           .Rows(i)("Note").ToString,
+                                                           .Rows(i)("LotSupplier").ToString
                                                            )
                                 _NewReceiveDetailID += 1
                             Next

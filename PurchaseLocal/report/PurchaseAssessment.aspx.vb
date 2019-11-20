@@ -140,7 +140,8 @@ Partial Public Class PurchaseAssessment
                                                       <th>Supplier</th>
                                                       <th>Date of Delivery</th>
                                                       <th>W/H PC <br/> Receive</th>
-                                                      <th>Total date after <br/> receive P/R.</th>                                                      
+                                                      <th>Total date after <br/> receive P/R.</th>
+                                                      <th>Cause Late</th>                                                      
                                                     </tr>"
                         Dim rows As DataRow() = dt.Select("PRNo='" & prno & "' AND KPIDays=" & kpiday & " AND SpecialSpec= 0 ", "PurchaseID")
                         Dim purchasdId As Integer = 0
@@ -154,6 +155,7 @@ Partial Public Class PurchaseAssessment
                                                 <td>" & Utility.FMDate(Utility.NullToDateTime(r("ETD"))) & "</td>
                                                 <td>" & Utility.FMDate(Utility.NullToDateTime(r("DateArrive"))) & "</td>
                                                 <td>" & Utility.NullToInteger(r("TotalDateReceive")) & "</td>
+                                                <td></td>
                                               </tr>"
                             End If
                         Next

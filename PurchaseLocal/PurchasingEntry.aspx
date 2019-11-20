@@ -118,9 +118,9 @@
                     </td>
                     <td align="right">
                         <asp:CheckBox ID="ChkCancelPO" runat="server" Text="Cancel P.O." />
-                        <asp:Button ID="btAcion" runat="server" class="FontMS8" Style="font-family:  Tahoma; font-size: 9pt; cursor: hand;" />
+                        <asp:Button ID="btAcion" runat="server" class="FontMS8" Style="font-family: Tahoma; font-size: 9pt; cursor: hand;" />
                         <input type="reset" value=" Reset " name="btReset" class="FontMS8" style="font-family: Tahoma; font-size: 9pt; cursor: hand;" />
-                        <asp:Button ID="btCancel" runat="server" class="FontMS8" Style="font-family:Tahoma; font-size: 9pt; cursor: hand;"
+                        <asp:Button ID="btCancel" runat="server" class="FontMS8" Style="font-family: Tahoma; font-size: 9pt; cursor: hand;"
                             Text="Cancel" />
                         &nbsp;
                     </td>
@@ -319,6 +319,8 @@
                                         <th>Quantity
                                         </th>
                                         <th>Unit
+                                        </th>                                        
+                                        <th>Pack
                                         </th>
                                         <th>Unit Price
                                         </th>
@@ -352,8 +354,13 @@
                                             onkeypress="return isNumberKey(event);"></asp:TextBox>
                                     </td>
                                     <td style="text-align: center">
-                                        <asp:TextBox ID="txtPUnit" runat="server" Text='<%#Eval("Unit") %>' MaxLength="5"
-                                            Style="width: 80px"></asp:TextBox>
+                                        <asp:DropDownList ID="cboUnit" runat="server"></asp:DropDownList>
+                                        <%--<asp:TextBox ID="txtPUnit" runat="server" Text='<%#Eval("Unit") %>' MaxLength="5"
+                                            Style="width: 80px"></asp:TextBox>--%>
+                                    </td>                                    
+                                    <td style="text-align: center">
+                                        <asp:DropDownList ID="cboPack" runat="server"></asp:DropDownList>
+                                        <asp:HiddenField ID="hidPackID" runat="server" Value='<%#Eval("PackID") %>' />
                                     </td>
                                     <td style="text-align: right">
                                         <asp:TextBox ID="txtPUnitCost" runat="server" Text='<%#Eval("UnitCost") %>' Style="text-align: right"
@@ -407,9 +414,14 @@
                     <td style="text-align:right">
                         <asp:TextBox ID="txtTotalQty" runat="server" Text='<%#Eval("TotalQty") %>' style="text-align:right" onkeypress="return isNumberKey(event);"></asp:TextBox>
                     </td>
-                    <td style="text-align:center">
-                        <asp:TextBox ID="txtPUnit" runat="server" Text='<%#Eval("Unit") %>' MaxLength="5"
-                                        Style="width: 80px"></asp:TextBox>
+                   <td style="text-align: center">
+                        <asp:DropDownList ID="cboUnit" runat="server"></asp:DropDownList>
+                        <%--<asp:TextBox ID="txtPUnit" runat="server" Text='<%#Eval("Unit") %>' MaxLength="5"
+                            Style="width: 80px"></asp:TextBox>--%>
+                    </td>                   
+                    <td style="text-align: center">
+                    <asp:DropDownList ID="cboPack" runat="server"></asp:DropDownList>
+                        <asp:HiddenField ID="hidPackID" runat="server" Value='<%#Eval("PackID") %>' />
                     </td>
                     <td style="text-align:right">
                         <asp:TextBox ID="txtPUnitCost" runat="server" Text='<%#Eval("UnitCost") %>' style="text-align:right" onkeypress="return isNumberKey(event);"></asp:TextBox>

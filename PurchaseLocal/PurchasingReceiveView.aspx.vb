@@ -152,6 +152,7 @@ Partial Public Class PurchasingReceiveView
             Dim litReceiveNote As Literal = e.Item.FindControl("litReceiveNote")
             Dim litNetUnitCost As Literal = e.Item.FindControl("litNetUnitCost")
             Dim litLotID As Literal = e.Item.FindControl("litLotID")
+            Dim litLotSupplier As Literal = e.Item.FindControl("litLotSupplier")
             litNetUnitCost.Text = FormatNumber(
                                   Utility.Divide(e.Item.DataItem("Amount") - e.Item.DataItem("SharingDisCount"), Utility.ConvertNumberObject(e.Item.DataItem("TotalQty"))) _
                                   , 2)
@@ -159,12 +160,13 @@ Partial Public Class PurchasingReceiveView
             Dim NoInPO As Integer = e.Item.DataItem("No")
             Dim oReceive As New clsPurchaseReceive(DBConnection.connection)
             Dim dt As DataTable = oReceive.GetReceiveByPOItemNo(ReceiveID, NoInPO)
-            Dim _WHID As String = "", _Note As String = "", _LotID As String = ""
+            Dim _WHID As String = "", _Note As String = "", _LotID As String = "", _LotSupplier As String = ""
             For i As Integer = 0 To dt.Rows.Count - 1
 
                 _WHID = dt.Rows(i)("WHID").ToString 'WHID ต้องมีอยู่แล้ว
                 _Note = IIf(dt.Rows(i)("Note").ToString = "", "&nbsp;", dt.Rows(i)("Note").ToString)
                 _LotID = IIf(dt.Rows(i)("LotID").ToString = "0", "&nbsp;", dt.Rows(i)("LotID").ToString)
+                _LotSupplier = IIf(dt.Rows(i)("LotSupplier").ToString = "", "&nbsp;", dt.Rows(i)("LotSupplier").ToString)
 
                 If i = 0 Then litReceiveQuantity.Text = "<table width='100%' border='0' cellspacing='2' cellpadding='0'  bordercolor = '#FFCCFF'>"
                 litReceiveQuantity.Text &= "<tr><td class='TdBorderThinBottom' align='right' style='font-weight:bold'>" & FormatNumber(dt.Rows(i)("Quantity"), 2) & "</td></tr>"
@@ -181,6 +183,10 @@ Partial Public Class PurchasingReceiveView
                 If i = 0 Then litLotID.Text = "<table width='100%' border='0' cellspacing='2' cellpadding='0'  bordercolor = '#FFCCFF'>"
                 litLotID.Text &= "<tr><td class='TdBorderThinBottom'><a href='/Entry/LotView.asp?btMove=Find&cFind=" & _LotID & "'>" & _LotID & "</a></td></tr>"
                 If i = (dt.Rows.Count - 1) Then litLotID.Text &= "</table>"
+
+                If i = 0 Then litLotSupplier.Text = "<table width='100%' border='0' cellspacing='2' cellpadding='0'  bordercolor = '#FFCCFF'>"
+                litLotSupplier.Text &= "<tr><td class='TdBorderThinBottom'><a href='/Entry/LotView.asp?btMove=Find&cFind=" & _LotID & "'>" & _LotSupplier & "</a></td></tr>"
+                If i = (dt.Rows.Count - 1) Then litLotSupplier.Text &= "</table>"
             Next
 
         End If
@@ -526,7 +532,7 @@ Partial Public Class PurchasingReceiveView
         '--------------     Declear Variable In Loop --------------------
         Dim _ProductID As String = "", _ProductName As String = "", _PurchaseID As Integer = 0, _Unit As String = "", _Currency As String = "", _Per As String = "", _UnitCostBaht As Double = 0
         Dim _H_Quality1 As String = "", _H_Quality2 As String = "", _H_Quality3 As String = "", _H_Quality4 As String = "", _H_Quality5 As String = "", _H_Quality6 As String = "", _H_Quality7 As String = "", _H_Quality8 As String = "", _H_Quality9 As String = "", _H_QualityA As String = ""
-        Dim _SUM_STO_Quantity As Double = 0, _SUM_STO_Quantity_ByWH As Double = 0, _SUM_STO_Quantity_ByLoc As Double = 0
+        Dim _SUM_STO_Quantity As Double = 0, _SUM_STO_Quantity_ByWH As Double = 0, _SUM_STO_Quantity_ByLoc As Double = 0, LotSupplier As String = ""
         Dim _dtReceiveDetail As New DataTable, _dtReceiveDetail_ByWH As New DataTable, _dtReceiveDetail_ByLoc As New DataTable
         Dim _SUM_STO_Quantity_Prev As Double = 0, o_SUM_STO_Quantity_Prev As Object
         Dim _TotalQty As Double = 0, _LotIDPrev As Integer = 0
@@ -573,6 +579,7 @@ Partial Public Class PurchasingReceiveView
                 If dtReceiveDetail.Rows.Count > 0 Then 'No ใน Table DetailPurchasing = ItemNo ใน Table ReceiveDetail
                     _dtReceiveDetail = New DataView(dtReceiveDetail, "ItemNo  = " & _NoInPO, "", DataViewRowState.CurrentRows).ToTable
                     If _dtReceiveDetail.Rows.Count > 0 Then : _SUM_STO_Quantity = _dtReceiveDetail.Compute("SUM(Quantity)", "") : End If
+                    If _dtReceiveDetail.Rows.Count > 0 Then : LotSupplier = _dtReceiveDetail.Rows(0)("LotSupplier") : End If
                 End If
                 If _SUM_STO_Quantity <= 0 Then : Exit Try : End If
                 '--------------     หา จำนวน ใน PO ของรายการนี้ มาเทียบกับ ใน Table PurchaseReceive (แต่ต้อง Sum มาให้ตรงกับรายการเดียวกัย PO) ถ้าใน Receive เกิน ให้เตือน ---------
@@ -613,7 +620,7 @@ Partial Public Class PurchasingReceiveView
                     _drLot("UnitCost") = _NetUnitCost
                     _drLot("AmountInStock") = _SUM_STO_Quantity
                     _drLot("SupplierID") = hidSupplierID.Value
-                    _drLot("LotSupplier") = ""
+                    _drLot("LotSupplier") = LotSupplier
                     _drLot("LotShipment") = _LotShipment
                     _drLot("MUnit") = _Currency
                     _drLot("Per") = _Per

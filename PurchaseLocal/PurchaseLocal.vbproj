@@ -69,11 +69,13 @@
     <Reference Include="PINE.DBUtil">
       <HintPath>..\..\..\PINE\DLL\PINE.DBUtil.dll</HintPath>
     </Reference>
-    <Reference Include="PINE.Local.Common.Product.BL">
-      <HintPath>..\..\..\PINE\DLL\PINE.Local.Common.Product.BL.dll</HintPath>
+    <Reference Include="PINE.Local.Common.Product.BL, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\PINE\DLL\PINE.Local.Common.Product.BL.dll</HintPath>
     </Reference>
-    <Reference Include="PINE.Local.Common.Product.Data">
-      <HintPath>..\..\..\PINE\DLL\PINE.Local.Common.Product.Data.dll</HintPath>
+    <Reference Include="PINE.Local.Common.Product.Data, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\PINE\DLL\PINE.Local.Common.Product.Data.dll</HintPath>
     </Reference>
     <Reference Include="PINE.Stock.Location.BL">
       <HintPath>..\..\..\PINE\DLL\PINE.Stock.Location.BL.dll</HintPath>
@@ -219,7 +221,9 @@
     <Content Include="script\ui-lightness\images\ui-icons_ffd27a_256x240.png" />
     <Content Include="script\ui-lightness\images\ui-icons_ffffff_256x240.png" />
     <Content Include="script\ui-lightness\jquery-ui-1.8.10.custom.css" />
-    <Content Include="Web.config" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="xml\BasicInformation.xml" />
   </ItemGroup>
   <ItemGroup>

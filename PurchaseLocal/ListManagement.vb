@@ -1,7 +1,9 @@
 ﻿Imports System.Data
 Imports System.Data.SqlClient
+Imports PINE.DBUtil
 Imports PurchaseLocalStock
-
+Imports PINE.Local.Common.Product.Data
+Imports PINE.Local.Common.Product.BL
 Class ListManagement
 
 #Region " Warehouse In Company "
@@ -866,4 +868,72 @@ Class ListManagement
 
     '#End Region
 
+#Region "Unit"
+
+    Public Function LoadUnit(ByVal Application As System.Web.HttpApplicationState) As List(Of String)
+        Dim lst As List(Of String)
+        If Application("List_Unit") Is Nothing Then
+            Dim BL As New UnitBL(ConnectionManagement.DefaultConnection)
+            lst = BL.GetList()
+            Application.Lock()
+            Application("List_Unit") = lst
+            Application.UnLock()
+        Else
+            lst = CType(Application("List_Unit"), List(Of String))
+        End If
+        Return lst
+    End Function
+
+    Public Sub FormatCboUnit(ByVal cbo As DropDownList, ByVal Application As System.Web.HttpApplicationState, Optional ByVal showEmpty As Boolean = False, Optional ByVal emptyText As String = "")
+        With cbo
+            If showEmpty Then
+                .Items.Add(New ListItem(emptyText, ""))
+            End If
+            .DataSource = LoadUnit(Application)
+            .DataBind()
+        End With
+    End Sub
+
+#End Region
+
+#Region "Packing"
+    Public Function LoadPacking(ByVal Application As System.Web.HttpApplicationState) As PackingClass
+        Dim pk As PackingClass
+        If TypeOf (Application("List_Packing")) Is PackingClass Then
+            pk = CType(Application("List_Packing"), PackingClass)
+        Else
+            Dim BL As New PackingBL(ConnectionManagement.DefaultConnection)
+            pk = BL.GetPackingClass()
+            Application.Lock()
+            Application("List_Packing") = pk
+            Application.UnLock()
+        End If
+        'If Application("List_Packing") Is Nothing Or Application("List_Packing") = "" Then
+        '    Dim BL As New PackingBL(ConnectionManagement.DefaultConnection)
+        '    pk = BL.GetPackingClass()
+        '    Application.Lock()
+        '    Application("List_Packing") = pk
+        '    Application.UnLock()
+        'Else
+        '    pk = CType(Application("List_Packing"), PackingClass)
+        'End If
+        Return pk
+    End Function
+
+    Public Sub FormatCboPacking(ByVal cbo As DropDownList, ByVal Application As System.Web.HttpApplicationState, Optional ByVal fieldName As String = "DisplayText")
+        Dim pk As PackingClass = LoadPacking(Application)
+        With cbo
+            .Items.Clear()
+            .Items.Add(New ListItem("", 0))
+            For Each p As PackingClass.PackingStruct In pk.PackingList
+                .Items.Add(New ListItem(p.DisplayText, p.PackID))
+            Next
+            '.DataTextField = fieldName
+            '.DataValueField = "PackID"
+            '.DataSource = pk.PackingList
+            .DataBind()
+        End With
+    End Sub
+
+#End Region
 End Class

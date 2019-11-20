@@ -311,6 +311,9 @@
                                         Unit
                                     </th>
                                     <th>
+                                        Pack
+                                    </th>
+                                    <th>
                                         Unit Price
                                     </th>
                                     <th>
@@ -344,6 +347,9 @@
                                 </td>
                                 <td style="text-align: center">
                                     <asp:Label ID="lblPUnit" runat="server" Text='<%#Eval("Unit") %>'></asp:Label>
+                                </td>
+                                <td style="text-align: center">
+                                    <asp:Label ID="lblPack" runat="server" Text='<%#Eval("Pack") %>'></asp:Label>
                                 </td>
                                 <td style="text-align: right">
                                     <asp:Label ID="lblPUnitCost" runat="server" Text='<%#FormatNumber(Eval("UnitCost"),2) %>'></asp:Label>
@@ -393,6 +399,9 @@
                                 </td>
                                 <td style="text-align: center">
                                     <asp:Label ID="lblPUnit" runat="server" Text='<%#Eval("Unit") %>'></asp:Label>
+                                </td>
+                                 <td style="text-align: center">
+                                    <asp:Label ID="lblPack" runat="server" Text='<%#Eval("Pack") %>'></asp:Label>
                                 </td>
                                 <td style="text-align: right">
                                     <asp:Label ID="lblPUnitCost" runat="server" Text='<%#FormatNumber(Eval("UnitCost"),2) %>'></asp:Label>

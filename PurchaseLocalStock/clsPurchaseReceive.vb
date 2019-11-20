@@ -50,7 +50,7 @@ Public Class clsPurchaseReceive
         Try
             Dim ds As New DataSet
             Dim cSQL As String = ""
-            cSQL = " SELECT     ReceiveDetailID, ReceiveID, ItemNo, ProductID, LotID, WHID, Quantity, Note "
+            cSQL = " SELECT     ReceiveDetailID, ReceiveID, ItemNo, ProductID, LotID, LotSupplier, WHID, Quantity, Note "
             cSQL &= " FROM      PurchaseReceiveDetail  "
             cSQL &= " WHERE     ReceiveID = " & ReceiveID
             Dim adapter As New SqlDataAdapter(cSQL, conn)
@@ -109,7 +109,7 @@ Public Class clsPurchaseReceive
             Dim cSQL As String = ""
 
             cSQL &= "	SELECT     PurchaseReceive.ReceiveID , PurchaseReceive.PurchaseID, PurchaseReceive.RevisionID,  PurchaseReceiveDetail.ItemNo, PurchaseReceiveDetail.ReceiveDetailID,   "
-            cSQL &= "	           PurchaseReceiveDetail.LotID  , PurchaseReceiveDetail.WHID , PurchaseReceiveDetail.Quantity , PurchaseReceiveDetail.Note "
+            cSQL &= "	           PurchaseReceiveDetail.LotID  , PurchaseReceiveDetail.WHID , PurchaseReceiveDetail.Quantity , PurchaseReceiveDetail.Note, PurchaseReceiveDetail.LotSupplier "
             cSQL &= "	FROM       PurchaseReceive INNER JOIN PurchaseReceiveDetail ON PurchaseReceive.ReceiveID = PurchaseReceiveDetail.ReceiveID"
             cSQL &= "	WHERE       "
             cSQL &= "               PurchaseReceive.PurchaseID = " & PurchaseID
@@ -137,7 +137,7 @@ Public Class clsPurchaseReceive
             Dim cSQL As String = ""
 
             cSQL &= "	SELECT     PurchaseReceive.ReceiveID , PurchaseReceive.PurchaseID, PurchaseReceive.RevisionID,  PurchaseReceiveDetail.ReceiveDetailID,   "
-            cSQL &= "	           PurchaseReceiveDetail.LotID  , PurchaseReceiveDetail.WHID  , PurchaseReceiveDetail.Quantity , PurchaseReceiveDetail.Note "
+            cSQL &= "	           PurchaseReceiveDetail.LotID, PurchaseReceiveDetail.LotSupplier  , PurchaseReceiveDetail.WHID  , PurchaseReceiveDetail.Quantity , PurchaseReceiveDetail.Note "
             cSQL &= "	FROM       PurchaseReceive INNER JOIN PurchaseReceiveDetail ON PurchaseReceive.ReceiveID = PurchaseReceiveDetail.ReceiveID"
             cSQL &= " WHERE     PurchaseReceive.ReceiveID =  " & ReceiveID
             cSQL &= "      AND  PurchaseReceiveDetail.ItemNo = " & ItemNo
@@ -228,6 +228,7 @@ Public Class clsPurchaseReceive
             .Columns.Add(New DataColumn("ItemNo", Type.GetType("System.Int32")))
             .Columns.Add(New DataColumn("ProductID", Type.GetType("System.String")))
             .Columns.Add(New DataColumn("LotID", Type.GetType("System.Int32")))
+            .Columns.Add(New DataColumn("LotSupplier", Type.GetType("System.String")))
             .Columns.Add(New DataColumn("WHID", Type.GetType("System.String")))
             .Columns.Add(New DataColumn("Quantity", Type.GetType("System.Double")))
             .Columns.Add(New DataColumn("Note", Type.GetType("System.String")))
@@ -342,14 +343,14 @@ Public Class clsPurchaseReceive
             Throw ex
         End Try
     End Sub
-    Public Sub InsertReceiveDetailID(ByVal ReceiveDetailID As Integer, ByVal ReceiveID As Integer, ByVal ItemNo As Integer, _
-                                    ByVal ProductID As String, ByVal LotID As Integer, ByVal WHID As String, ByVal Quantity As Double, _
-                                    ByVal Note As String)
+    Public Sub InsertReceiveDetailID(ByVal ReceiveDetailID As Integer, ByVal ReceiveID As Integer, ByVal ItemNo As Integer,
+                                    ByVal ProductID As String, ByVal LotID As Integer, ByVal WHID As String, ByVal Quantity As Double,
+                                    ByVal Note As String, LotSupplier As String)
         Try
             Dim cSQL As String = ""
-            cSQL = "  INSERT INTO  PurchaseReceiveDetail ( ReceiveDetailID, ReceiveID, ItemNo, ProductID, LotID, WHID, Quantity, Note) "
+            cSQL = "  INSERT INTO  PurchaseReceiveDetail ( ReceiveDetailID, ReceiveID, ItemNo, ProductID, LotID, WHID, Quantity, Note, LotSupplier) "
             cSQL &= "   VALUES "
-            cSQL &= "                   ( @ReceiveDetailID, @ReceiveID, @ItemNo, @ProductID, @LotID, @WHID, @Quantity, @Note) "
+            cSQL &= "                   ( @ReceiveDetailID, @ReceiveID, @ItemNo, @ProductID, @LotID, @WHID, @Quantity, @Note, @LotSupplier) "
             Dim cmd As SqlCommand
             If trn Is Nothing Then
                 cmd = New SqlCommand(cSQL, conn)
@@ -364,6 +365,7 @@ Public Class clsPurchaseReceive
             cmd.Parameters.AddWithValue("@WHID", WHID)
             cmd.Parameters.AddWithValue("@Quantity", Quantity)
             cmd.Parameters.AddWithValue("@Note", Note)
+            cmd.Parameters.AddWithValue("@LotSupplier", LotSupplier)
             cmd.ExecuteNonQuery()
         Catch ex As Exception
             Throw ex

@@ -480,11 +480,11 @@ Public Class clsPurchaseLocal
                                            ByVal TotalQty As Double, ByVal unit As String, ByVal unitCost As Double, ByVal Amount As Double,
                                            ByVal sproductId As String, ByVal sproductName As String, ByVal packId As Integer, ByVal priceNote As String,
                                            ByVal pcgroup As Integer, ByVal pcsubgroup As Integer, ByVal assetId As String, ByVal discount As Double,
-                                           ByVal SharingDiscount As Double, PRNo As String, PRItem As Integer)
+                                           ByVal SharingDiscount As Double, PRNo As String, PRItem As Integer, gshow As Boolean)
         Try
             myInsertPurchaseOrderDetailed(purchaseID, revisionId, no, productId, String.Empty, String.Empty, String.Empty, String.Empty, String.Empty,
                                            TotalQty, 0, 0, 0, 0, TotalQty, unit, unitCost, "Baht", 1, unitCost, Amount, sproductId, sproductName, packId,
-                                          String.Empty, unit, TotalQty, unitCost, 0, unitCost, priceNote, pcgroup, pcsubgroup, assetId, discount, SharingDiscount, PRNo, PRItem)
+                                          String.Empty, unit, TotalQty, unitCost, gshow, unitCost, priceNote, pcgroup, pcsubgroup, assetId, discount, SharingDiscount, PRNo, PRItem)
         Catch ex As Exception
             Throw ex
         End Try
@@ -816,13 +816,15 @@ Public Class clsPurchaseLocal
     Public Function GetPurchaseOrderDetail(ByVal pruchaseId As Integer, ByVal revisionId As Integer) As DataTable
         Try
             Dim ds As New DataSet
-            Dim cSQL As String = "SELECT DP.*,ProductName,P.ProductNameShow " & _
-            ",cast(DP.PCGroup AS VARCHAR) + '.' + cast(DP.PCSubGroup AS VARCHAR) NewKey,RD.PRNO,RD.ItemNo " & _
-            ",RD.Detail,RD.Code,RD.Quantity RDQuantity,RD.Unit RDUnit,RD.Note RDNote,RD.SpecialSpec  " & _
-            ",RD.Model,RD.Material,RD.Color,RD.[Size],RD.Brand,RD.WorkType,RD.DescriptionType,RD.isCancel,RD.CancelNote,RD.SpecialSpec,VPC.Class,SharingDisCount " & _
-            "FROM DetailedPurchasing DP LEFT JOIN Products P ON DP.ProductID = P.ProductID " & _
-            "LEFT OUTER JOIN PurchaseRequestDetail RD ON DP.PurchaseID = RD.PurchaseID AND DP.No = RD.PurchaseItem " & _
-            "LEFT OUTER JOIN VProductClass VPC ON DP.AssetID = VPC.Code " & _
+            Dim cSQL As String = "SELECT DP.*,ProductName,P.ProductNameShow " &
+            ",cast(DP.PCGroup AS VARCHAR) + '.' + cast(DP.PCSubGroup AS VARCHAR) NewKey,RD.PRNO,RD.ItemNo " &
+            ",RD.Detail,RD.Code,RD.Quantity RDQuantity,RD.Unit RDUnit,RD.Note RDNote,RD.SpecialSpec  " &
+            ",RD.Model,RD.Material,RD.Color,RD.[Size],RD.Brand,RD.WorkType,RD.DescriptionType,RD.isCancel,RD.CancelNote,RD.SpecialSpec,VPC.Class,SharingDisCount " &
+            ",CAST(Qty AS VARCHAR) + ' ' + Pack.Unit + '/' + Pack.Pack Pack " &
+            "FROM DetailedPurchasing DP LEFT JOIN Products P ON DP.ProductID = P.ProductID " &
+            "LEFT OUTER JOIN PurchaseRequestDetail RD ON DP.PurchaseID = RD.PurchaseID AND DP.No = RD.PurchaseItem " &
+            "LEFT OUTER JOIN VProductClass VPC ON DP.AssetID = VPC.Code " &
+            "LEFT JOIN Pack ON DP.PackID = Pack.PackID " &
             "WHERE DP.PurchaseID = " & pruchaseId
             If revisionId = -1 Then
                 cSQL &= " AND RevisionId = (SELECT MAX(RevisionId) FROM Purchasing WHERE PurchaseID = " & pruchaseId & ") "
