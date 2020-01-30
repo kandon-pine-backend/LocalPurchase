@@ -383,7 +383,7 @@
                                             </td>
                                         </tr>
                                         <tr class="tbDetail0">
-                                            <td colspan="3">
+                                            <td colspan="4">
                                                 Note :<asp:Label ID="lblNote" runat="server" Style="border-bottom: black 1px dotted;
                                                     border-left: 0px; border-top: 0px; border-right: 0px; background-color: Transparent;"
                                                     Text='<%#Eval("PriceNote") %>'></asp:Label><br />
@@ -444,7 +444,7 @@
                                             </td>
                                         </tr>
                                         <tr class="tbDetail1">
-                                            <td colspan="3">
+                                            <td colspan="4">
                                                 Note :<asp:Label ID="lblNote" runat="server" Style="border-bottom: black 1px dotted;
                                                     border-left: 0px; border-top: 0px; border-right: 0px; background-color: Transparent;"
                                                     Text='<%#Eval("PriceNote") %>'></asp:Label>
