@@ -389,8 +389,13 @@
                                                     Text='<%#Eval("PriceNote") %>'></asp:Label><br />
                                             </td>
                                             <td>
+                                                <%If PurchaseLocal.DBConnection.poCompany <> "PS" Then %>
                                                 <a href="../WebPurchaseRequest/PRView.aspx?btMove=Find&cFind=<%#Eval("PRNO")%>">
-                                                    <%#Eval("PRNO")%></a>
+                                                    <%#Eval("PRNO")%></a>&nbsp;
+                                                <%Else %>
+                                                 <a href="../PurchaseRequest/PRView.aspx?btMove=Find&cFind=<%#Eval("PRNO")%>">
+                                                    <%#Eval("PRNO")%></a>&nbsp;
+                                                <%End If %>                                               
                                                 <asp:HiddenField ID="HidPRNO" runat="server" Value='<%#Eval("PRNO") %>' />
                                                 <asp:HiddenField ID="hidItemNo" runat="server" Value='<%#Eval("ItemNO") %>' />
                                             </td>
@@ -415,7 +420,7 @@
                                                     Text='<%#Eval("SProductName") %>'></asp:Label>
                                             </td>
                                             <td style="text-align: right">
-                                                <asp:Label ID="lblTotalQty" runat="server" Text='<%#FormatNumber(Eval("TotalQty"),2) %>'></asp:Label>
+                                                <asp:Label ID="lblTotalQty" runat="server" Text='<%#FormatNumber(Eval("TotalQty"), 2) %>'></asp:Label>
                                             </td>
                                             <td style="text-align: center">
                                                 <asp:Label ID="lblPUnit" runat="server" Text='<%#Eval("Unit") %>'></asp:Label>
@@ -424,13 +429,13 @@
                                                 <asp:Label ID="lblPack" runat="server" Text='<%#Eval("Pack") %>'></asp:Label>
                                             </td>
                                             <td style="text-align: right">
-                                                <asp:Label ID="lblPUnitCost" runat="server" Text='<%#FormatNumber(Eval("UnitCost"),2) %>'></asp:Label>
+                                                <asp:Label ID="lblPUnitCost" runat="server" Text='<%#FormatNumber(Eval("UnitCost"), 2) %>'></asp:Label>
                                             </td>
                                             <td style="text-align: right; vertical-align: top" rowspan="2">
-                                                <asp:Label ID="lblDiscount" runat="server" Text='<%#FormatNumber(iif(Eval("Discount") is DBNULL.value,0,Eval("Discount")),2) %>'></asp:Label>
+                                                <asp:Label ID="lblDiscount" runat="server" Text='<%#FormatNumber(IIf(Eval("Discount") Is DBNull.Value, 0, Eval("Discount")), 2) %>'></asp:Label>
                                             </td>
                                             <td style="text-align: right">
-                                                <asp:Label ID="lblAmount" runat="server" Text='<%#FormatNumber(Eval("Amount"),2) %>'></asp:Label>
+                                                <asp:Label ID="lblAmount" runat="server" Text='<%#FormatNumber(Eval("Amount"), 2) %>'></asp:Label>
                                             </td>
                                             <%--<td style="text-align: right">
                                                 <asp:Label ID="lblSharingDiscount" runat="server" Text='<%#FormatNumber(Eval("SharingDiscount"),2) %>'></asp:Label>
@@ -450,8 +455,13 @@
                                                     Text='<%#Eval("PriceNote") %>'></asp:Label>
                                             </td>
                                             <td>
+                                                 <%If PurchaseLocal.DBConnection.poCompany <> "PS" Then %>
                                                 <a href="../WebPurchaseRequest/PRView.aspx?btMove=Find&cFind=<%#Eval("PRNO")%>">
-                                                    <%#Eval("PRNO")%></a>
+                                                    <%#Eval("PRNO")%></a>&nbsp;
+                                                <%Else %>
+                                                 <a href="../PurchaseRequest/PRView.aspx?btMove=Find&cFind=<%#Eval("PRNO")%>">
+                                                    <%#Eval("PRNO")%></a>&nbsp;
+                                                <%End If %>    
                                                 <asp:HiddenField ID="HidPRNO" runat="server" Value='<%#Eval("PRNO") %>' />
                                                 <asp:HiddenField ID="hidItemNo" runat="server" Value='<%#Eval("ItemNO") %>' />
                                             </td>
@@ -568,8 +578,13 @@
                                                 <%=row("Unit").ToString%>&nbsp;
                                             </td>
                                             <td style="text-align: center" style="color: blue" nowrap>
+                                                <%If Application("CompanyID") <> 4 then %>
                                                 <a href="../WebPurchaseRequest/PRView.aspx?btMove=Find&cFind=<%=row("PRNO").ToString%>">
                                                     <%=row("PRNO").ToString%></a>&nbsp;
+                                                <%Else %>
+                                                 <a href="../PurchaseRequest/PRView.aspx?btMove=Find&cFind=<%=row("PRNO").ToString%>">
+                                                    <%=row("PRNO").ToString%></a>&nbsp;
+                                                <%End If %>
                                             </td>
                                             <td align="center" style="color: blue">
                                                 <%--  <a href="<%=PurchaseRequest.DBConnection.PlugPO%>PurchasingView<%=PurchaseRequest.DBConnection.FileType%>?btMove=Find&cFind=<%=row("PurchaseID").ToString%>">--%>
