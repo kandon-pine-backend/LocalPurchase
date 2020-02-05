@@ -269,11 +269,11 @@
                                             </td>                      
                                             <td valign="top" align="center">
                                                     <table width="100%" border="0" cellspacing="2" cellpadding="0"  bordercolor = "#FFCCFF">
-                                                      <tr><td class="TdBorderThinBottom"><asp:TextBox ID="txtLotSupplier1" runat="server" Width='100px' style="text-align:center" ></asp:TextBox></td></tr>
-                                                      <tr><td class="TdBorderThinBottom">&nbsp;</td></tr>
-                                                      <tr><td class="TdBorderThinBottom">&nbsp;</tr>
-                                                      <tr><td class="TdBorderThinBottom">&nbsp;</tr>
-                                                      <tr><td class="TdBorderThinBottom">&nbsp;</tr>
+                                                      <tr><td><asp:TextBox ID="txtLotSupplier1" runat="server" Width='100px' style="text-align:center" Visible="false" ></asp:TextBox></td></tr>
+                                                      <tr><td>&nbsp;</td></tr>
+                                                      <tr><td>&nbsp;</tr>
+                                                      <tr><td>&nbsp;</tr>
+                                                      <tr><td>&nbsp;</tr>
                                                     </table>
                                             </td>                      
                                             <td valign="top" align="right">
@@ -331,11 +331,11 @@
                                             </td>            
                                             <td valign="top" align="center">
                                                     <table width="100%" border="0" cellspacing="2" cellpadding="0"  bordercolor = "#FFCCFF">
-                                                      <tr><td class="TdBorderThinBottom"><asp:TextBox ID="txtLotSupplier1" runat="server" Width='100px' style="text-align:center" ></asp:TextBox></td></tr>
-                                                      <tr><td class="TdBorderThinBottom">&nbsp;</td></tr>
-                                                      <tr><td class="TdBorderThinBottom">&nbsp;</tr>
-                                                      <tr><td class="TdBorderThinBottom">&nbsp;</tr>
-                                                      <tr><td class="TdBorderThinBottom">&nbsp;</tr>
+                                                      <tr><td ><asp:TextBox ID="txtLotSupplier1" runat="server" Width='100px' style="text-align:center" Visible="false" ></asp:TextBox></td></tr>
+                                                      <tr><td >&nbsp;</td></tr>
+                                                      <tr><td >&nbsp;</tr>
+                                                      <tr><td >&nbsp;</tr>
+                                                      <tr><td >&nbsp;</tr>
                                                     </table>
                                             </td>                             
                                             <td valign="top" align="right">

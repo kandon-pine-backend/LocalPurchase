@@ -192,8 +192,9 @@
                 
                      <asp:Repeater ID="rptReceiveAll" runat="server">
                      <ItemTemplate>
-                     <table width="100%" border="1" width="100%" cellspacing="0" cellpadding="2" style="border-color:#660066" class="TdBorderThinTop"><tr><td align="center" style="color:Blue" class="BG_SoftRedB TdBorderThinTop">Receive Date :&nbsp;<asp:Literal ID="litReceiveDate" runat="server"></asp:Literal></td>
-                     <td class="BG_SoftRedB TdBorderThinTop" width="300" >      
+                     <table width="100%" border="1"  cellspacing="0" cellpadding="2" style="border-color:#660066" class="TdBorderThinTop"><tr><td align="center" style="color:Blue" class="BG_SoftRedB TdBorderThinTop">Receive Date :&nbsp;<asp:Literal ID="litReceiveDate" runat="server"></asp:Literal>&nbsp;&nbsp;&nbsp;&nbsp;By :&nbsp;<asp:Literal ID="litReceiveBy" runat="server"></asp:Literal></td>
+                     <td class="BG_SoftRedB TdBorderThinTop" width="300" >
+                                            <asp:Button ID="btPrintSticker" runat="server" Text=" Print Sticker " CssClass="ACTION_BUTTON_LightBlue" Style="cursor: hand;" />&nbsp;      
                                             <asp:Button ID="btUpdateStock" runat="server" Text=" Update Stock " CssClass="ACTION_BUTTON_GREEN" Style="cursor: hand;" />&nbsp;
                                             <asp:Button ID="btEdit" runat="server" Text=" Edit " CssClass="ACTION_BUTTON_MID" Style="cursor: hand;" />&nbsp;
                                             <asp:Button ID="btDel" runat="server" Text=" Delete " CssClass="ACTION_BUTTON_Orange" Style="cursor: hand;" />&nbsp;
@@ -302,7 +303,16 @@
                                                         </table>
                                                     </FooterTemplate>
                                                 </asp:Repeater>
-                       <div style="text-align:right" >Set Location : <asp:Literal ID="litSetLocation" runat="server"></asp:Literal></div>
+
+                         <table width="100%" border="1" cellspacing="0" cellpadding="2" class="TdBorderThinBottom">
+                             <tr>
+                                 <td style="text-align:right" class="BG_SoftRedB TdBorderThinTop">
+                                     Last Edit Date :&nbsp;<asp:Literal ID="litEditDate" runat="server"></asp:Literal>
+                                     &nbsp;&nbsp;&nbsp;&nbsp;By :&nbsp;<asp:Literal ID="litEditBy" runat="server"></asp:Literal>
+                                 </td>
+                             </tr>
+                         </table>
+                         <br /><div style="text-align:right" >Set Location : <asp:Literal ID="litSetLocation" runat="server"></asp:Literal></div>
                        <br />
                      </ItemTemplate> 
                      </asp:Repeater>

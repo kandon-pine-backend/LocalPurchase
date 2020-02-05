@@ -467,66 +467,53 @@
                 F-PC-05 R1
             </p>
             <hr noshade style="border-top: 1px dotted black; border-bottom: 1px solid white;">
-            <table border="1" cellspacing="0" style="font-size: 9pt; font-family: Tahoma; font-weight: normal; border: thin; margin-left: 0px; border: 1px solid black; width: 250pt">
-                <%For Each rsPurchasing As DataRow In HeaderReport.Rows%>
+            <table border="0" cellspacing="0" cellpadding="0" width="95%">
                 <tr>
-                    <td colspan="4" align="center">
-                        <b>For PINE</b>
+                    <td style="text-align: left">
+                        <table border="1" cellspacing="0" style="font-size: 9pt; font-family: Tahoma; font-weight: normal; border: thin; margin-left: 0px; border: 1px solid black; width: 250pt">
+                            <%For Each rsPurchasing As DataRow In HeaderReport.Rows%>
+                            <tr>
+                                <td colspan="4" align="center">
+                                    <b>For PINE</b>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Item</td>
+                                <td align="center">
+                                    <%
+                                        If Not String.IsNullOrEmpty(rsPurchasing("PCGroup").ToString) AndAlso rsPurchasing("PCGroup") <> 0 Then
+                                            Response.Write(rsPurchasing("PCGroup") & "." & rsPurchasing("PCSubGroup"))
+                                        Else
+                                            Response.Write("&nbsp;")
+                                        End If
+                                    %>
+                                </td>
+                                <td width="50pt">Repair No.</td>
+                                <td align="center" width="70pt"><%=rsPurchasing("TRNO")%>&nbsp;</td>
+                            </tr>
+                            <tr>
+                                <td width="60pt">Request By</td>
+                                <td align="left"><%=rsPurchasing("ShippingAgent")%>[<%=rsPurchasing("PRDivision")%>]</td>
+                                <td>P/R No.</td>
+                                <td align="center"><%=rsPurchasing("PRNO")%>&nbsp;</td>
+                            </tr>
+                            <tr>
+                                <td>For</td>
+                                <td align="left"><%=rsPurchasing("InsuranceCompany")%>[<%=rsPurchasing("ForDivision")%>]</td>                                
+                                <td>P/R Date</td>
+                                <td align="center"><%=PurchaseLocal.Utility.FDate(rsPurchasing("PRDate"))%></td>
+                            </tr>
+                            <tr>
+                                <td>By</td>
+                                <td colspan="3"><%=rsPurchasing("PurchaseOfficer")%>&nbsp;</td>
+                            </tr>
+                            <%Next%>
+                        </table>
+                    </td>
+                    <td style="text-align: right; vertical-align:top">
+                        <asp:Literal ID="litQR" runat="server"></asp:Literal>
                     </td>
                 </tr>
-                <tr>
-                    <td>Item
-                    </td>
-                    <td align="center">
-                        <%
-                            If Not String.IsNullOrEmpty(rsPurchasing("PCGroup").ToString) AndAlso rsPurchasing("PCGroup") <> 0 Then
-                                Response.Write(rsPurchasing("PCGroup") & "." & rsPurchasing("PCSubGroup"))
-                            Else
-                                Response.Write("&nbsp;")
-                            End If
-                        %>
-                    </td>
-                    <td width="50pt">Repair No.
-                    </td>
-                    <td align="center" width="70pt">
-                        <%=rsPurchasing("TRNO")%>&nbsp;
-                    </td>
-                </tr>
-                <tr>
-                    <td width="60pt">Request By
-                    </td>
-                    <td align="left">
-                        <%=rsPurchasing("ShippingAgent")%>
-                    [<%=rsPurchasing("PRDivision")%>]
-                    </td>
-                    <td>P/R No.
-                    </td>
-                    <td align="center">
-                        <%=rsPurchasing("PRNO")%>&nbsp;
-                    </td>
-                </tr>
-                <tr>
-                    <td>For
-                    </td>
-                    <td align="left">
-                        <%=rsPurchasing("InsuranceCompany")%>
-                    [<%=rsPurchasing("ForDivision")%>]
-                    </td>
-                    </td>
-                <td>P/R Date
-                </td>
-                    <td align="center">
-                        <%=PurchaseLocal.Utility.FDate(rsPurchasing("PRDate"))%>
-                    </td>
-                </tr>
-                <tr>
-                    <td>By
-                    </td>
-                    <td colspan="3">
-                        <%=rsPurchasing("PurchaseOfficer")%>&nbsp;
-                    </td>
-                </tr>
-                <%Next%>
             </table>
             <p align="right">
                 <asp:Label ID="RecordsCount" runat="server" Style="font-size: <%=fsTable%>px; font-family: MS Sans Serif, MS Sans Serif; font-weight: normal;"></asp:Label>

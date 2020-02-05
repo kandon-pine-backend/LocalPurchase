@@ -465,12 +465,13 @@ Public Class clsPurchaseReceive
             Throw ex
         End Try
     End Sub
-    Public Sub UpdateLot(ByVal ReceiveID As Integer, ByVal ItemNo As Integer, ByVal LotID As Integer)
+    Public Sub UpdateLot(ByVal ReceiveID As Integer, ByVal ItemNo As Integer, ByVal LotID As Integer, LotSupplier As String)
         Try
             Dim cSQL As String = ""
 
             cSQL = "  UPDATE PurchaseReceiveDetail SET  "
             cSQL &= " 	     LotID = " & LotID
+            cSQL &= " 	    ,LotSupplier = '" & LotSupplier & "'"
             cSQL &= " WHERE   ReceiveID = " & ReceiveID
             If ItemNo > 0 Then
                 cSQL &= "     AND ItemNo = " & ItemNo
@@ -491,7 +492,7 @@ Public Class clsPurchaseReceive
         End Try
     End Sub
 
-    
+
 
 #End Region
 

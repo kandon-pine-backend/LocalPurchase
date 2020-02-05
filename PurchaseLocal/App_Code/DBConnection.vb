@@ -119,6 +119,8 @@ Public Class DBConnection
                 ID = 6
             Case "PP"
                 ID = 5
+            Case "PS"
+                ID = 4
         End Select
         Return ID
     End Function

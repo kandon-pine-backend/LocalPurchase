@@ -12,7 +12,7 @@ Partial Public Class PurchasingReceiveView
     Inherits System.Web.UI.Page
     Public dtWH As New DataTable
     Dim thisCluster As String = "2P"
-
+    Dim dateFormat As String = "dd MMM yyyy"
 
 
 #Region " Binding Head "
@@ -83,11 +83,15 @@ Partial Public Class PurchasingReceiveView
 
     Private Sub rptReceiveAll_ItemDataBound(ByVal sender As Object, ByVal e As System.Web.UI.WebControls.RepeaterItemEventArgs) Handles rptReceiveAll.ItemDataBound
         If e.Item.ItemType = ListItemType.Item Or e.Item.ItemType = ListItemType.AlternatingItem Then
+            Dim btPrintSticker As Button = e.Item.FindControl("btPrintSticker")
             Dim btUpdateStock As Button = e.Item.FindControl("btUpdateStock")
             Dim btEdit As Button = e.Item.FindControl("btEdit")
             Dim btDel As Button = e.Item.FindControl("btDel")
             Dim btRollback As Button = e.Item.FindControl("btRollback")
             Dim litReceiveDate As Literal = e.Item.FindControl("litReceiveDate")
+            Dim litReceiveBy As Literal = e.Item.FindControl("litReceiveBy")
+            Dim litEditDate As Literal = e.Item.FindControl("litEditDate")
+            Dim litEditBy As Literal = e.Item.FindControl("litEditBy")
             Dim litSetLocation As Literal = e.Item.FindControl("litSetLocation")
             Dim rptReceive As Repeater = e.Item.FindControl("rptReceive")
             AddHandler rptReceive.ItemDataBound, AddressOf rptReceive_ItemDataBound
@@ -96,36 +100,44 @@ Partial Public Class PurchasingReceiveView
             Dim ReceiveID As Integer = e.Item.DataItem("ReceiveID")
 
             '------------ show  Receive Date --------------------------
-            litReceiveDate.Text = CDate(e.Item.DataItem("ReceiveDate")).ToString("dd MMM yyyy")
-            '----------------------------------------------------------
-            '----------- HIDE & SHOW Button ---------------------------
-            If UpdateStock = True Then
-                btUpdateStock.Visible = False : btEdit.Visible = False : btDel.Visible = False : btRollback.Visible = True
-                setBtCommands(btRollback, "rollback", ReceiveID)
-            Else
-                btUpdateStock.Visible = True : btEdit.Visible = True : btDel.Visible = True : btRollback.Visible = False
-                btUpdateStock.Attributes.Add("onclick", "if(!confirm('Are you sure you want to update receive date : " & litReceiveDate.Text & " ?')) return false;")
-                btDel.Attributes.Add("onclick", "if(!confirm('Are you sure you want to delete receive date : " & litReceiveDate.Text & " ?')) return false;")
-                btEdit.PostBackUrl = "PurchasingReceiveEntry.aspx?cFind=" & hidPOID.Value.Trim & "&RID=" & hidRID.Value.Trim & "&ReceiveID=" & ReceiveID & "&btMode=edit"
-                setBtCommands(btDel, "delete", ReceiveID)
-                setBtCommands(btUpdateStock, "updatestock", ReceiveID)
+            litReceiveDate.Text = CDate(e.Item.DataItem("ReceiveDate")).ToString(dateFormat)
+            litReceiveBy.Text = e.Item.DataItem("ReceiveBy").ToString()
+            If e.Item.DataItem("EditDate") IsNot Nothing Then : litEditDate.Text = CDate(e.Item.DataItem("EditDate")).ToString("dd MMM yyyy HH:mm:ss") : End If
+            litEditBy.Text = e.Item.DataItem("EditBy").ToString()
+                '----------------------------------------------------------
+                '----------- HIDE & SHOW Button ---------------------------
+                If UpdateStock = True Then
+                    btUpdateStock.Visible = False : btEdit.Visible = False : btDel.Visible = False : btRollback.Visible = True : btPrintSticker.Visible = True
+                    setBtCommands(btRollback, "rollback", ReceiveID)
+                    setBtCommands(btPrintSticker, "printsticker", ReceiveID)
+                Else
+                    btUpdateStock.Visible = True : btEdit.Visible = True : btDel.Visible = True : btRollback.Visible = False : btPrintSticker.Visible = False
+                    btUpdateStock.Attributes.Add("onclick", "if(!confirm('Are you sure you want to update receive date : " & litReceiveDate.Text & " ?')) return false;")
+                    btDel.Attributes.Add("onclick", "if(!confirm('Are you sure you want to delete receive date : " & litReceiveDate.Text & " ?')) return false;")
+                    btEdit.PostBackUrl = "PurchasingReceiveEntry.aspx?cFind=" & hidPOID.Value.Trim & "&RID=" & hidRID.Value.Trim & "&ReceiveID=" & ReceiveID & "&btMode=edit"
+                    setBtCommands(btDel, "delete", ReceiveID)
+                    setBtCommands(btUpdateStock, "updatestock", ReceiveID)
+                End If
+                '----------------------------------------------------------
+
+                '------------- Binding Data To detail ---------------------
+                Dim oDP As New clsPurchaseLocal(DBConnection.connection)
+                Dim dt As DataTable = oDP.GetDetailedPurchasingByReceiveID(ReceiveID)
+                rptReceive.DataSource = dt
+                rptReceive.DataBind()
+                '----------------------------------------------------------
+
+                '--------------- SHOW Location -------------------------
+                ShowSetLocation(litSetLocation, ReceiveID)
+                '-------------------------------------------------------
             End If
-            '----------------------------------------------------------
-
-            '------------- Binding Data To detail ---------------------
-            Dim oDP As New clsPurchaseLocal(DBConnection.connection)
-            Dim dt As DataTable = oDP.GetDetailedPurchasingByReceiveID(ReceiveID)
-            rptReceive.DataSource = dt
-            rptReceive.DataBind()
-            '----------------------------------------------------------
-
-            '--------------- SHOW Location -------------------------
-            ShowSetLocation(litSetLocation, ReceiveID)
-            '-------------------------------------------------------
-        End If
     End Sub
     Private Sub rptReceiveAll_ItemCommand(ByVal source As Object, ByVal e As System.Web.UI.WebControls.RepeaterCommandEventArgs) Handles rptReceiveAll.ItemCommand
         Dim ExcuteSuccess As Boolean = False
+        '-------------------------------------------------------------------------------------------------------------------------------------------------
+        If e.CommandName = "printsticker" And e.CommandArgument <> "" Then
+            Response.Redirect("PurchasingReceivePrintSticker.aspx?ReceiveID=" & e.CommandArgument & "&cFind=" & hidPOID.Value.Trim & "&RID=" & hidRID.Value.Trim)
+        End If
         '-------------------------------------------------------------------------------------------------------------------------------------------------
         If e.CommandName = "delete" And e.CommandArgument <> "" Then
             ExcuteSuccess = DelProcess(e)
@@ -466,7 +478,7 @@ Partial Public Class PurchasingReceiveView
                 dtReceiveDetailItemNo = New DataView(dtReceiveDetail, "LotID=" & _r("LotID"), "", DataViewRowState.CurrentRows).ToTable(True, "ItemNo")
                 For Each _rr As DataRow In dtReceiveDetailItemNo.Rows 'วน Update ตาม ItemNo
                     oPO.UpdatePurchaseOrderDetail("LotID1", 0, hidPOID.Value, hidRID.Value, _rr("ItemNo")) 'เอา LotID กลับไป Update Table [PurchaseOrderDetail]
-                    oS.UpdateLot(ReceiveID, _rr("ItemNo"), 0) 'เอา LotID 0 กลับไป Update Table [ReceiveDetail]
+                    oS.UpdateLot(ReceiveID, _rr("ItemNo"), 0, "") 'เอา LotID 0 กลับไป Update Table [ReceiveDetail]
                 Next
             Next
             '***************************************************
@@ -515,6 +527,8 @@ Partial Public Class PurchasingReceiveView
         Dim clsPurchaseLocal_ForGetID = New clsPurchaseLocal(DBConnection.connection)
         Dim LotID As Integer = clsPurchaseLocal_ForGetID.FindLotID
         Dim litReceiveDate As Literal = e.Item.FindControl("litReceiveDate")
+        Dim _ReceiveDate As Date = Date.ParseExact(litReceiveDate.Text, dateFormat, Nothing)
+        Dim _LastLotSupplier As Integer = clsPurchaseLocal_ForGetID.LastLotSupplier(_ReceiveDate)
 
         Dim _LotShipment As String = lLotShipment.Text 'hidPOID.Value 'ถ้าไม่มี LotShipment ให้เอา  POID  
         Dim SupplierCertificate As String = String.Empty
@@ -532,13 +546,14 @@ Partial Public Class PurchasingReceiveView
         '--------------     Declear Variable In Loop --------------------
         Dim _ProductID As String = "", _ProductName As String = "", _PurchaseID As Integer = 0, _Unit As String = "", _Currency As String = "", _Per As String = "", _UnitCostBaht As Double = 0
         Dim _H_Quality1 As String = "", _H_Quality2 As String = "", _H_Quality3 As String = "", _H_Quality4 As String = "", _H_Quality5 As String = "", _H_Quality6 As String = "", _H_Quality7 As String = "", _H_Quality8 As String = "", _H_Quality9 As String = "", _H_QualityA As String = ""
-        Dim _SUM_STO_Quantity As Double = 0, _SUM_STO_Quantity_ByWH As Double = 0, _SUM_STO_Quantity_ByLoc As Double = 0, LotSupplier As String = ""
+        Dim _SUM_STO_Quantity As Double = 0, _SUM_STO_Quantity_ByWH As Double = 0, _SUM_STO_Quantity_ByLoc As Double = 0, _LotSupplier_Current As String = ""
         Dim _dtReceiveDetail As New DataTable, _dtReceiveDetail_ByWH As New DataTable, _dtReceiveDetail_ByLoc As New DataTable
         Dim _SUM_STO_Quantity_Prev As Double = 0, o_SUM_STO_Quantity_Prev As Object
         Dim _TotalQty As Double = 0, _LotIDPrev As Integer = 0
         Dim _drExistWH() As DataRow
         Dim _drLot As DataRow, _drLotWH As DataRow, _drLotLoc As DataRow, _drReceive As DataRow, _drStockCards As DataRow
         Dim _NoInPO As Integer = 0, _NetUnitCost As Double = 0, _LotID_Current As Integer = 0
+
         '--------------END Declear Variable --------------------
 
         '-------------------- Prepare Data ------------------------------------
@@ -573,13 +588,13 @@ Partial Public Class PurchasingReceiveView
                 If rPoDetail("Currency") = "Baht" Then : _UnitCostBaht = _NetUnitCost : Else : _UnitCostBaht = 0 : End If
                 _H_Quality1 = rPoDetail("H_Quality1").ToString : _H_Quality2 = rPoDetail("H_Quality2").ToString : _H_Quality3 = rPoDetail("H_Quality3").ToString : _H_Quality4 = rPoDetail("H_Quality4").ToString : _H_Quality5 = rPoDetail("H_Quality5").ToString
                 _H_Quality6 = rPoDetail("H_Quality6").ToString : _H_Quality7 = rPoDetail("H_Quality7").ToString : _H_Quality8 = rPoDetail("H_Quality8").ToString : _H_Quality9 = rPoDetail("H_Quality9").ToString : _H_QualityA = rPoDetail("H_QualityA").ToString
-                _LotIDPrev = 0 : _LotID_Current = 0 : _drExistWH = Nothing
+                _LotIDPrev = 0 : _LotID_Current = 0 : _LotSupplier_Current = "" : _drExistWH = Nothing
                 _SUM_STO_Quantity_Prev = 0 'เคลียร์ ค่า
 
                 If dtReceiveDetail.Rows.Count > 0 Then 'No ใน Table DetailPurchasing = ItemNo ใน Table ReceiveDetail
                     _dtReceiveDetail = New DataView(dtReceiveDetail, "ItemNo  = " & _NoInPO, "", DataViewRowState.CurrentRows).ToTable
                     If _dtReceiveDetail.Rows.Count > 0 Then : _SUM_STO_Quantity = _dtReceiveDetail.Compute("SUM(Quantity)", "") : End If
-                    If _dtReceiveDetail.Rows.Count > 0 Then : LotSupplier = _dtReceiveDetail.Rows(0)("LotSupplier") : End If
+                    'If _dtReceiveDetail.Rows.Count > 0 Then : _LotSupplier_Current = _dtReceiveDetail.Rows(0)("LotSupplier") : End If
                 End If
                 If _SUM_STO_Quantity <= 0 Then : Exit Try : End If
                 '--------------     หา จำนวน ใน PO ของรายการนี้ มาเทียบกับ ใน Table PurchaseReceive (แต่ต้อง Sum มาให้ตรงกับรายการเดียวกัย PO) ถ้าใน Receive เกิน ให้เตือน ---------
@@ -588,6 +603,7 @@ Partial Public Class PurchasingReceiveView
                     If o_SUM_STO_Quantity_Prev IsNot DBNull.Value Then
                         _SUM_STO_Quantity_Prev = o_SUM_STO_Quantity_Prev ' SUM จำนวนทั้งหมด ที่ UpdateStockไปแล้ว  ที่รายการนี้  ItemNo 
                         _LotIDPrev = dtReceiveDetailUpdated.Select("ItemNo=" & _NoInPO, "")(0)("LotID") 'ถ้า PO No เดียวกัน จะได้ LotID เดียวกัน จึงใช้แค่ row 0 
+                        _LotSupplier_Current = dtReceiveDetailUpdated.Select("ItemNo=" & _NoInPO, "")(0)("LotSupplier")
                     End If
                 End If
                 If (_SUM_STO_Quantity_Prev + _SUM_STO_Quantity) > _TotalQty Then ' (SUMจำนวนทั้งหมด ที่ UpdateStockไปแล้ว) + (SUMจำนวนทั้งหมด ที่กำลังจะ UpdateStock) ต้องห้ามเกินจำนวน ในPO
@@ -606,7 +622,9 @@ Partial Public Class PurchasingReceiveView
                     dtPreLotUpdate.Rows.Add(_drLot)
                 Else 'ถ้าไม่เคยมี LotID มาก่อน แสดงว่า ต้องเพิ่ม 
                     LotID += 1
+                    _LastLotSupplier += 1
                     _LotID_Current = LotID
+                    _LotSupplier_Current = _ReceiveDate.AddYears(543).ToString("yy") & "-" & _ReceiveDate.ToString("MM") & "-" & _ReceiveDate.ToString("dd") & "-" & _LastLotSupplier.ToString.PadLeft(3, "0") 'LotSupplier ใช้ระบบ Run User ไม่ต้องกรอกแล้ว
                     _drLot = dtPreLotInsert.NewRow
                     _drLot("LotID") = _LotID_Current
                     _drLot("ProductID") = _ProductID
@@ -620,7 +638,7 @@ Partial Public Class PurchasingReceiveView
                     _drLot("UnitCost") = _NetUnitCost
                     _drLot("AmountInStock") = _SUM_STO_Quantity
                     _drLot("SupplierID") = hidSupplierID.Value
-                    _drLot("LotSupplier") = LotSupplier
+                    _drLot("LotSupplier") = _LotSupplier_Current
                     _drLot("LotShipment") = _LotShipment
                     _drLot("MUnit") = _Currency
                     _drLot("Per") = _Per
@@ -636,6 +654,7 @@ Partial Public Class PurchasingReceiveView
                 _drReceive("ReceiveID") = ReceiveID
                 _drReceive("ItemNo") = _NoInPO
                 _drReceive("LotID") = _LotID_Current
+                _drReceive("LotSupplier") = _LotSupplier_Current
                 dtPreReceiveDetailUpdate.Rows.Add(_drReceive)
 
 
@@ -725,7 +744,7 @@ Partial Public Class PurchasingReceiveView
             '************* Update LotID **************************************
             For Each _r As DataRow In dtPreReceiveDetailUpdate.Rows 'ถ้าเกิด Lot ใหม่ ต้องเอา ข้อมูลกลับไป ใส่ใน ReceiveDetail และ DetailPurchasing 
                 oPO.UpdatePurchaseOrderDetail("LotID1", _r("LotID"), hidPOID.Value, hidRID.Value, _r("ItemNo")) 'เอา LotID กลับไป Update Table [PurchaseOrderDetail]
-                oReceive.UpdateLot(_r("ReceiveID"), _r("ItemNo"), _r("LotID")) 'เอา LotID กลับไป Update Table [ReceiveDetail]
+                oReceive.UpdateLot(_r("ReceiveID"), _r("ItemNo"), _r("LotID"), _r("LotSupplier")) 'เอา LotID กลับไป Update Table [ReceiveDetail]
             Next
             '***************************************************
             '************* Warehouse **************************************

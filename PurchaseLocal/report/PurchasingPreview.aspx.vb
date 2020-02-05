@@ -3,7 +3,7 @@ Imports PINE.Common.DocumentTrace.Data
 Imports PurchaseLocalData
 Partial Public Class PurchasingPreview
     Inherits System.Web.UI.Page
-
+    Dim thisCluster As String = "2P"
 #Region "Font"
     Protected Friend fsMS8 As Integer
     Protected Friend fsMSA As Integer
@@ -33,7 +33,7 @@ Partial Public Class PurchasingPreview
             GetParameter()
             BindingHeaderReport()
             BindingPagerAndGrid()
-
+            BindingQRCode()
             ' Document Trace
             Dim BL As New DocumentTraceBL(DBConnection.connection)
             BL.Insert(New DocumentTraceClass(0, "P/O", hidPOID.Value, Trim(hidPOID.Value) & "R" & Trim(hidRID.Value), Session("UserName"), Now, "P"))
@@ -102,6 +102,14 @@ Partial Public Class PurchasingPreview
         RepeaterDetail.DataBind()
     End Sub
 
+    Private Sub BindingQRCode()
+        Dim qr As String = ""
+        qr = DBConnection.GetCompanyID(DBConnection.poCompany).ToString().Trim & " "
+        qr &= thisCluster & " "
+        qr &= hidPOID.Value
+        Dim qrEncode As String = HttpContext.Current.Server.UrlEncode(qr)
+        litQR.Text = "<img id='imgQRcode' width='120' height='120' alt='" & qr & "' src='../QRcode.ashx?code=" & qrEncode & "' />"
+    End Sub
     Sub CreatePaging(ByVal intTotalRecords As Integer, ByVal intTotalPages As Integer, ByVal itemCount As Integer)
         If intTotalRecords Mod recordsPerPage = 0 Then
             intTotalPages = CInt(Int(intTotalRecords / recordsPerPage))

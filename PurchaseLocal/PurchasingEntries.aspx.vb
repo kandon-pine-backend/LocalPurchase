@@ -230,6 +230,8 @@ Partial Public Class PurchasingEntries
     End Sub
 
     Public Sub SaveEditData()
+        Dim _ConnForGet As New clsPurchaseLocal(DBConnection.connection)
+        Dim dtLotIDUpdated As DataTable = _ConnForGet.GetLotIDIsUpdated(hidPOID.Value, hidRID.Value)
         Dim conn As SqlConnection = DBConnection.connection
         conn.Open()
         Dim transaction As SqlTransaction = conn.BeginTransaction()
@@ -239,7 +241,11 @@ Partial Public Class PurchasingEntries
                                                  txtTax.Text.Trim, txtTaxDate.Text.Trim, txtDateArrive.Text.Trim,
                                                  txtReceiveBy.Text, Utility.LineFeed(txtNoteForShipment), ChkCancelPO.Checked,
                                                  ddlCompare.SelectedValue, txtLotShipment.Text.Trim)
-
+            ' ** Replace Lot Shipment In Lot ,StockCards Table
+            For i As Integer = 0 To dtLotIDUpdated.Rows.Count - 1
+                Dim LotID As Integer = dtLotIDUpdated.Rows(i)("LotID")
+                clsPurchaseLocal.UpdateLotShipment(LotID, txtLotShipment.Text.Trim)
+            Next
             ' Document Trace
             Dim BL As New DocumentTraceBL(conn)
             BL.Transaction = transaction

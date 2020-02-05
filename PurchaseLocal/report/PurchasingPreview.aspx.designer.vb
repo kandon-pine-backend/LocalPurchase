@@ -41,6 +41,15 @@ Partial Public Class PurchasingPreview
     Protected WithEvents RepeaterDetail As Global.System.Web.UI.WebControls.Repeater
     
     '''<summary>
+    '''litQR control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents litQR As Global.System.Web.UI.WebControls.Literal
+    
+    '''<summary>
     '''RecordsCount control.
     '''</summary>
     '''<remarks>

@@ -58,6 +58,10 @@
     <Reference Include="CrystalDecisions.Enterprise.InfoStore, Version=10.5.3700.0, Culture=neutral, PublicKeyToken=692fbea5521e1304" />
     <Reference Include="CrystalDecisions.ReportSource, Version=10.5.3700.0, Culture=neutral, PublicKeyToken=692fbea5521e1304" />
     <Reference Include="CrystalDecisions.Shared, Version=10.5.3700.0, Culture=neutral, PublicKeyToken=692fbea5521e1304" />
+    <Reference Include="MessagingToolkit.QRCode">
+      <HintPath>..\..\..\PINE\DLL\MessagingToolkit.QRCode.dll</HintPath>
+      <EmbedInteropTypes>False</EmbedInteropTypes>
+    </Reference>
     <Reference Include="PINE.Common.DocumentTrace.BL, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\PINE\DLL\PINE.Common.DocumentTrace.BL.dll</HintPath>
@@ -71,11 +75,11 @@
     </Reference>
     <Reference Include="PINE.Local.Common.Product.BL, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\PINE\DLL\PINE.Local.Common.Product.BL.dll</HintPath>
+      <HintPath>..\..\..\PINE\DLL\PINE.Local.Common.Product.BL.dll</HintPath>
     </Reference>
     <Reference Include="PINE.Local.Common.Product.Data, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\PINE\DLL\PINE.Local.Common.Product.Data.dll</HintPath>
+      <HintPath>..\..\..\PINE\DLL\PINE.Local.Common.Product.Data.dll</HintPath>
     </Reference>
     <Reference Include="PINE.Stock.Location.BL">
       <HintPath>..\..\..\PINE\DLL\PINE.Stock.Location.BL.dll</HintPath>
@@ -142,6 +146,7 @@
     <Content Include="PopupSupplier.aspx" />
     <Content Include="PurchasingEntries.aspx" />
     <Content Include="PurchasingPending.aspx" />
+    <Content Include="PurchasingReceivePrintSticker.aspx" />
     <Content Include="PurchasingSelectPR.aspx" />
     <Content Include="report\PurchaseAssessment.aspx" />
     <Content Include="PurchaseAssessOver.aspx" />
@@ -280,6 +285,13 @@
       <DependentUpon>PurchasingPending.aspx</DependentUpon>
       <SubType>ASPXCodebehind</SubType>
     </Compile>
+    <Compile Include="PurchasingReceivePrintSticker.aspx.designer.vb">
+      <DependentUpon>PurchasingReceivePrintSticker.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PurchasingReceivePrintSticker.aspx.vb">
+      <DependentUpon>PurchasingReceivePrintSticker.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
     <Compile Include="PurchasingSelectPR.aspx.designer.vb">
       <DependentUpon>PurchasingSelectPR.aspx</DependentUpon>
     </Compile>
@@ -356,6 +368,9 @@
     <Compile Include="report\PurchasingPreview.aspx.vb">
       <DependentUpon>PurchasingPreview.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="QRcode.ashx.vb">
+      <DependentUpon>QRcode.ashx</DependentUpon>
     </Compile>
     <Compile Include="report\ReportEvaluationDetail.aspx.designer.vb">
       <DependentUpon>ReportEvaluationDetail.aspx</DependentUpon>
@@ -435,6 +450,7 @@
     <Content Include="Products\ProductList.aspx" />
     <Content Include="Products\ProductView.aspx" />
     <Content Include="Products\Template.Master" />
+    <Content Include="QRcode.ashx" />
     <None Include="script\jscalendar\calendar.php" />
     <None Include="script\jscalendar\ChangeLog" />
     <None Include="script\jscalendar\doc\reference.pdf" />

@@ -133,6 +133,31 @@ Public Class clsPurchaseLocal
             Throw ex
         End Try
     End Function
+    Public Function LastLotSupplier(dDate As Date) As Integer
+        Try
+            Dim LotPrefix As String = dDate.AddYears(543).ToString("yy") & "-" & dDate.ToString("MM") & "-" & dDate.ToString("dd")
+            Dim cSQL As String = "SELECT TOP 1 SUBSTRING(LotSupplier, 10, 3) MaxID FROM Lot WHERE LotSupplier LIKE '" & LotPrefix & "%' ORDER BY LotSupplier DESC"
+
+            Dim cmd As SqlCommand
+            cmd = New SqlCommand(cSQL, conn)
+            Dim result As Integer = 0
+            If conn.State = ConnectionState.Closed Then conn.Open()
+            Dim obj As New Object
+            obj = cmd.ExecuteScalar
+            If obj IsNot Nothing Then
+                ' result = dDate.AddYears(543).ToString("yy") & "-" & dDate.ToString("MM") & "-" & "001"
+                Dim MaxID As Integer = 0
+                Dim nextId As Integer = 0
+                If Integer.TryParse(obj.ToString.Trim, MaxID) Then
+                    result = CInt(MaxID)
+                End If
+            End If
+            Return result
+        Catch ex As Exception
+            Throw ex
+        End Try
+    End Function
+
     Public Function StepFindPurchaseOrder(ByVal action As String, ByVal poId As Integer, ByVal rId As Integer) As DataTable
         Try
             Dim cSQL As String = String.Empty
@@ -1615,6 +1640,21 @@ Public Class clsPurchaseLocal
             Throw ex
         End Try
     End Sub
+    Public Sub UpdateLotShipment(ByVal LotID As Integer, ByVal LotShipment As String)
+        Try
+            Dim cSQL As String = "UPDATE Lot SET LotShipment = '" & LotShipment & "' WHERE LotID = " & LotID & " ;" & vbCrLf
+            cSQL &= " UPDATE StockCards SET LotShipment = '" & LotShipment & "' WHERE LotID = " & LotID & " ;"
+            Dim cmd As SqlCommand
+            If trn Is Nothing Then
+                cmd = New SqlCommand(cSQL, conn)
+            Else
+                cmd = New SqlCommand(cSQL, conn, trn)
+            End If
+            cmd.ExecuteNonQuery()
+        Catch ex As Exception
+            Throw ex
+        End Try
+    End Sub
     Public Sub DeleteLotByID(ByVal LotID As Integer)
         Try
             Dim cSQL As String = "DELETE FROM Lot WHERE  LotID = " & LotID
@@ -1824,6 +1864,20 @@ Public Class clsPurchaseLocal
         Try
             Dim cSQL As String = "SELECT * FROM Lot "
             cSQL &= " WHERE  LotID IN ( " & LotID & " ) "
+            Dim ds As New DataSet
+            Dim adpter As New SqlDataAdapter(cSQL, conn)
+            adpter.Fill(ds)
+            Return ds.Tables(0)
+        Catch ex As Exception
+            Throw ex
+        End Try
+    End Function
+    Public Function GetLotIDIsUpdated(PurchaseID As Integer, RevisionID As Integer) As DataTable
+        Try
+            Dim cSQL As String = "SELECT DISTINCT RD.LotID
+                                  FROM PurchaseReceive AS R INNER JOIN
+                                       PurchaseReceiveDetail AS RD ON R.ReceiveID = RD.ReceiveID
+                                 WHERE R.UpdateStock = 1 AND RD.LotID > 0 AND R.RevisionID = " & RevisionID & " AND R.PurchaseID = " & PurchaseID
             Dim ds As New DataSet
             Dim adpter As New SqlDataAdapter(cSQL, conn)
             adpter.Fill(ds)
