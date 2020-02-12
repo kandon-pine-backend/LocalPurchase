@@ -156,16 +156,43 @@ Public Class clsPurchaseReceive
             Throw ex
         End Try
     End Function
+    Public Function GetReceiveTotalQtyByPOItemNo(ByVal ReceiveID As Integer, ByVal ItemNo As Integer) As DataTable
+        'ItemNo เช่น No ใน Table DetailPurchasing
+        Try
+            Dim ds As New DataSet
+            Dim cSQL As String = ""
+
+            cSQL &= "   SELECT R.ReceiveID ,P.ProductID ,P.ProductNameShow ,L.LotID ,L.LotSupplier ,SUM(RD.Quantity) Quantity ,P.Unit
+           	            FROM       PurchaseReceive R INNER JOIN PurchaseReceiveDetail RD ON R.ReceiveID = RD.ReceiveID
+					               INNER JOIN Lot L ON  RD.LotID = L.LotID
+					               INNER JOIN Products P ON L.ProductID = P.ProductID 
+                        WHERE     R.ReceiveID = " & ReceiveID & " AND  RD.ItemNo = " & ItemNo & "
+			            GROUP BY R.ReceiveID ,P.ProductID ,P.ProductNameShow ,L.LotID ,L.LotSupplier, P.Unit"
+
+            If cSQL = "" Then
+                Return New DataTable
+            End If
+            Dim adapter As New SqlDataAdapter(cSQL, conn)
+            If trn IsNot Nothing Then
+                adapter.SelectCommand.Transaction = trn
+            End If
+
+            adapter.Fill(ds)
+            Return ds.Tables(0)
+        Catch ex As Exception
+            Throw ex
+        End Try
+    End Function
     Public Function GetReceiveExist2(ByVal PurchaseID As String, ByVal RevisionID As String) As Boolean
         Dim Output As Boolean = False 'Default ว่ายังไม่มีข้อมูลซ้ำ
         Try
             Dim ds As New DataSet
             Dim cSQL As String = ""
-            cSQL = " SELECT   Top 1  ReceiveID "
+            cSQL = " Select   Top 1  ReceiveID "
             cSQL &= " FROM      PurchaseReceive "
             cSQL &= " WHERE "
             cSQL &= " PurchaseID = " & PurchaseID
-            cSQL &= " AND RevisionID = " & RevisionID
+            cSQL &= " And RevisionID = " & RevisionID
 
             Dim cmd As SqlCommand
             cmd = New SqlCommand(cSQL, conn)
@@ -190,14 +217,14 @@ Public Class clsPurchaseReceive
         Try
             Dim ds As New DataSet
             Dim cSQL As String = ""
-            cSQL = " SELECT   Top 1  ReceiveID "
+            cSQL = " Select   Top 1  ReceiveID "
             cSQL &= " FROM      PurchaseReceive "
             cSQL &= " WHERE "
             cSQL &= " PurchaseID = " & PurchaseID
-            cSQL &= " AND YEAR(ReceiveDate) = " & Year(ReceiveDate) & " AND Month(ReceiveDate) = " & Month(ReceiveDate) & " AND day(ReceiveDate) = " & Day(ReceiveDate)
-            cSQL &= " AND RevisionID = " & RevisionID
+            cSQL &= " And YEAR(ReceiveDate) = " & Year(ReceiveDate) & " And Month(ReceiveDate) = " & Month(ReceiveDate) & " And day(ReceiveDate) = " & Day(ReceiveDate)
+            cSQL &= " And RevisionID = " & RevisionID
             If ReceiveIDExcept <> -1 Then
-                cSQL &= " AND ReceiveID NOT IN (" & ReceiveIDExcept & ")"
+                cSQL &= " And ReceiveID Not In (" & ReceiveIDExcept & ")"
             End If
 
             Dim cmd As SqlCommand
@@ -239,7 +266,7 @@ Public Class clsPurchaseReceive
 
     Public Function GetMaxReceiveID() As Integer
         Try
-            Dim cSQL As String = "SELECT MAX(ReceiveID) AS MaxID FROM PurchaseReceive "
+            Dim cSQL As String = "Select MAX(ReceiveID) As MaxID FROM PurchaseReceive "
             Dim cmd As SqlCommand
             cmd = New SqlCommand(cSQL, conn)
             Dim result As Integer
@@ -269,7 +296,7 @@ Public Class clsPurchaseReceive
 
     Public Function GetMaxReceiveDetailID() As Integer
         Try
-            Dim cSQL As String = "SELECT MAX(ReceiveDetailID) AS MaxID FROM PurchaseReceiveDetail "
+            Dim cSQL As String = "Select MAX(ReceiveDetailID) As MaxID FROM PurchaseReceiveDetail "
             Dim cmd As SqlCommand
             cmd = New SqlCommand(cSQL, conn)
             Dim result As Integer
@@ -291,7 +318,7 @@ Public Class clsPurchaseReceive
 
     Public Function GetUpdateStatus(ByVal ReceiveID As Integer) As Integer
         Try
-            Dim cSQL As String = "SELECT UpdateStock  FROM PurchaseReceive WHERE ReceiveID = " & ReceiveID
+            Dim cSQL As String = "Select UpdateStock  FROM PurchaseReceive WHERE ReceiveID = " & ReceiveID
             Dim cmd As SqlCommand
             cmd = New SqlCommand(cSQL, conn)
             Dim result As Boolean = False
@@ -379,7 +406,7 @@ Public Class clsPurchaseReceive
         ' ถ้าใส่ Param แบบ Nothing มา จะไม่ Update ค่าเลย
         Try
             Dim cSQL As String = ""
-            cSQL = "  UPDATE PurchaseReceive SET   "
+            cSQL = "  UPDATE PurchaseReceive Set   "
             cSQL &= " UpdateStock  = @UpdateStock " ' ถ้ายัง update ข้อมูลได้ แสดงว่ายัง ไม่เสร็จ
             If ReceiveDate <> Nothing Then : cSQL &= "    ,ReceiveDate = @ReceiveDate " : End If
             If PurchaseID <> Nothing Then : cSQL &= "        ,PurchaseID  = @PurchaseID " : End If
@@ -447,7 +474,7 @@ Public Class clsPurchaseReceive
         Try
             Dim cSQL As String = ""
 
-            cSQL = "  UPDATE PurchaseReceive SET  "
+            cSQL = "  UPDATE PurchaseReceive Set  "
             cSQL &= " 	     UpdateStock = @UpdateStock "
             cSQL &= " WHERE ReceiveID = @ReceiveID  "
 
@@ -469,7 +496,7 @@ Public Class clsPurchaseReceive
         Try
             Dim cSQL As String = ""
 
-            cSQL = "  UPDATE PurchaseReceiveDetail SET  "
+            cSQL = "  UPDATE PurchaseReceiveDetail Set  "
             cSQL &= " 	     LotID = " & LotID
             cSQL &= " 	    ,LotSupplier = '" & LotSupplier & "'"
             cSQL &= " WHERE   ReceiveID = " & ReceiveID

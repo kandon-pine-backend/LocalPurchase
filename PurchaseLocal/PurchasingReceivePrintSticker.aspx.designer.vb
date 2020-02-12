@@ -66,4 +66,22 @@ Partial Public Class PurchasingReceivePrintSticker
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents btBack As Global.System.Web.UI.WebControls.Button
+    
+    '''<summary>
+    '''btPrint control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents btPrint As Global.System.Web.UI.WebControls.Button
+    
+    '''<summary>
+    '''rptReceive control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents rptReceive As Global.System.Web.UI.WebControls.Repeater
 End Class
