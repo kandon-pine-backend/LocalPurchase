@@ -18,6 +18,14 @@ Partial Public Class PopupProducts
     End Sub
 
     Private Sub FindProduct(ByVal ctrlText As TextBox)
+        Dim conditionProductActinve As String = ""
+        If DBConnection.DBName <> "shell_db." Then
+            conditionProductActinve = " AND (ProductID LIKE '8%' OR ProductID LIKE '9%') "
+        Else
+            conditionProductActinve = " AND (ProductID LIKE '8%' OR ProductID LIKE '9%' OR SUBSTRING(ProductID,1,2) IN (SELECT PL1_ID FROM shell_db.dbo.ProductsID_L1)) "
+        End If
+
+
         Dim connection As New DBConnection
         Try
             Dim clsProducts As New clsProducts(DBConnection.connection)
@@ -26,9 +34,11 @@ Partial Public Class PopupProducts
             Dim orderby As String = String.Empty
             If ctrlText.ClientID = "txtProductId" Then
                 condition = " WHERE ProductID LIKE '" & ctrlText.Text.Trim & "%'"
+                condition &= conditionProductActinve
                 orderby = " Order by ProductID"
             Else
                 condition = " WHERE ProductNameShow LIKE '%" & ctrlText.Text.Trim & "%'"
+                condition &= conditionProductActinve
                 orderby = " Order by ProductNameShow"
             End If
 

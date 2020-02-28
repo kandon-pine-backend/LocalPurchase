@@ -274,4 +274,14 @@ Partial Public Class PurchasingEntries
         Dim dDate As Date = StringToDate(txtDateArrive.Text)
         txtLotShipment.Text = RunningLotShipment(dDate, "LC")
     End Sub
+
+    Private Sub rdAD_CheckedChanged(sender As Object, e As EventArgs) Handles rdAD.CheckedChanged
+        Dim dDate As Date = StringToDate(txtDateArrive.Text)
+        txtLotShipment.Text = RunningLotShipment(dDate, "AD")
+    End Sub
+
+    Private Sub rdSH_CheckedChanged(sender As Object, e As EventArgs) Handles rdSH.CheckedChanged
+        Dim dDate As Date = StringToDate(txtDateArrive.Text)
+        txtLotShipment.Text = RunningLotShipment(dDate, "SH")
+    End Sub
 End Class

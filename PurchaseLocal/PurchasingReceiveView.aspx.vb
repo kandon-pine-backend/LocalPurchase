@@ -136,7 +136,8 @@ Partial Public Class PurchasingReceiveView
         Dim ExcuteSuccess As Boolean = False
         '-------------------------------------------------------------------------------------------------------------------------------------------------
         If e.CommandName = "printsticker" And e.CommandArgument <> "" Then
-            Response.Redirect("PurchasingReceivePrintSticker.aspx?ReceiveID=" & e.CommandArgument & "&cFind=" & hidPOID.Value.Trim & "&RID=" & hidRID.Value.Trim)
+            Response.Redirect("/StockWeb/Barcode/PurchasingReceivePrintSticker.aspx?cFind=" & hidPOID.Value.Trim & "&RID=" & hidRID.Value.Trim & "&ReceiveID=" & e.CommandArgument)
+            'Response.Redirect("PurchasingReceivePrintSticker.aspx?ReceiveID=" & e.CommandArgument & "&cFind=" & hidPOID.Value.Trim & "&RID=" & hidRID.Value.Trim)
         End If
         '-------------------------------------------------------------------------------------------------------------------------------------------------
         If e.CommandName = "delete" And e.CommandArgument <> "" Then

@@ -146,7 +146,6 @@
     <Content Include="PopupSupplier.aspx" />
     <Content Include="PurchasingEntries.aspx" />
     <Content Include="PurchasingPending.aspx" />
-    <Content Include="PurchasingReceivePrintSticker.aspx" />
     <Content Include="PurchasingSelectPR.aspx" />
     <Content Include="report\PurchaseAssessment.aspx" />
     <Content Include="PurchaseAssessOver.aspx" />
@@ -283,13 +282,6 @@
     </Compile>
     <Compile Include="PurchasingPending.aspx.vb">
       <DependentUpon>PurchasingPending.aspx</DependentUpon>
-      <SubType>ASPXCodebehind</SubType>
-    </Compile>
-    <Compile Include="PurchasingReceivePrintSticker.aspx.designer.vb">
-      <DependentUpon>PurchasingReceivePrintSticker.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="PurchasingReceivePrintSticker.aspx.vb">
-      <DependentUpon>PurchasingReceivePrintSticker.aspx</DependentUpon>
       <SubType>ASPXCodebehind</SubType>
     </Compile>
     <Compile Include="PurchasingSelectPR.aspx.designer.vb">

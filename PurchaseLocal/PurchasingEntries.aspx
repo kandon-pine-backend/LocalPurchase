@@ -229,7 +229,7 @@
             </tr>
             <tr>
                 <td nowrap class="Label1">
-                   Lot Shipment <asp:RadioButton ID="rdEN" runat="server" GroupName="LotShipment" Text=" EN " AutoPostBack="true" />/
+                   Lot Shipment <asp:RadioButton ID="rdAD" runat="server" GroupName="LotShipment" Text=" AD " AutoPostBack="true" />/<asp:RadioButton ID="rdSH" runat="server" GroupName="LotShipment" Text=" SH " AutoPostBack="true" />/<asp:RadioButton ID="rdEN" runat="server" GroupName="LotShipment" Text=" EN " AutoPostBack="true" />/
                     <asp:RadioButton ID="rdLC" runat="server" GroupName="LotShipment" Text="LC " AutoPostBack="true" />
                     : <font style="display: none">EstimateDep (date) :</font>
                 </td>

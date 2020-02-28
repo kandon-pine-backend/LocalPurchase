@@ -167,6 +167,24 @@ Partial Public Class PurchasingEntries
     Protected WithEvents txtTaxDate As Global.System.Web.UI.WebControls.TextBox
     
     '''<summary>
+    '''rdAD control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents rdAD As Global.System.Web.UI.WebControls.RadioButton
+    
+    '''<summary>
+    '''rdSH control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents rdSH As Global.System.Web.UI.WebControls.RadioButton
+    
+    '''<summary>
     '''rdEN control.
     '''</summary>
     '''<remarks>
