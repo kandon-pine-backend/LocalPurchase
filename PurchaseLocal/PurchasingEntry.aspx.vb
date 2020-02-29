@@ -848,10 +848,15 @@ Partial Public Class PurchasingEntry
 
     Protected Sub btAcion_Click(ByVal sender As Object, ByVal e As EventArgs) Handles btAcion.Click
         Try
+            lblErrorSupplier.Visible = False
             If _Validation Then
-                TransactionSave(btAcion.Text)
-                Dim url As String = "PurchasingView.aspx?btMode=Find&cFind=" & hidPOID.Value & "&RID=" & hidRID.Value
-                Response.Redirect(url)
+                If hidSupplierID.Value <> "" Then
+                    TransactionSave(btAcion.Text)
+                    Dim url As String = "PurchasingView.aspx?btMode=Find&cFind=" & hidPOID.Value & "&RID=" & hidRID.Value
+                    Response.Redirect(url)
+                Else
+                    lblErrorSupplier.Visible = True
+                End If
             End If
         Catch ex As Exception
             Throw ex

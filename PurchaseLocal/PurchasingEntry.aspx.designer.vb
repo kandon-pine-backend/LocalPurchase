@@ -95,6 +95,15 @@ Partial Public Class PurchasingEntry
     Protected WithEvents txtSupplier As Global.System.Web.UI.WebControls.TextBox
     
     '''<summary>
+    '''lblErrorSupplier control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents lblErrorSupplier As Global.System.Web.UI.WebControls.Label
+    
+    '''<summary>
     '''txtContact control.
     '''</summary>
     '''<remarks>

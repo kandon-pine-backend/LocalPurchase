@@ -158,6 +158,7 @@
                         <asp:TextBox ID="txtSupplier" runat="server" Style="width: 350px"></asp:TextBox>
                         <input id="btSearch" type="button" value="..." style='cursor: hand; font-family: MS Sans Serif, Tahoma; font-size: xx-small;'
                             onclick="popup_supplier('hidSupplierID', 'txtSupplier', 'txtContact', 'txtTel')" />
+                        <asp:Label ID="lblErrorSupplier" runat="server" Font-Bold="True" ForeColor="Red" Text="Please select supplier." Visible="False"></asp:Label>
                     </td>
                 </tr>
                 <tr>
@@ -381,7 +382,7 @@
                                     </td>
                                 </tr>
                                 <tr class="tbDetail0">
-                                    <td colspan="5">Note :<asp:TextBox ID="txtNote" runat="server" Style="border-bottom: black 1px dotted; border-left: 0px; border-top: 0px; border-right: 0px; width: 80%; background-color: Transparent;"
+                                    <td colspan="6">Note :<asp:TextBox ID="txtNote" runat="server" Style="border-bottom: black 1px dotted; border-left: 0px; border-top: 0px; border-right: 0px; width: 80%; background-color: Transparent;"
                                         Text='<%#Eval("PriceNote") %>'></asp:TextBox>
                                         <br />
                                         <asp:TextBox ID="txtPRNo" runat="server" Text='<%#Eval("PRNO")%>' Style="border-bottom: black 1px dotted; border-left: 0px; border-top: 0px; border-right: 0px; width: 90px; background-color: Transparent;">
@@ -441,7 +442,7 @@
                     </td>
                 </tr>
                 <tr class="tbDetail1">
-                    <td colspan="5">
+                    <td colspan="6">
                         Note :<asp:TextBox ID="txtNote" runat="server" Style="border-bottom: black 1px dotted;
                             border-left: 0px; border-top: 0px; border-right: 0px; width: 80%; background-color: Transparent;"
                             Text='<%#Eval("PriceNote") %>'></asp:TextBox>
