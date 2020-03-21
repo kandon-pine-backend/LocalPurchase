@@ -59,7 +59,7 @@
     <Reference Include="CrystalDecisions.ReportSource, Version=10.5.3700.0, Culture=neutral, PublicKeyToken=692fbea5521e1304" />
     <Reference Include="CrystalDecisions.Shared, Version=10.5.3700.0, Culture=neutral, PublicKeyToken=692fbea5521e1304" />
     <Reference Include="MessagingToolkit.QRCode">
-      <HintPath>..\..\..\PINE\DLL\MessagingToolkit.QRCode.dll</HintPath>
+      <HintPath>..\..\..\..\PINE\DLL\MessagingToolkit.QRCode.dll</HintPath>
       <EmbedInteropTypes>False</EmbedInteropTypes>
     </Reference>
     <Reference Include="PINE.Common.DocumentTrace.BL, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">

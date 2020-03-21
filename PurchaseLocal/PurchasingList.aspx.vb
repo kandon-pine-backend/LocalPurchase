@@ -15,6 +15,11 @@ Partial Public Class PurchasingList
                 lblFormTime.Text = " ( Customer Name = " & txtSupplier.Text & " )"
                 condition = " AND SupplierName LIKE '%" & txtSupplier.Text & "%'"
             End If
+
+            If chkMy.Checked And chkMy.Visible Then
+                condition = " AND P.PurchaseOfficer = '" & Session("UserName") & "'"
+            End If
+
             dt = clsPurchaseLocal.GetPurchaseOrderByMonth(Session("Month"), Session("Year"), condition, showAll)
             repeaterList.DataSource = Utility.SelectDistinct(dt, "NewKey")
             repeaterList.DataBind()
@@ -31,6 +36,13 @@ Partial Public Class PurchasingList
             If Not IsPostBack Then
                 If Request("QMon") IsNot Nothing Then Session("Month") = Request("QMon")
                 If Request("QMon") IsNot Nothing Then Session("Year") = Request("QYear")
+
+                'If (InStr(Session("Division"), "PL") > 0 Or InStr(Session("Division"), "PC") > 0) And Session("UserName") <> "Patthawadee Suanyim" Then
+                '    chkMy.Visible = True
+                'Else
+                chkMy.Visible = False
+                'End If
+
                 InitialControl(ddlRevision.SelectedValue)
             End If
         Catch ex As Exception
@@ -139,6 +151,10 @@ Partial Public Class PurchasingList
     End Sub
 
     Protected Sub btFind_Click(ByVal sender As Object, ByVal e As EventArgs) Handles btFind.Click
+        InitialControl(ddlRevision.SelectedValue)
+    End Sub
+
+    Protected Sub chkMy_CheckedChanged(sender As Object, e As EventArgs) Handles chkMy.CheckedChanged
         InitialControl(ddlRevision.SelectedValue)
     End Sub
 

@@ -56,6 +56,7 @@
                     <asp:Label ID="lblFormTime" runat="server"></asp:Label></font>
                 </td>
                 <td align="right">
+                    <asp:CheckBox ID="chkMy" runat="server" Text="My Job" Font-Bold="true" ForeColor="Gold" Checked="true" AutoPostBack="true" />
                     <asp:DropDownList ID="ddlRevision" runat="server" AutoPostBack="True">
                         <asp:ListItem Value="True">Not Revise</asp:ListItem>
                         <asp:ListItem Value="False">All</asp:ListItem>

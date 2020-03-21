@@ -68,6 +68,15 @@ Partial Public Class PurchasingList
     Protected WithEvents lblFormTime As Global.System.Web.UI.WebControls.Label
     
     '''<summary>
+    '''chkMy control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents chkMy As Global.System.Web.UI.WebControls.CheckBox
+    
+    '''<summary>
     '''ddlRevision control.
     '''</summary>
     '''<remarks>
