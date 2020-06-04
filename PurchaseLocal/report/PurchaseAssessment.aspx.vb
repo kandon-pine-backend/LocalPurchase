@@ -14,8 +14,9 @@ Partial Public Class PurchaseAssessment
     Private Sub InitialControl(ByVal condition As String)
         Try
             Dim clsPurchaseLocal As New clsPurchaseLocal(DBConnection.connection)
-            lblMode.Text = "( " & MonthName(Session("Month")) & " " & Session("Year") & " )"
-            _TableAssessment = clsPurchaseLocal.GetReportAssessment(Session("Month"), Session("Year"), condition)
+            Dim dDate As Date = Utility.StringToDate(hidDate.Value)
+            lblMode.Text = "( " & MonthName(dDate.Month) & " " & dDate.Year & " )"
+            _TableAssessment = clsPurchaseLocal.GetReportAssessment(dDate.Month, dDate.Year, condition)
             FillDataToUI(_TableAssessment)
         Catch ex As Exception
             Throw ex
@@ -28,8 +29,9 @@ Partial Public Class PurchaseAssessment
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
         Try
             If Not IsPostBack Then
-                If Request("QMon") IsNot Nothing Then Session("Month") = Request("QMon")
-                If Request("QMon") IsNot Nothing Then Session("Year") = Request("QYear")
+                'If Request("QMon") IsNot Nothing Then Session("Month") = Request("QMon")
+                'If Request("QMon") IsNot Nothing Then Session("Year") = Request("QYear")
+                hidDate.Value = Now
                 Select Case listKPI.SelectedValue
                     Case 0
                         InitialControl(String.Empty)
@@ -50,6 +52,9 @@ Partial Public Class PurchaseAssessment
             newDate = newDate.AddMonths(-1)
             Session("Month") = Month(newDate)
             Session("Year") = Year(newDate)
+            Dim dDate As Date = Utility.StringToDate(hidDate.Value)
+            dDate = dDate.AddMonths(-1)
+            hidDate.Value = dDate
             Select Case listKPI.SelectedValue
                 Case 0
                     InitialControl(String.Empty)
@@ -69,6 +74,9 @@ Partial Public Class PurchaseAssessment
             newDate = newDate.AddMonths(+1)
             Session("Month") = Month(newDate)
             Session("Year") = Year(newDate)
+            Dim dDate As Date = Utility.StringToDate(hidDate.Value)
+            dDate = dDate.AddMonths(1)
+            hidDate.Value = dDate
             Select Case listKPI.SelectedValue
                 Case 0
                     InitialControl(String.Empty)

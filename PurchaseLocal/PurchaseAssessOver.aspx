@@ -531,6 +531,7 @@
             </FooterTemplate>
         </asp:Repeater>
     </div>
+        <asp:HiddenField ID="hidDate" runat="server" />
     </form>
 </body>
 </html>

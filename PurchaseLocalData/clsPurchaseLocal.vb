@@ -32,7 +32,7 @@ Public Class clsPurchaseLocal
 
 #Region "PurchasOrder"
 
-    Public Function GetPurchaseOrderByMonth(ByVal month As Integer, ByVal year As Integer, ByVal condition As String, ByVal showAll As Boolean) As DataTable
+    Public Function GetPurchaseOrderByMonth(ByVal month As Integer, ByVal year As Integer, ByVal condition As String, ByVal showAll As Boolean, Optional sort As String = " Order By DateOrder DESC ") As DataTable
         Try
             Dim ds As New DataSet
 
@@ -51,13 +51,13 @@ Public Class clsPurchaseLocal
             If showAll Then
                 cSQL &= "INNER JOIN (select purchaseID,max(RevisionID) RevisionID FROM Purchasing GROUP BY purchaseID)TEMP ON P.PurchaseID = TEMP.PurchaseID AND P.RevisionID = TEMP.RevisionID "
             End If
-            cSQL &= "INNER JOIN DetailedPurchasing DP " & _
-                     "ON P.PurchaseID = DP.PurchaseID AND P.RevisionID = DP.RevisionID " & _
-                     "LEFT JOIN Products PD " & _
+            cSQL &= "INNER JOIN DetailedPurchasing DP " &
+                     "ON P.PurchaseID = DP.PurchaseID AND P.RevisionID = DP.RevisionID " &
+                     "LEFT JOIN Products PD " &
                      "ON DP.ProductID = PD.ProductID "
             cSQL &= "WHERE Month(DateOrder) = " & month & " AND Year(DateOrder) = " & year & " " & condition &
               " )TEMP GROUP BY PurchaseID,RevisionID,DateOrder,SupplierID,SupplierName,ETA,ETD,Discount,GrandTotal,CP,InvNo,UpdateStock,CancelPO,UpdateCosting,DateArrive,ApprovedStaus,GrandTotal ,Category,PriceApprove,TEMP.PurchaseOfficer " &
-              "Order By DateOrder DESC"
+              sort '"Order By DateOrder DESC"
 
             Dim adapter As New SqlDataAdapter(cSQL, conn)
             adapter.Fill(ds)

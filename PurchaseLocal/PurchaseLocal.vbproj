@@ -81,6 +81,9 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\PINE\DLL\PINE.Local.Common.Product.Data.dll</HintPath>
     </Reference>
+    <Reference Include="PINE.Security">
+      <HintPath>..\..\..\..\PINE\DLL\PINE.Security.dll</HintPath>
+    </Reference>
     <Reference Include="PINE.Stock.Location.BL">
       <HintPath>..\..\..\PINE\DLL\PINE.Stock.Location.BL.dll</HintPath>
     </Reference>
@@ -132,6 +135,7 @@
   <ItemGroup>
     <Content Include="css\MoveLight.css" />
     <Content Include="css\popup.css" />
+    <Content Include="Default.aspx" />
     <Content Include="Global.asax" />
     <Content Include="images\arrow-down.png" />
     <Content Include="images\arrow-right.png" />
@@ -234,6 +238,13 @@
     <Compile Include="App_Code\DBConnection.vb" />
     <Compile Include="App_Code\DropDownListXMasterDetial.vb" />
     <Compile Include="App_Code\Utility.vb" />
+    <Compile Include="Default.aspx.designer.vb">
+      <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Default.aspx.vb">
+      <DependentUpon>Default.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
     <Compile Include="Global.asax.vb">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>

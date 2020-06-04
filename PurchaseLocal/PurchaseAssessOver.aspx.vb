@@ -26,7 +26,10 @@ Partial Public Class PurchaseAssessOver
                 condition &= " AND ( AcknowledgeBy = '" & Session("UserName") & "' Or AcknowledgeBy IS NULL) "
             End If
 
-            dt = clsPurchaseLocal.GetReportAssessment(Session("Month"), Session("Year"), condition)
+            Dim dDate As Date = Utility.StringToDate(hidDate.Value)
+
+            'dt = clsPurchaseLocal.GetReportAssessment(Session("Month"), Session("Year"), condition)
+            dt = clsPurchaseLocal.GetReportAssessment(dDate.Month, dDate.Year, condition)
             OrderingWith3Days.DataSource = Utility.SelectDistinct(dt, "PRNO")
             OrderingWith3Days.DataBind()
 
@@ -36,7 +39,7 @@ Partial Public Class PurchaseAssessOver
             If InStr(Session("Division"), "PL") > 0 Or InStr(Session("Division"), "PC") > 0 Then
                 condition &= " AND ( AcknowledgeBy = '" & Session("UserName") & "' Or AcknowledgeBy IS NULL) "
             End If
-            dt = clsPurchaseLocal.GetReportAssessment(Session("Month"), Session("Year"), condition)
+            dt = clsPurchaseLocal.GetReportAssessment(dDate.Month, dDate.Year, condition)
             OrderingWith7Days.DataSource = Utility.SelectDistinct(dt, "PRNO")
             OrderingWith7Days.DataBind()
 
@@ -46,10 +49,10 @@ Partial Public Class PurchaseAssessOver
             If InStr(Session("Division"), "PL") > 0 Or InStr(Session("Division"), "PC") > 0 Then
                 condition &= " AND (AcknowledgeBy = '" & Session("UserName") & "' Or AcknowledgeBy IS NULL) "
             End If
-            dt = clsPurchaseLocal.GetReportAssessment(Session("Month"), Session("Year"), condition)
+            dt = clsPurchaseLocal.GetReportAssessment(dDate.Month, dDate.Year, condition)
             OrderingComfirmSupplier.DataSource = Utility.SelectDistinct(dt, "PRNO")
             OrderingComfirmSupplier.DataBind()
-            lblMode.Text = "( " & MonthName(Session("Month")) & " " & Session("Year") & " )"
+            lblMode.Text = "( " & MonthName(dDate.Month) & " " & dDate.Year & " )"
         Catch ex As Exception
             Throw ex
         End Try
@@ -115,6 +118,7 @@ Partial Public Class PurchaseAssessOver
             If Not IsPostBack Then
                 If Request("QMon") IsNot Nothing Then Session("Month") = Request("QMon")
                 If Request("QMon") IsNot Nothing Then Session("Year") = Request("QYear")
+                hidDate.Value = Now
                 InitialControl()
             End If
         Catch ex As Exception
@@ -150,6 +154,10 @@ Partial Public Class PurchaseAssessOver
             newDate = newDate.AddMonths(-1)
             Session("Month") = Month(newDate)
             Session("Year") = Year(newDate)
+
+            Dim dDate As Date = Utility.StringToDate(hidDate.Value)
+            dDate = dDate.AddMonths(-1)
+            hidDate.Value = dDate
             InitialControl()
         Catch ex As Exception
             Throw ex
@@ -162,6 +170,10 @@ Partial Public Class PurchaseAssessOver
             newDate = newDate.AddMonths(+1)
             Session("Month") = Month(newDate)
             Session("Year") = Year(newDate)
+
+            Dim dDate As Date = Utility.StringToDate(hidDate.Value)
+            dDate = dDate.AddMonths(1)
+            hidDate.Value = dDate
             InitialControl()
         Catch ex As Exception
             Throw ex

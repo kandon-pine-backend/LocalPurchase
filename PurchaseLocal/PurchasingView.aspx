@@ -839,7 +839,11 @@
                                 P/R No :
                             </td>
                             <td class="Label1" style="text-align: left">
+                                <%if PurchaseLocal.DBConnection.poCompany <> "PS" Then %>
                                 <a href="../WebPurchaseRequest/PRView.aspx?btMove=Find&cFind=<%=lblPRNo.Text%>">
+                                    <%else %>
+                                     <a href="../PurchaseRequest/PRView.aspx?btMove=Find&cFind=<%=lblPRNo.Text%>">
+                                    <%End If  %>
                                     <asp:Label ID="lblPRNo" runat="server"></asp:Label>
                                 </a>
                             </td>

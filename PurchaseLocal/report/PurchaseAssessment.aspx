@@ -136,6 +136,7 @@
             <asp:Literal ID="ltReport" runat="server"></asp:Literal>
         </table>
     </div>
+        <asp:HiddenField ID="hidDate" runat="server" />
     </form>
 </body>
 </html>

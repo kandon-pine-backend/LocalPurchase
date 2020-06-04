@@ -75,4 +75,13 @@ Partial Public Class PurchaseAssessment
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents ltReport As Global.System.Web.UI.WebControls.Literal
+    
+    '''<summary>
+    '''hidDate control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents hidDate As Global.System.Web.UI.WebControls.HiddenField
 End Class

@@ -84,4 +84,13 @@ Partial Public Class PurchaseAssessOver
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents OrderingComfirmSupplier As Global.System.Web.UI.WebControls.Repeater
+    
+    '''<summary>
+    '''hidDate control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents hidDate As Global.System.Web.UI.WebControls.HiddenField
 End Class

@@ -104,6 +104,15 @@ Partial Public Class PurchasingList
     Protected WithEvents btAddFromPR As Global.System.Web.UI.WebControls.Button
     
     '''<summary>
+    '''btSort control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents btSort As Global.System.Web.UI.WebControls.LinkButton
+    
+    '''<summary>
     '''repeaterList control.
     '''</summary>
     '''<remarks>
@@ -111,4 +120,13 @@ Partial Public Class PurchasingList
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents repeaterList As Global.System.Web.UI.WebControls.Repeater
+    
+    '''<summary>
+    '''hidSortBy control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents hidSortBy As Global.System.Web.UI.WebControls.HiddenField
 End Class
