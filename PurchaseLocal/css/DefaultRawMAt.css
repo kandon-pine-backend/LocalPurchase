@@ -1,0 +1,403 @@
+﻿BODY
+{
+    font-family: MS Sans Serif;
+    font-size: 8pt;
+    margin-top: 0px;
+    margin-left: 0px;
+    margin-right: 0px;
+    padding: 0;
+    border: none;
+}
+.BG
+{
+    background-color: #e9f8f8;
+}
+.BGlightGreen
+{
+    background-color: #e9f8f8;
+}
+/* On Mouse Over  In GV */
+.MOvernormalLigthGreen
+{
+    background-color: #f0fbf7;
+}
+.MOvernormal
+{
+    background-color: white;
+}
+.MOvernormalblue
+{
+    background-color: #f0f8ff;
+}
+.MOvernormallightGreen
+{
+    background-color: #dffdf1;
+}
+.MOverhighlight
+{
+    background-color: #c3f7fd;
+}
+.MOverhighlight2
+{
+    background-color: #FEE0FB;
+}
+
+
+.BGHeadTable
+{
+    background-color: #c4faf9;
+    font-family: Arial;
+    font-size: 11px;
+    color: #666666;
+    font-weight: bold;
+}
+.BGRowTableWeek
+{
+    background-color: #C7EBFE;
+    font-family: Arial;
+    font-size: 12px;
+    color: #000000;
+    font-weight: bold;
+}
+.ArOrange14B
+{
+    font-family: Arial;
+    font-size: 14px;
+    color: #ff9900;
+    font-weight: bold;
+}
+.ArOrange16B
+{
+    font-family: Arial;
+    font-size: 16px;
+    color: #ff9900;
+    font-weight: bold;
+}
+.ArGray14B
+{
+    font-family: Arial;
+    font-size: 14px;
+    color: #666666;
+    font-weight: bold;
+}
+
+.ArGray12B
+{
+    font-family: Arial;
+    font-size: 12px;
+    color: #666666;
+    font-weight: bold;
+}
+.ArRed12
+{
+    font-family: Arial;
+    font-size: 12px;
+    color: Red;
+}
+
+.ArRed12B
+{
+    font-family: Arial;
+    font-size: 12px;
+    color: Red;
+    font-weight: bold;
+}
+
+.ArGray12
+{
+    font-family: Arial;
+    font-size: 12px;
+    color: #666666;
+}
+.ArGray11
+{
+    font-family: Arial;
+    font-size: 11px;
+    color: #666666;
+}
+.ArBlack14B
+{
+    font-family: Arial;
+    font-size: 14px;
+    color: #000000;
+    font-weight: bold;
+}
+.ArBlack16
+{
+    font-family: Arial;
+    font-size: 16px;
+    color: #000000;
+    font-weight: bold;
+}
+
+.ArBlack18
+{
+    font-family: Arial;
+    font-size: 18px;
+    color: #000000;
+    font-weight: bold;
+}
+
+.ArBlack12tb
+{
+    font-family: Arial;
+    font-size: 12px;
+    color: #000000;
+    font-weight: bold;
+}
+.ArBlack12
+{
+    font-family: Arial;
+    font-size: 12px;
+    color: #000000;
+}
+.ArBlack12B
+{
+    font-family: Arial;
+    font-size: 12px;
+    color: #000000;
+    font-weight: bold;
+}
+.TdBorderThin
+{
+    margin: 0;
+    padding: 4px;
+    border-width: 1px 1px 0 0;
+    border-style: solid;
+}
+
+.TdNOBorder
+{
+    margin: 0;
+    padding: 4px;
+    border-width: 0px 1px 0px 0px;
+    border-style: solid;
+}
+.TdNOBorder2
+{
+    margin: 0;
+    padding: 4px;
+    border-width: 0px 0px 0px 0px;
+    border-style: solid;
+}
+.TdBorderTopThick
+{
+    margin: 0;
+    padding: 4px;
+    border-width: 2px 1px 0px 0px;
+    border-style: solid;
+}
+
+.TdBorderThick
+{
+    margin: 0;
+    padding: 4px;
+    border-width: 1px 1px 1px 1px;
+    border-style: solid;
+}
+
+.ArBlue12B
+{
+    font-family: Arial;
+    font-size: 12px;
+    color: Blue;
+    font-weight: bold;
+}
+.TextBoldDarkRed20
+{
+    font-weight: bold;
+    color: darkred;
+    font-size: 20px;
+}
+.TextBoldDarkRed14
+{
+    font-weight: bold;
+    color: darkred;
+    font-size: 14px;
+}
+.TextBoldRedBig
+{
+    font-weight: bold;
+    color: #804040;
+    font-size: 15px;
+}
+/*.MOverhighlight
+            {
+            background-color:#c3f7fd;
+            font-family:Arial;
+	font-size:12px;
+	color:#666666;
+            font-family: MS Sans Serif; 
+	font-size: 8pt;
+	font-weight:200;	
+	border-color:#FF0000; */
+
+
+/*border-bottom-width: thick;
+	border-left-width: thick;
+	border-right-width: thick;
+	border-top-width: thick;
+	
+            
+            }*/
+
+/*++++++++++++++++++++++++++ For Warning Define  ++++++++++++++++++++++++++++++++++++++++++*/
+.ArGray11B
+{
+    font-family: Arial;
+    font-size: 11px;
+    color: #666666;
+    font-weight: bold;
+}
+.ArGray18B
+{
+    font-family: Arial;
+    font-size: 18px;
+    color: #959393;
+    font-weight: bold;
+}
+.ArBlueLight
+{
+    font-family: Arial;
+    font-size: 11px;
+    color: #666666;
+    background-color: #f4f4ff;
+    border-color: #f4f4ff;
+    font-weight: bold;
+}
+.ArBlueLight2
+{
+    font-family: Arial;
+    font-size: 11px;
+    color: #666666;
+    background-color: #ebebfb;
+    font-weight: bold;
+    border-color: #ebebfb;
+}
+/*++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*/
+
+div.sample_popup
+{
+    z-index: 1;
+}
+
+div.sample_popup div.menu_form_header
+{
+    border: 1px solid black;
+    border-bottom: none;
+    width: 320px;
+    height: 20px;
+    line-height: 19px;
+    vertical-align: middle;
+    background: url(  '../images/form_header.jpg' ) repeat-x;
+    text-decoration: none;
+    font-family: Times New Roman, Serif;
+    font-weight: 900;
+    font-size: 13px;
+    color: #ffffff;
+    cursor: default;
+}
+
+div.sample_popup div.menu_form_body
+{
+    /*width: 700px;*/
+    border: 1px solid black;
+    background: url(  '../images/form.png' ) no-repeat left bottom;
+}
+
+div.sample_popup img.menu_form_exit
+{
+    float: right;
+    margin: 4px 5px 0px 0px;
+    cursor: pointer;
+}
+
+div.sample_popup table
+{
+    width: 100%;
+    border-collapse: collapse;
+}
+
+div.sample_popup th
+{
+    width: 1%;
+    padding: 0px 5px 1px 0px;
+    text-align: left; /*font-family: Times New Roman, Serif,Tahoma;*/
+    font-family: Tahoma, "MS Sans Serif" , "Arial Black" , "Cordia New";
+    font-weight: 900;
+    font-size: 13px;
+    color: #004060;
+}
+
+div.sample_popup td
+{
+    width: 99%;
+    padding: 0px 0px 1px 0px;
+}
+
+div.sample_popup form
+{
+    margin: 0px;
+    padding: 8px 10px 10px 10px;
+}
+
+div.sample_popup input.field
+{
+    width: 95%;
+    border: 1px solid #808080;
+    font-family: Verdana, Sans-Serif;
+    font-size: 12px;
+}
+
+div.sample_popup input.btn
+{
+    margin-top: 2px;
+    border: 1px solid #808080;
+    background-color: #DDFFDD;
+    font-family: Verdana, Sans-Serif;
+    font-size: 11px;
+}
+
+/*AutoComplete flyout */
+
+.autocomplete_completionListElement
+{
+    visibility: hidden;
+    margin: 0px !important;
+    background-color: inherit;
+    color: windowtext;
+    border: buttonshadow;
+    border-width: 1px;
+    border-style: solid;
+    cursor: 'default';
+    overflow: auto;
+    height: 200px;
+    text-align: left;
+    list-style-type: none;
+}
+
+/* AutoComplete highlighted item */
+
+.autocomplete_highlightedListItem
+{
+    background-color: #ffff99;
+    color: black;
+    padding: 1px;
+}
+
+/* AutoComplete item */
+
+.autocomplete_listItem
+{
+    background-color: window;
+    color: windowtext;
+    padding: 1px;
+}
+
+.ListSearchExtenderPrompt
+{
+    font-style: italic;
+    font-size: medium;
+    color: Green;
+    background-color: white;
+}

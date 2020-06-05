@@ -95,6 +95,8 @@
                 <input type="button" value="Post Request" style="font-family:  Tahoma;font-size: 9pt; cursor: pointer;" onclick="window.open('<%=PurchaseLocal.DBConnection.PostRequest %>?JobType=16&DocID=<%=hidPOID.value %>','', 'menubar=yes, scrollbars=yes, top=0, left=0, height=728, width=1024' )" />
                 <asp:Literal ID="litBtPostTransfer" runat="server"></asp:Literal>                
                 <%End If%>
+                 <input id="btnPrint" class="ACTION_BUTTON"  onclick="window.open('Report/DocumentReceive.aspx?PurchaseID=<%=hidPOID.Value %>    ', 'DisplayWindow', 'menubar=yes, scrollbars=yes, top=0, left=0, height=728, width=1024')"
+                    type="button" style="color: Red" value="Print Receive" />
                 <asp:Button ID="btnAdd" runat="server" Text=" Add " CssClass="button" Style="font-family:  Tahoma;
                     font-size: 9pt; cursor: hand;" />
                 <input type="button" value="Add from P/R" name="btAddPR" style="font-family:  Tahoma;

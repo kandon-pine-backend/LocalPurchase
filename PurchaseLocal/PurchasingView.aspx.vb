@@ -135,9 +135,9 @@ Partial Public Class PurchasingView
                 If row("isReceipt") IsNot DBNull.Value Then _isReceipt = row("isReceipt") Else _isReceipt = False
 
             Next
-            litBtPostTransfer.Text = "<input type='button' value='Post Transfer' style='font-family: Tahoma; font-size: 9pt; cursor: hand;' " &
-                                     " onclick=" & Chr(34) & "window.open('http://" & clsWebUtility.getRootURL & "/index.asp?main=aspnet/Schedule/Request/DeliveryJobDestination.aspx?JobType=15&DestinationType=5&DocID=" & hidPOID.Value & "' " &
-                                     " ,'', 'menubar=yes, scrollbars=yes, top=0, left=0, height=728, width=1024' )" & Chr(34) & " />"
+            'litBtPostTransfer.Text = "<input type='button' value='Post Transfer' style='font-family: Tahoma; font-size: 9pt; cursor: hand;' " &
+            '                         " onclick=" & Chr(34) & "window.open('http://" & clsWebUtility.getRootURL & "/index.asp?main=aspnet/Schedule/Request/DeliveryJobDestination.aspx?JobType=15&DestinationType=5&DocID=" & hidPOID.Value & "' " &
+            '                         " ,'', 'menubar=yes, scrollbars=yes, top=0, left=0, height=728, width=1024' )" & Chr(34) & " />"
             LoadDefualtGrid()
             BindingTablePurchasingDueDate()
             BindingTableJournal()
@@ -860,6 +860,7 @@ Partial Public Class PurchasingView
             HideControl(txtNoteForApprove, False)
             HideControl(lblNoteForApprove, True)
             HideControl(btReApprove, False)
+            'HideControl(btPrintReceive, False)
         ElseIf updatestock Then
             lblStatus.ForeColor = Drawing.Color.Green
             lblStatus.Text = "Updated"
@@ -878,6 +879,7 @@ Partial Public Class PurchasingView
             HideControl(lLotShipment, True)
             HideControl(LotShipment, False)
             HideControl(btReceive, True) '***รับเข้า
+            'HideControl(btPrintReceive, True)
         Else
 
             Select Case approve
@@ -889,6 +891,7 @@ Partial Public Class PurchasingView
                     HideControl(btReviece, False)
                     HideControl(btEdit, True)
                     HideControl(btDel, True)
+                    'HideControl(btPrintReceive, False)
                     'HideControl(btDocComplete, False)
                     If InStr(Session("Division"), "IT") > 0 Or InStr(Session("Division"), "MM") > 0 Or Session("UserName") = "Patthawadee Suanyim" Then
                         HideControl(btApprove, True)
@@ -937,6 +940,7 @@ Partial Public Class PurchasingView
                     HideControl(btNeedCorrect, False)
                     HideControl(txtNoteForApprove, False)
                     HideControl(lblNoteForApprove, True)
+                    'HideControl(btPrintReceive, True)
                     'lLotShipment.Visible = False
                     If InStr(Session("Division"), "IT") > 0 Or InStr(Session("Division"), "MM") > 0 Then
                         HideControl(btReApprove, True)
@@ -959,6 +963,7 @@ Partial Public Class PurchasingView
                     HideControl(btNeedCorrect, False)
                     HideControl(txtNoteForApprove, False)
                     HideControl(lblNoteForApprove, True)
+                    'HideControl(btPrintReceive, False)
                     If InStr(Session("Division"), "IT") > 0 Or InStr(Session("Division"), "MM") > 0 Then
                         HideControl(btReApprove, True)
                     ElseIf Session("UserName") = "Patthawadee Suanyim" And Session("UserName") = lblApproveBy.Text Then
@@ -979,6 +984,7 @@ Partial Public Class PurchasingView
                     HideControl(btNeedCorrect, False)
                     HideControl(txtNoteForApprove, False)
                     HideControl(lblNoteForApprove, True)
+                    'HideControl(btPrintReceive, False)
                     If InStr(Session("Division"), "IT") > 0 Or InStr(Session("Division"), "MM") > 0 Then
                         HideControl(btReApprove, True)
                     ElseIf Session("UserName") = "Patthawadee Suanyim" And Session("UserName") = lblApproveBy.Text Then

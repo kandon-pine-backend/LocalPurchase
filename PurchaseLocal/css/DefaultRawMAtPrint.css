@@ -1,0 +1,165 @@
+﻿#row1
+{
+	display:none;
+	margin:0;
+}
+#row2
+{
+	display:none;
+	margin:0;
+}
+#row3
+{
+	display:none;
+	margin:0;
+}
+#row4
+{
+	display:none;
+	margin:0;
+}
+#floatdiv
+{
+	display:none;
+	margin:0;
+}
+
+#hideIcon
+{
+	display:none;
+	margin:0;
+}
+
+.BGHeadTable
+{
+      background-image : url('rawmat_bg_gray.gif')  ;
+      background-repeat :repeat ;
+   
+   /* background-color:#c4faf9;
+    font-family:Arial;
+	font-size:11px;
+	color:#666666;
+	font-weight:bold;*/
+}
+.BGRowTableWeek
+{
+  background-image : url('rawmat_bg_gray.gif')  ;
+     background-repeat :repeat ;
+   /* background-color:#C7EBFE;
+    font-family:Arial;
+	font-size:12px;
+	color:#000000;		
+	font-weight:bold;
+*/
+}
+BODY {font-family: Tahoma; font-size: 8pt;
+     
+     margin-top:0px;
+	 margin-left:0px;
+	 margin-right:0px;
+	padding:0;
+	border:none;
+	
+}
+TD
+{
+    font-size: 8pt;
+  /*border-width: 1px 1px 1px 1px;*/
+  border:1px solid black;
+}
+.ArOrange14B {
+	font-family:Arial;
+	font-size:14px;
+	color:#ff9900;
+	font-weight:bold;
+}
+.ArOrange16B {
+	font-family:Arial;
+	font-size:16px;
+	color:#ff9900;
+	font-weight:bold;
+}
+.ArGray14B {
+	font-family:Arial;
+	font-size:14px;
+	color:#666666;
+	font-weight:bold;
+}
+
+.ArGray12B {
+	font-family:Arial;
+	font-size:12px;
+	color:#666666;
+	font-weight:bold;
+}
+
+.ArGray12 {
+	font-family:Arial;
+	font-size:10px;
+	color:#666666;	
+}
+.ArBlack14B {
+	font-family:Arial;
+	font-size:14px;
+	color:#000000;	
+	font-weight:bold;
+}
+.ArBlack16 {
+	font-family:Arial;
+	font-size:16px;
+	color:#000000;	
+	font-weight:bold;
+}
+
+.ArBlack18 {
+	font-family:Arial;
+	font-size:18px;
+	color:#000000;	
+	font-weight:bold;
+}
+
+.ArBlack12tb {
+	font-family:Arial;
+	font-size:12px;
+	color:#000000;	
+	font-weight:bold;
+}
+
+.ArBlue12B {
+	font-family:Arial;
+	font-size:12px;
+	color:Blue;
+	font-weight:bold;
+}
+.ArBlack12 {
+	font-family:Arial;
+	font-size:12px;
+	color:#000000;		
+}
+.ArBlack12B {
+	font-family:Arial;
+	font-size:12px;
+	color:#000000;		
+	font-weight:bold;
+}
+.MOverhighlight
+            {
+            background-color:#c3f7fd;
+            font-family:Arial;
+	font-size:12px;
+	color:#666666;
+            /*font-family: MS Sans Serif; 
+	font-size: 8pt;
+	font-weight:200;	
+	border-color:#FF0000; */
+
+	
+	/*border-bottom-width: thick;
+	border-left-width: thick;
+	border-right-width: thick;
+	border-top-width: thick;*/
+	
+            
+            }
+            
+            

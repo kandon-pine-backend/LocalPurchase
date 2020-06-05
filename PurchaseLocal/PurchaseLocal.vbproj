@@ -142,6 +142,7 @@
     <Content Include="images\Back2.jpg" />
     <Content Include="images\calendar.gif" />
     <Content Include="images\form_exit.png" />
+    <Content Include="images\HeaderIncomingProducts.gif" />
     <Content Include="images\logo.gif" />
     <Content Include="images\postextb.jpg" />
     <Content Include="images\Search-icon.gif" />
@@ -151,6 +152,7 @@
     <Content Include="PurchasingEntries.aspx" />
     <Content Include="PurchasingPending.aspx" />
     <Content Include="PurchasingSelectPR.aspx" />
+    <Content Include="report\DocumentReceive.aspx" />
     <Content Include="report\PurchaseAssessment.aspx" />
     <Content Include="PurchaseAssessOver.aspx" />
     <Content Include="PurchasingEntry.aspx" />
@@ -300,6 +302,13 @@
     </Compile>
     <Compile Include="PurchasingSelectPR.aspx.vb">
       <DependentUpon>PurchasingSelectPR.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="report\DocumentReceive.aspx.designer.vb">
+      <DependentUpon>DocumentReceive.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="report\DocumentReceive.aspx.vb">
+      <DependentUpon>DocumentReceive.aspx</DependentUpon>
       <SubType>ASPXCodebehind</SubType>
     </Compile>
     <Compile Include="report\PurchaseAssessment.aspx.designer.vb">
