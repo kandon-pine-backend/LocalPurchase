@@ -96,7 +96,8 @@
                     </th>
                     <th width="5%" nowrap>CP
                     </th>
-                    <th width="10%">Purchase Officer
+                    <th width="10%">
+                        <asp:LinkButton ID="btsortUser" runat="server" Text="Purchase Officer" ForeColor="Yellow"></asp:LinkButton>                        
                     </th>
                     <th width="5%" nowrap>Status
                     </th>

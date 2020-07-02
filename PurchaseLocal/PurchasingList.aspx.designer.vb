@@ -113,6 +113,15 @@ Partial Public Class PurchasingList
     Protected WithEvents btSort As Global.System.Web.UI.WebControls.LinkButton
     
     '''<summary>
+    '''btsortUser control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents btsortUser As Global.System.Web.UI.WebControls.LinkButton
+    
+    '''<summary>
     '''repeaterList control.
     '''</summary>
     '''<remarks>

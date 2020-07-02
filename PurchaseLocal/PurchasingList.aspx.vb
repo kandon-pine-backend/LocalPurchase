@@ -196,6 +196,39 @@ Partial Public Class PurchasingList
         End Try
     End Sub
 
+    Protected Sub btsortUser_Click(sender As Object, e As EventArgs) Handles btsortUser.Click
+        Try
+            Select Case hidSortBy.Value
+                Case "DESC"
+                    hidSortBy.Value = "ASC"
+                Case Else
+                    hidSortBy.Value = "DESC"
+            End Select
+
+            Dim clsPurchaseLocal As New clsPurchaseLocal(DBConnection.connection)
+            Dim condition As String = String.Empty
+            Dim dt As New DataTable
+            If String.IsNullOrEmpty(txtSupplier.Text) Then
+                lblFormTime.Text = "( " & MonthName(Session("Month")) & " " & Session("Year") & " )"
+            Else
+                lblFormTime.Text = " ( Customer Name = " & txtSupplier.Text & " )"
+                condition = " AND SupplierName LIKE '%" & txtSupplier.Text & "%'"
+            End If
+
+            If chkMy.Checked And chkMy.Visible Then
+                condition = " AND P.PurchaseOfficer = '" & Session("UserName") & "'"
+            End If
+
+            Dim sort As String = " Order By TEMP.PurchaseOfficer " & hidSortBy.Value
+
+            dt = clsPurchaseLocal.GetPurchaseOrderByMonth(Session("Month"), Session("Year"), condition, ddlRevision.SelectedValue, sort)
+            repeaterList.DataSource = Utility.SelectDistinct(dt, "NewKey")
+            repeaterList.DataBind()
+        Catch ex As Exception
+            Throw ex
+        End Try
+    End Sub
+
 #End Region
 
 End Class
