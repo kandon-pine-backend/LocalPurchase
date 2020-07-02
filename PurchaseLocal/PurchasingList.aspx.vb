@@ -37,11 +37,11 @@ Partial Public Class PurchasingList
                 If Request("QMon") IsNot Nothing Then Session("Month") = Request("QMon")
                 If Request("QMon") IsNot Nothing Then Session("Year") = Request("QYear")
 
-                'If (InStr(Session("Division"), "PL") > 0 Or InStr(Session("Division"), "PC") > 0) And Session("UserName") <> "Patthawadee Suanyim" Then
-                '    chkMy.Visible = True
-                'Else
-                chkMy.Visible = False
-                'End If
+                If InStr(Session("Division"), "PL") > 0 Then
+                    chkMy.Visible = True
+                Else
+                    chkMy.Visible = False
+                End If
 
                 InitialControl(ddlRevision.SelectedValue)
 
