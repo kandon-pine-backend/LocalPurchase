@@ -39,14 +39,14 @@ Public Class clsPurchaseLocal
             Dim cSQL As String = ""
             cSQL = "SELECT DISTINCT PurchaseID,RevisionID,DateOrder,SupplierID,SupplierName,ETA,ETD,Discount,GrandTotal,CP,InvNo,UpdateStock,CancelPO,UpdateCosting,DateArrive,ApprovedStaus " &
                         ",CASE  WHEN GrandTotal > 20000 THEN 'MM' ELSE CASE WHEN Category = 'A' OR (Category = 'T' AND MAX(Amount) > PriceApprove) THEN  'MM'  ELSE  'PC'  END  END ApprovedByDivision " &
-                        ",CAST(PurchaseID AS VARCHAR) + '-' + CAST(RevisionID AS VARCHAR) NewKey,TEMP.PurchaseOfficer  FROM( " &
+                        ",CAST(PurchaseID AS VARCHAR) + '-' + CAST(RevisionID AS VARCHAR) NewKey,TEMP.PurchaseOfficer,TEMP.LotShipment  FROM( " &
                         "SELECT DISTINCT P.PurchaseID,P.RevisionID,P.DateOrder,P.SupplierID,S.SupplierName,CASE WHEN EstimateArr4 IS NOT NULL THEN EstimateArr4 " &
                         "ELSE CASE WHEN EstimateArr3 IS NOT NULL THEN EstimateArr3 ELSE CASE WHEN EstimateArr2 IS NOT NULL THEN " &
                         "EstimateArr2 ELSE CASE WHEN EstimateArr1 IS NOT NULL THEN EstimateArr1 ELSE NULL END END END END AS ETA " &
                         ",CASE WHEN EstimateDep4 IS NOT NULL THEN EstimateDep4 ELSE CASE WHEN EstimateDep3 IS NOT NULL THEN " &
                         "EstimateDep3 ELSE CASE WHEN EstimateDep2 IS NOT NULL THEN EstimateDep2 ELSE CASE WHEN EstimateDep1 IS NOT NULL THEN " &
                         "EstimateDep1 ELSE NULL END END END END AS ETD,P.TotalDiscount Discount ,P.GrandTotal,CP,InvNo,UpdateStock,CancelPO,UpdateCosting,P.DateArrive,P.ApprovedStaus " &
-                        ",PD.Category,DP.Amount ,PD.PriceApprove,P.PurchaseOfficer  " &
+                        ",PD.Category,DP.Amount ,PD.PriceApprove,P.PurchaseOfficer,P.LotShipment  " &
                         "FROM Purchasing P LEFT JOIN Supplier S ON P.SupplierID = S.SupplierID "
             If showAll Then
                 cSQL &= "INNER JOIN (select purchaseID,max(RevisionID) RevisionID FROM Purchasing GROUP BY purchaseID)TEMP ON P.PurchaseID = TEMP.PurchaseID AND P.RevisionID = TEMP.RevisionID "
@@ -56,7 +56,7 @@ Public Class clsPurchaseLocal
                      "LEFT JOIN Products PD " &
                      "ON DP.ProductID = PD.ProductID "
             cSQL &= "WHERE Month(DateOrder) = " & month & " AND Year(DateOrder) = " & year & " " & condition &
-              " )TEMP GROUP BY PurchaseID,RevisionID,DateOrder,SupplierID,SupplierName,ETA,ETD,Discount,GrandTotal,CP,InvNo,UpdateStock,CancelPO,UpdateCosting,DateArrive,ApprovedStaus,GrandTotal ,Category,PriceApprove,TEMP.PurchaseOfficer " &
+              " )TEMP GROUP BY PurchaseID,RevisionID,DateOrder,SupplierID,SupplierName,ETA,ETD,Discount,GrandTotal,CP,InvNo,UpdateStock,CancelPO,UpdateCosting,DateArrive,ApprovedStaus,GrandTotal ,Category,PriceApprove,TEMP.PurchaseOfficer,TEMP.LotShipment " &
               sort '"Order By DateOrder DESC"
 
             Dim adapter As New SqlDataAdapter(cSQL, conn)

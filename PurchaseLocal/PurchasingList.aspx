@@ -103,6 +103,8 @@
                     </th>
                     <th width="5%" nowrap>Invoice No.
                     </th>
+                    <th nowrap>Lot Shipment
+                    </th>
                     <th width="5%" nowrap>Update
                     </th>
                     <th width="5%" nowrap>Costing
@@ -153,7 +155,9 @@
                         <td>
                             <%#Eval("INVNO")%>&nbsp;
                         </td>
-
+                        <td>
+                            <%#Eval("LotShipment") %>
+                        </td>
                         <td nowrap style="text-align: center">
                             <asp:Label ID='lblStatus' runat="server"></asp:Label>
                             &nbsp;
@@ -210,7 +214,9 @@
                         <td>
                             <%#Eval("INVNO")%>&nbsp;
                         </td>
-
+                        <td>
+                            <%#Eval("LotShipment") %>
+                        </td>
                         <td nowrap align="center">
                             <asp:Label ID='lblStatus' runat="server"></asp:Label>
                             &nbsp;
