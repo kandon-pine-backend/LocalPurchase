@@ -20,9 +20,9 @@ Partial Public Class PopupProducts
     Private Sub FindProduct(ByVal ctrlText As TextBox)
         Dim conditionProductActinve As String = ""
         If DBConnection.DBName <> "shell_db." Then
-            conditionProductActinve = " AND (ProductID LIKE '8%' OR ProductID LIKE '9%') "
+            conditionProductActinve = " AND (ProductID LIKE '6%' OR ProductID LIKE '7%' OR ProductID LIKE '8%' OR ProductID LIKE '9%') "
         Else
-            conditionProductActinve = " AND (ProductID LIKE '8%' OR ProductID LIKE '9%' OR SUBSTRING(ProductID,1,2) IN (SELECT PL1_ID FROM shell_db.dbo.ProductsID_L1)) "
+            conditionProductActinve = " AND (ProductID LIKE '6%' OR ProductID LIKE '7%' OR ProductID LIKE '8%' OR ProductID LIKE '9%' OR SUBSTRING(ProductID,1,2) IN (SELECT PL1_ID FROM shell_db.dbo.ProductsID_L1)) "
         End If
 
 
