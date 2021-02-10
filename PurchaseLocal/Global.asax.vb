@@ -1,6 +1,8 @@
 ﻿Imports System.Web.SessionState
 Imports AcessData
 Imports PINE.DBUtil
+Imports PINE.Security
+
 Public Class Global_asax
     Inherits System.Web.HttpApplication
 
@@ -25,8 +27,22 @@ Public Class Global_asax
                 Session("UserName") = "None User"
                 Session("Division") = "None Division"
             End If
-            'Session("UserName") = "Patthawadee Suanyim"
-            'Session("Division") = "IT"
+            Dim userLogin As String = Request.ServerVariables("REMOTE_USER")
+            Dim _Security As New SystemUserBL(ConnectionManagement.DefaultConnection) 'ConnectionManagement.GetConnection(ConnectionManagement.DBType.IE, Application("CompanyID"))
+            Dim myUser As SystemUser = _Security.GetClassByLogin(userLogin)
+            If Not myUser Is Nothing Then
+                With myUser
+                    Session("MyUser") = myUser
+                    Session("UserID") = .UserID
+                    Session("UserLogin") = .UserLogin
+                End With
+            Else
+                Session("MyUser") = ""
+                Session("UserID") = ""
+                Session("UserLogin") = ""
+            End If
+
+
             Session("Month") = Month(DateTime.Now)
             Session("Year") = Year(DateTime.Now)
         Catch ex As Exception

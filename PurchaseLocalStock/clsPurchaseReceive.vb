@@ -32,6 +32,21 @@ Public Class clsPurchaseReceive
 
 
 #Region " PurchaseReceive & PurchaseReceiveDetail "
+    Public Function GetReceivePendding() As DataTable
+        Try
+            Dim ds As New DataSet
+            Dim cSQL As String = ""
+            cSQL = " SELECT     ReceiveID, ReceiveDate, R.PurchaseID, R.RevisionID, P.DateOrder, R.UpdateStock, R.EditBy, R.EditDate, ReceiveBy, P.SupplierID, S.SupplierName, P.InvNo, P.LotShipment, R.CheckBy, R.CheckDate, P.PurchaseOfficer, ISNULL(R.isCheck,0) isCheck  "
+            cSQL &= " FROM      PurchaseReceive R INNER JOIN Purchasing P ON R.PurchaseID = P.PurchaseID AND R.RevisionID = P.RevisionID "
+            cSQL &= "           INNER JOIN Supplier S ON P.SupplierID = S.SupplierID  "
+            cSQL &= "WHERE ISNULL(Approve,0) = 0 ORDER BY ReceiveDate DESC "
+            Dim adapter As New SqlDataAdapter(cSQL, conn)
+            adapter.Fill(ds)
+            Return ds.Tables(0)
+        Catch ex As Exception
+            Throw ex
+        End Try
+    End Function
     Public Function GetReceive(ByVal ReceiveID As String) As DataTable
         Try
             Dim ds As New DataSet
@@ -264,9 +279,9 @@ Public Class clsPurchaseReceive
     End Function
 
 
-    Public Function GetMaxReceiveID() As Integer
+    Public Function GetMaxReceiveID(ReceiveDate As Date) As Integer
         Try
-            Dim cSQL As String = "Select MAX(ReceiveID) As MaxID FROM PurchaseReceive "
+            Dim cSQL As String = "Select MAX(ReceiveID) As MaxID FROM PurchaseReceive WHERE YEAR(ReceiveDate) = " & ReceiveDate.Year
             Dim cmd As SqlCommand
             cmd = New SqlCommand(cSQL, conn)
             Dim result As Integer
@@ -475,7 +490,13 @@ Public Class clsPurchaseReceive
             Dim cSQL As String = ""
 
             cSQL = "  UPDATE PurchaseReceive Set  "
-            cSQL &= " 	     UpdateStock = @UpdateStock "
+            cSQL &= " 	     UpdateStock = @UpdateStock, "
+            cSQL &= " 	     isCheck = 0, "
+            cSQL &= " 	     CheckBy = NULL, "
+            cSQL &= " 	     CheckDate = NULL, "
+            cSQL &= " 	     Approve = 0, "
+            cSQL &= " 	     ApproveBy = NULL, "
+            cSQL &= " 	     ApproveDate = NULL "
             cSQL &= " WHERE ReceiveID = @ReceiveID  "
 
             Dim cmd As SqlCommand
@@ -486,6 +507,58 @@ Public Class clsPurchaseReceive
             End If
             cmd.Parameters.AddWithValue("@ReceiveID", ReceiveID)
             cmd.Parameters.AddWithValue("@UpdateStock", UpdateStock)
+            cmd.ExecuteNonQuery()
+
+        Catch ex As Exception
+            Throw ex
+        End Try
+    End Sub
+    Public Sub UpdateApprove(ByVal ReceiveID As Integer, ByVal Approve As Boolean, ByVal username As String, ByVal dDate As Date)
+        Try
+            Dim cSQL As String = ""
+
+            cSQL = "  UPDATE PurchaseReceive Set  "
+            cSQL &= " 	     Approve = @Approve, "
+            cSQL &= " 	     ApproveBy = @ApproveBy, "
+            cSQL &= " 	     ApproveDate = @ApproveDate "
+            cSQL &= " WHERE ReceiveID = @ReceiveID  "
+
+            Dim cmd As SqlCommand
+            If trn Is Nothing Then
+                cmd = New SqlCommand(cSQL, conn)
+            Else
+                cmd = New SqlCommand(cSQL, conn, trn)
+            End If
+            cmd.Parameters.AddWithValue("@ReceiveID", ReceiveID)
+            cmd.Parameters.AddWithValue("@Approve", Approve)
+            cmd.Parameters.AddWithValue("@ApproveBy", username)
+            cmd.Parameters.AddWithValue("@ApproveDate", dDate)
+            cmd.ExecuteNonQuery()
+
+        Catch ex As Exception
+            Throw ex
+        End Try
+    End Sub
+    Public Sub UpdateCheck(ByVal ReceiveID As Integer, ByVal isCheck As Boolean, ByVal username As String, ByVal dDate As Date)
+        Try
+            Dim cSQL As String = ""
+
+            cSQL = "  UPDATE PurchaseReceive Set  "
+            cSQL &= " 	     isCheck = @isCheck, "
+            cSQL &= " 	     CheckBy = @CheckBy, "
+            cSQL &= " 	     CheckDate = @CheckDate "
+            cSQL &= " WHERE ReceiveID = @ReceiveID  "
+
+            Dim cmd As SqlCommand
+            If trn Is Nothing Then
+                cmd = New SqlCommand(cSQL, conn)
+            Else
+                cmd = New SqlCommand(cSQL, conn, trn)
+            End If
+            cmd.Parameters.AddWithValue("@ReceiveID", ReceiveID)
+            cmd.Parameters.AddWithValue("@isCheck", isCheck)
+            cmd.Parameters.AddWithValue("@CheckBy", username)
+            cmd.Parameters.AddWithValue("@CheckDate", dDate)
             cmd.ExecuteNonQuery()
 
         Catch ex As Exception

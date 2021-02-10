@@ -6,14 +6,14 @@ Imports PINE.Common.DocumentTrace.BL
 Imports PINE.Common.DocumentTrace.Data
 Imports PINE.Stock.Location.Data
 Imports PINE.Stock.Location.BL
-
-
+Imports PINE.Security
+Imports PINE.Utility.DataConvertion
 Partial Public Class PurchasingReceiveView
     Inherits System.Web.UI.Page
     Public dtWH As New DataTable
     Dim thisCluster As String = "2P"
     Dim dateFormat As String = "dd MMM yyyy"
-
+    Private AreaCode As String = "P/O"
 
 #Region " Binding Head "
     Private Sub BindingHeadControl()
@@ -66,10 +66,23 @@ Partial Public Class PurchasingReceiveView
                 End If
             Next
 
+            BindingDocumentTrace(hidPOID.Value, hidRID.Value)
         Catch ex As Exception
             Throw ex
         End Try
     End Sub
+    Private Sub BindingDocumentTrace(purchaseId As Integer, revisionId As Integer)
+        Dim BL As New DocumentTraceBL(DBConnection.connection)
+        Dim docs As List(Of DocumentTraceClass) = BL.GetClass("P/O", purchaseId, purchaseId & "R" & revisionId)
+        If docs IsNot Nothing Then
+            ltDocumentTrace.Text = "<ul>"
+            For Each doc As DocumentTraceClass In docs
+                ltDocumentTrace.Text &= "<li>[" & doc.DateOccur.ToString("dd MMM yyyy HH:mm") & "] " & doc.ActionText & " " & doc.UserName
+            Next
+            ltDocumentTrace.Text &= "</ul>"
+        End If
+    End Sub
+
 #End Region
 
 #Region " Stock DataGrid "
@@ -80,11 +93,12 @@ Partial Public Class PurchasingReceiveView
         rptReceiveAll.DataSource = dt
         rptReceiveAll.DataBind()
     End Sub
-
     Private Sub rptReceiveAll_ItemDataBound(ByVal sender As Object, ByVal e As System.Web.UI.WebControls.RepeaterItemEventArgs) Handles rptReceiveAll.ItemDataBound
         If e.Item.ItemType = ListItemType.Item Or e.Item.ItemType = ListItemType.AlternatingItem Then
             Dim btPrintSticker As Button = e.Item.FindControl("btPrintSticker")
             Dim btUpdateStock As Button = e.Item.FindControl("btUpdateStock")
+            Dim btApprove As Button = e.Item.FindControl("btApprove")
+            Dim btCheck As Button = e.Item.FindControl("btCheck")
             Dim btEdit As Button = e.Item.FindControl("btEdit")
             Dim btDel As Button = e.Item.FindControl("btDel")
             Dim btRollback As Button = e.Item.FindControl("btRollback")
@@ -97,6 +111,8 @@ Partial Public Class PurchasingReceiveView
             AddHandler rptReceive.ItemDataBound, AddressOf rptReceive_ItemDataBound
 
             Dim UpdateStock As Boolean = e.Item.DataItem("UpdateStock")
+            Dim approve As Boolean = Nulltoboolean(e.Item.DataItem("Approve"))
+            Dim isCheck As Boolean = Nulltoboolean(e.Item.DataItem("isCheck"))
             Dim ReceiveID As Integer = e.Item.DataItem("ReceiveID")
 
             '------------ show  Receive Date --------------------------
@@ -104,33 +120,55 @@ Partial Public Class PurchasingReceiveView
             litReceiveBy.Text = e.Item.DataItem("ReceiveBy").ToString()
             If e.Item.DataItem("EditDate") IsNot Nothing Then : litEditDate.Text = CDate(e.Item.DataItem("EditDate")).ToString("dd MMM yyyy HH:mm:ss") : End If
             litEditBy.Text = e.Item.DataItem("EditBy").ToString()
-                '----------------------------------------------------------
-                '----------- HIDE & SHOW Button ---------------------------
-                If UpdateStock = True Then
-                    btUpdateStock.Visible = False : btEdit.Visible = False : btDel.Visible = False : btRollback.Visible = True : btPrintSticker.Visible = True
-                    setBtCommands(btRollback, "rollback", ReceiveID)
-                    setBtCommands(btPrintSticker, "printsticker", ReceiveID)
+            '----------------------------------------------------------
+            '----------- HIDE & SHOW Button ---------------------------
+            btRollback.Visible = False
+            If UpdateStock = True Then
+                btUpdateStock.Visible = False : btEdit.Visible = False : btDel.Visible = False : btPrintSticker.Visible = True ' : btRollback.Visible = True 
+                Dim sysUser As SystemUser = TryCast(Session("MyUser"), SystemUser)
+                Dim userRight As UserRightClass = sysuser.UserRights.Where(Function(p) p.AreaCode = AreaCode).FirstOrDefault
+                If userRight IsNot Nothing Then
+                    If userRight.AllowAdd And (Not approve) Then
+                        btApprove.Visible = True
+                    Else
+                        btApprove.Visible = False
+                    End If
+
+                    'If userRight.AllowSpecial2 And isCheck And Not approve Then
+                    '    btApprove.Visible = True
+                    'Else
+                    '    btApprove.Visible = False
+                    'End If
                 Else
-                    btUpdateStock.Visible = True : btEdit.Visible = True : btDel.Visible = True : btRollback.Visible = False : btPrintSticker.Visible = False
-                    btUpdateStock.Attributes.Add("onclick", "if(!confirm('Are you sure you want to update receive date : " & litReceiveDate.Text & " ?')) return false;")
-                    btDel.Attributes.Add("onclick", "if(!confirm('Are you sure you want to delete receive date : " & litReceiveDate.Text & " ?')) return false;")
-                    btEdit.PostBackUrl = "PurchasingReceiveEntry.aspx?cFind=" & hidPOID.Value.Trim & "&RID=" & hidRID.Value.Trim & "&ReceiveID=" & ReceiveID & "&btMode=edit"
-                    setBtCommands(btDel, "delete", ReceiveID)
-                    setBtCommands(btUpdateStock, "updatestock", ReceiveID)
+                    btApprove.Visible = False
+                    btCheck.Visible = False
                 End If
-                '----------------------------------------------------------
-
-                '------------- Binding Data To detail ---------------------
-                Dim oDP As New clsPurchaseLocal(DBConnection.connection)
-                Dim dt As DataTable = oDP.GetDetailedPurchasingByReceiveID(ReceiveID)
-                rptReceive.DataSource = dt
-                rptReceive.DataBind()
-                '----------------------------------------------------------
-
-                '--------------- SHOW Location -------------------------
-                ShowSetLocation(litSetLocation, ReceiveID)
-                '-------------------------------------------------------
+                If sysUser.Division = "IT" Then btRollback.Visible = True
+                setBtCommands(btApprove, "approve", ReceiveID)
+                setBtCommands(btCheck, "check", ReceiveID)
+                setBtCommands(btRollback, "rollback", ReceiveID)
+                setBtCommands(btPrintSticker, "printsticker", ReceiveID)
+            Else
+                btUpdateStock.Visible = True : btEdit.Visible = True : btDel.Visible = True : btPrintSticker.Visible = False : btApprove.Visible = False : btCheck.Visible = False ' : btRollback.Visible = False 
+                btUpdateStock.Attributes.Add("onclick", "if(!confirm('Are you sure you want to update receive date : " & litReceiveDate.Text & " ?')) return false;")
+                btDel.Attributes.Add("onclick", "if(!confirm('Are you sure you want to delete receive date : " & litReceiveDate.Text & " ?')) return false;")
+                btEdit.PostBackUrl = "PurchasingReceiveEntry.aspx?cFind=" & hidPOID.Value.Trim & "&RID=" & hidRID.Value.Trim & "&ReceiveID=" & ReceiveID & "&btMode=edit"
+                setBtCommands(btDel, "delete", ReceiveID)
+                setBtCommands(btUpdateStock, "updatestock", ReceiveID)
             End If
+            '----------------------------------------------------------
+
+            '------------- Binding Data To detail ---------------------
+            Dim oDP As New clsPurchaseLocal(DBConnection.connection)
+            Dim dt As DataTable = oDP.GetDetailedPurchasingByReceiveID(ReceiveID)
+            rptReceive.DataSource = dt
+            rptReceive.DataBind()
+            '----------------------------------------------------------
+
+            '--------------- SHOW Location -------------------------
+            ShowSetLocation(litSetLocation, ReceiveID)
+            '-------------------------------------------------------
+        End If
     End Sub
     Private Sub rptReceiveAll_ItemCommand(ByVal source As Object, ByVal e As System.Web.UI.WebControls.RepeaterCommandEventArgs) Handles rptReceiveAll.ItemCommand
         Dim ExcuteSuccess As Boolean = False
@@ -148,6 +186,14 @@ Partial Public Class PurchasingReceiveView
             ExcuteSuccess = UpdateStockProcess(e)
         End If
         '-------------------------------------------------------------------------------------------------------------------------------------------------
+        'If e.CommandName = "check" And e.CommandArgument <> "" Then
+        '    ExcuteSuccess = CheckProcess(e)
+        'End If
+        '-------------------------------------------------------------------------------------------------------------------------------------------------
+        If e.CommandName = "approve" And e.CommandArgument <> "" Then
+            ExcuteSuccess = ApproveProcess(e)
+        End If
+        '-------------------------------------------------------------------------------------------------------------------------------------------------
         If e.CommandName = "rollback" And e.CommandArgument <> "" Then
             ExcuteSuccess = RollbackProcess(e)
         End If
@@ -157,7 +203,6 @@ Partial Public Class PurchasingReceiveView
         End If
         '------------------------------------------------------------------------------------------------------------------------
     End Sub
-
     Protected Sub rptReceive_ItemDataBound(ByVal sender As Object, ByVal e As System.Web.UI.WebControls.RepeaterItemEventArgs)
         If e.Item.ItemType = ListItemType.Item Or e.Item.ItemType = ListItemType.AlternatingItem Then
             Dim litReceiveQuantity As Literal = e.Item.FindControl("litReceiveQuantity")
@@ -343,7 +388,7 @@ Partial Public Class PurchasingReceiveView
         Dim _QtyInReceiveByLotID As Double = 0, _QtyInReceiveByLotID_WHID As Double = 0, _QtyInLotWH As Double = 0, RowsCanRollBack As Integer = 0
 
         '----หา Sum By LotID,WHID ของ Table *** PurchaseReceiveDetail *****
-        Dim dtLotID_Distinct_Receive As DataTable = _
+        Dim dtLotID_Distinct_Receive As DataTable =
             New DataView(dtReceiveDetail, "", "", DataViewRowState.CurrentRows).ToTable(True, "LotID", "WHID")
         For i As Integer = 0 To dtLotID_Distinct_Receive.Rows.Count - 1
             _LotID = dtLotID_Distinct_Receive.Rows(i)("LotID")
@@ -520,7 +565,56 @@ Partial Public Class PurchasingReceiveView
 
     End Function
 
+    Private Function ApproveProcess(ByVal e As System.Web.UI.WebControls.RepeaterCommandEventArgs) As Boolean
+        Dim ReceiveID As String = e.CommandArgument
+        Dim ExcuteSuccess As Boolean = False
+        Dim conn As SqlConnection = DBConnection.connection
+        conn.Open()
+        Dim transaction As SqlTransaction = conn.BeginTransaction()
+        Try
+            Dim oReceive As New clsPurchaseReceive(conn, transaction)
+            oReceive.UpdateApprove(ReceiveID, True, Session("UserName"), Now)
 
+            Dim BL As New DocumentTraceBL(conn)
+            BL.Transaction = transaction
+            BL.Insert(New DocumentTraceClass(0, "P/O", hidPOID.Value, Trim(hidPOID.Value) & "R" & Trim(hidRID.Value), Session("UserName"), Now, "G"))
+            transaction.Commit()
+            ExcuteSuccess = True
+        Catch ex As Exception
+            transaction.Rollback()
+            Throw ex
+        Finally
+            transaction = Nothing
+            conn.Close()
+        End Try
+
+        Return ExcuteSuccess
+    End Function
+    Private Function CheckProcess(ByVal e As System.Web.UI.WebControls.RepeaterCommandEventArgs) As Boolean
+        Dim ReceiveID As String = e.CommandArgument
+        Dim ExcuteSuccess As Boolean = False
+        Dim conn As SqlConnection = DBConnection.connection
+        conn.Open()
+        Dim transaction As SqlTransaction = conn.BeginTransaction()
+        Try
+            Dim oReceive As New clsPurchaseReceive(conn, transaction)
+            oReceive.UpdateCheck(ReceiveID, True, Session("UserName"), Now)
+
+            Dim BL As New DocumentTraceBL(conn)
+            BL.Transaction = transaction
+            BL.Insert(New DocumentTraceClass(0, "P/O", hidPOID.Value, Trim(hidPOID.Value) & "R" & Trim(hidRID.Value), Session("UserName"), Now, "K"))
+            transaction.Commit()
+            ExcuteSuccess = True
+        Catch ex As Exception
+            transaction.Rollback()
+            Throw ex
+        Finally
+            transaction = Nothing
+            conn.Close()
+        End Try
+
+        Return ExcuteSuccess
+    End Function
     Private Function UpdateStockProcess(ByVal e As System.Web.UI.WebControls.RepeaterCommandEventArgs) As Boolean
         Dim ReceiveID As String = e.CommandArgument
         Dim ExcuteSuccess As Boolean = False
@@ -643,7 +737,7 @@ Partial Public Class PurchasingReceiveView
                     _drLot("LotShipment") = _LotShipment
                     _drLot("MUnit") = _Currency
                     _drLot("Per") = _Per
-                    _drLot("Multiplier") = _NetUnitCost
+                    _drLot("Multiplier") = 1 '_NetUnitCost
                     _drLot("Account") = hidAccount.Value
                     _drLot("UnitCostBaht") = _UnitCostBaht
                     _drLot("H_Quality1") = _H_Quality1 : _drLot("H_Quality2") = _H_Quality2 : _drLot("H_Quality3") = _H_Quality3 : _drLot("H_Quality4") = _H_Quality4 : _drLot("H_Quality5") = _H_Quality5
@@ -690,8 +784,8 @@ Partial Public Class PurchasingReceiveView
                     dtPreStockCards.Rows.Add(_drStockCards)
                     '----- END  StockCards ------------ 
 
-                    _drExistWH = dtReceiveDetailUpdated.Select( _
-                    "ItemNo = " & _NoInPO & " AND WHID='" & myWHID & "'", "WHID", DataViewRowState.CurrentRows _
+                    _drExistWH = dtReceiveDetailUpdated.Select(
+                    "ItemNo = " & _NoInPO & " AND WHID='" & myWHID & "'", "WHID", DataViewRowState.CurrentRows
                     )
                     If _drExistWH.Length = 0 Then
                         _drLotWH = dtPreLotWarehouseInsert.NewRow
@@ -731,10 +825,10 @@ Partial Public Class PurchasingReceiveView
             Dim oPO = New clsPurchaseLocal(conn, transaction)
             '***********  Lot ****************************************
             For Each _r As DataRow In dtPreLotInsert.Rows
-                oPO.InsertLot(_r("LotID"), _r("ProductID"), _r("SupplierCertificate"), _r("PurchaseID"), _r("DateOrder"), _
-                                      _r("Quantity"), _r("Unit"), _r("VesselName"), _r("DateInStock"), _r("UnitCost"), _r("AmountInStock"), _
-                                     _r("SupplierID"), _r("LotSupplier"), _r("LotShipment"), _r("MUnit"), _r("Per"), _
-                                       _r("Multiplier"), _r("Account"), _r("UnitCostBaht"), _
+                oPO.InsertLot(_r("LotID"), _r("ProductID"), _r("SupplierCertificate"), _r("PurchaseID"), _r("DateOrder"),
+                                      _r("Quantity"), _r("Unit"), _r("VesselName"), _r("DateInStock"), _r("UnitCost"), _r("AmountInStock"),
+                                     _r("SupplierID"), _r("LotSupplier"), _r("LotShipment"), _r("MUnit"), _r("Per"),
+                                       _r("Multiplier"), _r("Account"), _r("UnitCostBaht"),
                                       _r("H_Quality1"), _r("H_Quality2"), _r("H_Quality3"), _r("H_Quality4"), _r("H_Quality5"), _r("H_Quality6"), _r("H_Quality7"), _r("H_Quality8"), _r("H_Quality9"), _r("H_QualityA") _
                                       , "")
             Next
@@ -758,11 +852,11 @@ Partial Public Class PurchasingReceiveView
             '***************************************************
             '************* StockCards **************************************
             For Each _r As DataRow In dtPreStockCards.Rows
-                oPO.InsertStockCard(_r("ProductID"), _r("ProductName"), _r("DocDate"), _r("cluster"), _r("DocID"), _r("DocNo"), _
-                                                     _r("RefID"), _r("RefName"), _r("LotShipment"), _
-                                                    _r("LotID"), _
-                                                     _r("Quantity"), _
-                                                    _r("Unit"), _r("Price"), _r("Currency"), _r("UnitCostBaht"), _
+                oPO.InsertStockCard(_r("ProductID"), _r("ProductName"), _r("DocDate"), _r("cluster"), _r("DocID"), _r("DocNo"),
+                                                     _r("RefID"), _r("RefName"), _r("LotShipment"),
+                                                    _r("LotID"),
+                                                     _r("Quantity"),
+                                                    _r("Unit"), _r("Price"), _r("Currency"), _r("UnitCostBaht"),
                                                     _r("SupplierID"), _r("SupplierName"), _r("CostingComplete"), _r("Account"), _r("WHID"))
             Next
             '***************************************************

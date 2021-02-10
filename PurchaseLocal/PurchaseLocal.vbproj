@@ -152,6 +152,7 @@
     <Content Include="PurchasingEntries.aspx" />
     <Content Include="PurchasingPending.aspx" />
     <Content Include="PurchasingSelectPR.aspx" />
+    <Content Include="ReceivePending.aspx" />
     <Content Include="report\DocumentReceive.aspx" />
     <Content Include="report\PurchaseAssessment.aspx" />
     <Content Include="PurchaseAssessOver.aspx" />
@@ -302,6 +303,13 @@
     </Compile>
     <Compile Include="PurchasingSelectPR.aspx.vb">
       <DependentUpon>PurchasingSelectPR.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="ReceivePending.aspx.designer.vb">
+      <DependentUpon>ReceivePending.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ReceivePending.aspx.vb">
+      <DependentUpon>ReceivePending.aspx</DependentUpon>
       <SubType>ASPXCodebehind</SubType>
     </Compile>
     <Compile Include="report\DocumentReceive.aspx.designer.vb">

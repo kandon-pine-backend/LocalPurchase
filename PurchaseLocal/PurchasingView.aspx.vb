@@ -267,7 +267,7 @@ Partial Public Class PurchasingView
         If docs IsNot Nothing Then
             ltDocumentTrace.Text = "<ul>"
             For Each doc As DocumentTraceClass In docs
-                ltDocumentTrace.Text &= "<li>[" & doc.DateOccur.ToString("dd MMM yyyy HH:mm") & "] " & ActionText(doc.Action) & " " & doc.UserName
+                ltDocumentTrace.Text &= "<li>[" & doc.DateOccur.ToString("dd MMM yyyy HH:mm") & "] " & doc.ActionText & " " & doc.UserName
             Next
             ltDocumentTrace.Text &= "</ul>"
         End If

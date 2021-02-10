@@ -82,7 +82,7 @@
                                         HeaderStyle-CssClass="HIDECOLUMNSGRID">
                                         <HeaderStyle CssClass="HIDECOLUMNSGRID" />
                                         <ItemStyle CssClass="HIDECOLUMNSGRID" />
-                                    </asp:BoundField>
+                                    </asp:BoundField>                                   
                                 </Columns>
                             </asp:GridView>
                         </ContentTemplate>

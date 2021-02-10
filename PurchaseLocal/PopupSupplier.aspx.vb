@@ -21,24 +21,28 @@ Partial Public Class PopupSupplier
     Private Sub FindSupplier(ByVal ctrlText As TextBox)
         Dim dbConnection As New DBConnection
         Try
-            Dim clsSupplier As New clsSupplier(dbConnection.connection)
+            Dim clsSupplier As New clsSupplier(DBConnection.connection)
             Dim dt As New DataTable
-            Dim condition As String = String.Empty
+            'Dim join As String = " LEFT JOIN (SELECT PO.* FROM Purchasing PO INNER JOIN (SELECT P.SupplierID, MAX(P.DateOrder) DateOrder FROM Purchasing P WHERE P.CancelPO = 0 
+            '                            GROUP BY P.SupplierID) TEMP_P ON PO.SupplierID = TEMP_P.SupplierID  AND PO.DateOrder = TEMP_P.DateOrder WHERE PO.CancelPO = 0) PO 
+            '                            ON Supplier.SupplierID = PO.SupplierID "
+            Dim condition As String = ""
             Dim orderby As String = String.Empty
             If ctrlText.ClientID = "txtSupplierID" Then
-                condition = " WHERE SupplierID LIKE '" & ctrlText.Text.Trim & "%'"
+                condition = " WHERE Supplier.SupplierID LIKE '" & ctrlText.Text.Trim & "%'"
                 orderby = " Order by SupplierID"
             ElseIf ctrlText.ClientID = "txtSupplierName" Then
                 condition = " WHERE SupplierName LIKE '%" & ctrlText.Text.Trim & "%'"
                 orderby = " Order by SupplierName"
             Else
-                condition = " WHERE Contact1 LIKE '%" & ctrlText.Text.Trim & "%' or Contact2 LIKE '%" & ctrlText.Text.Trim & "%' or Contact3 LIKE '%" & ctrlText.Text.Trim & "%' " & _
+                condition = " WHERE Contact1 LIKE '%" & ctrlText.Text.Trim & "%' or Contact2 LIKE '%" & ctrlText.Text.Trim & "%' or Contact3 LIKE '%" & ctrlText.Text.Trim & "%' " &
                 "or Contact4 LIKE '%" & ctrlText.Text.Trim & "%' or Contact5 LIKE '%" & ctrlText.Text.Trim & "%'"
                 orderby = " Order by SupplierName"
             End If
 
             If Not String.IsNullOrEmpty(ctrlText.Text.Trim) Then
                 dt = clsSupplier.GetListByCondition(condition, orderby)
+                'dt = clsSupplier.GetListByCondition(join & " " & condition, orderby)
             End If
             Supplier.DataSource = dt
             Supplier.DataBind()
@@ -114,7 +118,6 @@ Partial Public Class PopupSupplier
                 ElseIf Not String.IsNullOrEmpty(e.Row.DataItem("Contact4").ToString) Then
                     Contact = (e.Row.DataItem("Contact4")) & IIf(Not String.IsNullOrEmpty(e.Row.DataItem("Contact4Tel").ToString), "[" & e.Row.DataItem("Contact4Tel") & "]", String.Empty)
                 End If
-
                 Dim Tel As String = (e.Row.DataItem("Tel"))
                 Dim fax As String = (e.Row.DataItem("Fax"))
                 e.Row.Attributes.Add("onclick", "SetContent('" & SupplierID & "','" & SupplierName & "','" & hidCtrlId.Value & "','" _

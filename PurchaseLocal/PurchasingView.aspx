@@ -98,7 +98,7 @@
                  <input id="btnPrint" class="ACTION_BUTTON"  onclick="window.open('Report/DocumentReceive.aspx?PurchaseID=<%=hidPOID.Value %>    ', 'DisplayWindow', 'menubar=yes, scrollbars=yes, top=0, left=0, height=728, width=1024')"
                     type="button" style="color: Red" value="Print Receive" />
                 <asp:Button ID="btnAdd" runat="server" Text=" Add " CssClass="button" Style="font-family:  Tahoma;
-                    font-size: 9pt; cursor: hand;" />
+                    font-size: 9pt; cursor: hand;" />                 
                 <input type="button" value="Add from P/R" name="btAddPR" style="font-family:  Tahoma;
                     font-size: 9pt; cursor: hand;" class="BUTTON" onclick="window.location.href='PurchasingSelectPR.aspx?btMode=Add from P/R'" />
                 <asp:Button ID="btEdit" runat="server" Text=" Edit " CssClass="button" Style="font-family:  Tahoma;

@@ -249,9 +249,10 @@
                 </tr>
                 <tr>
                     <td nowrap class="Label1">
-                        <font style="display: none">EstimateDep (date) :</font>
-                    </td>
+                        <font style="display: none">EstimateDep (date) :</font> Lot Shipment :</td>
                     <td class="Data1" nowrap>
+                        <asp:RadioButton ID="rdAD" runat="server" GroupName="LotShipment" Text=" AD " />/<asp:RadioButton ID="rdSH" runat="server" GroupName="LotShipment" Text=" SH " />/<asp:RadioButton ID="rdEN" runat="server" GroupName="LotShipment" Text=" EN " />/
+                    <asp:RadioButton ID="rdLC" runat="server" GroupName="LotShipment" Text="LC "  /> 
                         <asp:TextBox ID="txtEstimateDep1" runat="server" ondblclick="dblClk(this.id)" Visible="False"></asp:TextBox>
                         <asp:TextBox ID="txtEstimateDep2" runat="server" ondblclick="dblClk(this.id)" Visible="False"></asp:TextBox>
                         <asp:TextBox ID="txtEstimateDep3" runat="server" ondblclick="dblClk(this.id)" Visible="False"></asp:TextBox>

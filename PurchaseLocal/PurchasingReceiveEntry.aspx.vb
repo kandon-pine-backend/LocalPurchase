@@ -145,16 +145,17 @@ Partial Public Class PurchasingReceiveEntry
 
                 If i = 1 And hidMode.Value.Trim.ToLower = "add" Then
                     'ถ้าเป็นการ Receive ครั้งแรก ให้เอาค่าช่อง PO Qty มา Default ในช่องรับเข้าให้เลย
-                    txtReceiveQuantity.Text = TotalQtyInPO
-                    'หรือ ถ้า กดรับเข้าครั้ง ต่อๆมา ให้เอาค่าที่รับเข้าครั้งแรก ไปลบจำนวนเต็มใน PO เพื่อให้เหลือ จำนวนที่ยังต้องรับเข้าอีกในครั้งนี้
+                    'txtReceiveQuantity.Text = TotalQtyInPO
+                    '                    'หรือ ถ้า กดรับเข้าครั้ง ต่อๆมา ให้เอาค่าที่รับเข้าครั้งแรก ไปลบจำนวนเต็มใน PO เพื่อให้เหลือ จำนวนที่ยังต้องรับเข้าอีกในครั้งนี้
                     InReceiveQty = dtReceiveByPO.Compute("SUM(Quantity)", "ItemNo=" & PO_ItemNo)
                     If InReceiveQty IsNot DBNull.Value Then
                         InReceiveQty = CDbl(InReceiveQty)
                         If TotalQtyInPO > InReceiveQty Then
-                            txtReceiveQuantity.Text = TotalQtyInPO - InReceiveQty
-                            If dtReceiveByPO.Select("ItemNo=" & PO_ItemNo).Count > 0 Then txtLotSupplier.Text = dtReceiveByPO.Select("ItemNo=" & PO_ItemNo)(0)("LotSupplier").ToString
+                            'txtReceiveQuantity.Text = TotalQtyInPO - InReceiveQty
+                            '                            If dtReceiveByPO.Select("ItemNo=" & PO_ItemNo).Count > 0 Then txtLotSupplier.Text = dtReceiveByPO.Select("ItemNo=" & PO_ItemNo)(0)("LotSupplier").ToString
                         ElseIf InReceiveQty >= TotalQtyInPO Then
-                            txtReceiveQuantity.Text = 0
+                            'txtReceiveQuantity.Text = 0
+                            txtReceiveQuantity.Text = ""
                         End If
                     End If
                     '------------------------
@@ -335,7 +336,7 @@ Partial Public Class PurchasingReceiveEntry
             If ReceiveID = "0" Or hidMode.Value.Trim.ToLower = "add" Then
                 'Mode : Insert 'วัน1 รับได้ครั้งเดียว ถ้ารับเกิน 1 ครั้ง ถือว่าซ้ำ
                 If oReceiveForCheck.GetReceiveExist(hidPOID.Value.Trim, _receiveDate, CInt(hidRID.Value.Trim)) = False Then
-                    Dim _NewReceiveID As Integer = oReceiveForCheck.GetMaxReceiveID
+                    Dim _NewReceiveID As Integer = oReceiveForCheck.GetMaxReceiveID(_receiveDate)
                     Dim _NewReceiveDetailID As Integer = oReceiveForCheck.GetMaxReceiveDetailID
 
                     Dim conn As SqlConnection = DBConnection.connection
