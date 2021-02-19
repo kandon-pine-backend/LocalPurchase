@@ -36,7 +36,7 @@ Public Class clsWHLocation
             Dim cSQL As String = ""
             cSQL = " SELECT WHID, MAX(OrderList) AS OList FROM WHLocation  "
             cSQL &= " GROUP BY WHID "
-            cSQL &= " ORDER BY OList "
+            cSQL &= " ORDER BY WHID ASC"
             cSQL &= "  "
             Dim adapter As New SqlDataAdapter(cSQL, conn)
             adapter.Fill(ds)
