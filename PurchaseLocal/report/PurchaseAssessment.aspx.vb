@@ -31,7 +31,7 @@ Partial Public Class PurchaseAssessment
             If Not IsPostBack Then
                 'If Request("QMon") IsNot Nothing Then Session("Month") = Request("QMon")
                 'If Request("QMon") IsNot Nothing Then Session("Year") = Request("QYear")
-                hidDate.Value = "1 May 2020" 'Now
+                hidDate.Value = Utility.FDate(DateTime.Now)  '"1 May 2020" 'Now
                 Select Case listKPI.SelectedValue
                     Case 0
                         InitialControl(String.Empty)
