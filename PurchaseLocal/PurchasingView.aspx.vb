@@ -134,6 +134,8 @@ Partial Public Class PurchasingView
                 If row("isBilling") IsNot DBNull.Value Then _isBilling = row("isBilling") Else _isBilling = False
                 If row("isReceipt") IsNot DBNull.Value Then _isReceipt = row("isReceipt") Else _isReceipt = False
 
+                If NullToBoolean(row("UpdateCosting")) = True Then btEdit.Visible = False
+
             Next
             'litBtPostTransfer.Text = "<input type='button' value='Post Transfer' style='font-family: Tahoma; font-size: 9pt; cursor: hand;' " &
             '                         " onclick=" & Chr(34) & "window.open('http://" & clsWebUtility.getRootURL & "/index.asp?main=aspnet/Schedule/Request/DeliveryJobDestination.aspx?JobType=15&DestinationType=5&DocID=" & hidPOID.Value & "' " &

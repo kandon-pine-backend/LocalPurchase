@@ -81,8 +81,11 @@ Partial Public Class PurchasingEntries
                 hidSupplierID.Value = row("SupplierID").ToString
                 lblContact.Text = row("Attn").ToString
                 lblTel.Text = row("AgentTel").ToString
+                'BindingPaymnetBy(row("PaymentBy"))
+                'lblCredit.Text = row("PaymentReference").ToString
                 BindingPaymnetBy(row("PaymentBy"))
-                lblCredit.Text = row("PaymentReference").ToString
+                txtCredit.Text = row("PaymentReference").ToString
+
                 lblDateOfDelivery.Text = Utility.FDate(row("EstimateDep1").ToString)
                 txtInvoice.Text = row("INVNO").ToString
                 txtInvoiceDate.Text = Utility.FDate(row("INVDate").ToString)
@@ -155,18 +158,30 @@ Partial Public Class PurchasingEntries
     End Sub
 
     Private Sub BindingPaymnetBy(ByVal paymentBy As String)
-        Try
-            Select Case paymentBy
-                Case "T/T"
-                    lblPayment.Text = "Cash"
-                Case "L/C"
-                    lblPayment.Text = "Credit"
-                Case "INS"
-                    lblPayment.Text = "Installment"
-            End Select
-        Catch ex As Exception
-            Throw ex
-        End Try
+        'Try
+        '    Select Case paymentBy
+        '        Case "T/T"
+        '            lblPayment.Text = "Cash"
+        '        Case "L/C"
+        '            lblPayment.Text = "Credit"
+        '        Case "INS"
+        '            lblPayment.Text = "Installment"
+        '    End Select
+        'Catch ex As Exception
+        '    Throw ex
+        'End Try
+
+        Select Case paymentBy
+            Case "T/T"
+                radCash.Checked = True
+                txtCredit.Enabled = False
+            Case "L/C"
+                radCredit.Checked = True
+                txtCredit.Enabled = True
+            Case "INS"
+                radInstallment.Checked = True
+                txtCredit.Enabled = False
+        End Select
     End Sub
     Private Sub ShowError(ByVal msg As String)
         lbError.Text = msg
@@ -177,6 +192,18 @@ Partial Public Class PurchasingEntries
         lbError.Visible = False
     End Sub
 #End Region
+#Region "Javascript"
+    Private Sub AssginJavaScriptControl()
+        Try
+            Dim eventControl As String = String.Format("validatePayment('{0}','{1}','{2}','{3}')", radCash.ClientID, radCredit.ClientID, txtCredit.ClientID, radInstallment.ClientID)
+            radCash.Attributes.Add("onclick", eventControl)
+            radCredit.Attributes.Add("onclick", eventControl)
+            radInstallment.Attributes.Add("onclick", eventControl)
+        Catch ex As Exception
+            Throw ex
+        End Try
+    End Sub
+#End Region
 
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
         Try
@@ -184,7 +211,7 @@ Partial Public Class PurchasingEntries
                 GetParameter()
                 DefaultControl()
                 IntialControl(TablePurchaseOrder)
-                'AssginJavaScriptControl()
+                AssginJavaScriptControl()
             Else
                 HideError()
             End If
@@ -236,11 +263,15 @@ Partial Public Class PurchasingEntries
         conn.Open()
         Dim transaction As SqlTransaction = conn.BeginTransaction()
         Try
+            Dim paymentBy As String = String.Empty
+
+            If radCash.Checked Then paymentBy = "T/T" Else If radCredit.Checked Then paymentBy = "L/C" Else If radInstallment.Checked Then paymentBy = "INS"
+
             Dim clsPurchaseLocal = New clsPurchaseLocal(conn, transaction)
             clsPurchaseLocal.UpdatePurchaseOrder(hidPOID.Value, hidRID.Value, txtInvoice.Text.Trim, txtInvoiceDate.Text.Trim,
                                                  txtTax.Text.Trim, txtTaxDate.Text.Trim, txtDateArrive.Text.Trim,
                                                  txtReceiveBy.Text, Utility.LineFeed(txtNoteForShipment), ChkCancelPO.Checked,
-                                                 ddlCompare.SelectedValue, txtLotShipment.Text.Trim)
+                                                 ddlCompare.SelectedValue, txtLotShipment.Text.Trim, paymentBy, txtCredit.Text.Trim)
             ' ** Replace Lot Shipment In Lot ,StockCards Table
             For i As Integer = 0 To dtLotIDUpdated.Rows.Count - 1
                 Dim LotID As Integer = dtLotIDUpdated.Rows(i)("LotID")

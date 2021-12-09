@@ -428,6 +428,7 @@ Partial Public Class PurchasingEntry
             Dim eventControl As String = String.Format("validatePayment('{0}','{1}','{2}','{3}')", radCash.ClientID, radCredit.ClientID, txtCredit.ClientID, radInstallment.ClientID)
             radCash.Attributes.Add("onclick", eventControl)
             radCredit.Attributes.Add("onclick", eventControl)
+            radInstallment.Attributes.Add("onclick", eventControl)
             eventControl = String.Format("Discount('{0}','{1}','{2}','{3}','{4}')", txtTotal.ClientID, txtDiscount.ClientID, txtVatRate.ClientID, txtVat.ClientID, txtGrandTotal.ClientID)
             txtDiscount.Attributes.Add("onblur", eventControl)
             txtVatRate.Attributes.Add("onblur", eventControl)

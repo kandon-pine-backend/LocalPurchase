@@ -166,9 +166,16 @@
                     Payment :
                 </td>
                 <td class="Data" nowrap style='vertical-align: middle'>
-                    <asp:Label ID="lblPayment" runat="server"></asp:Label>&nbsp;&nbsp;&nbsp;
+                    <asp:RadioButton ID="radCash" runat="server" Text="Cash" GroupName="Payment" Checked="true" /><asp:RadioButton
+                            ID="radInstallment" runat="server" Text="Installment" GroupName="Payment" /><asp:RadioButton
+                                ID="radCredit" runat="server" Text="Credit" GroupName="Payment" />&nbsp;&nbsp;&nbsp;
+                    <asp:TextBox ID="txtCredit" runat="server" Style="width: 50px; text-align: right"
+                        Text="0" Enabled="False"></asp:TextBox>
+                        &nbsp;Days
+
+                  <%--  <asp:Label ID="lblPayment" runat="server"></asp:Label>&nbsp;&nbsp;&nbsp;
                     <asp:Label ID="lblCredit" runat="server" Text="0"></asp:Label>
-                    &nbsp;Days
+                    &nbsp;Days--%>
                 </td>
                 <td class="Label">
                     Date of Delivery :

@@ -104,22 +104,40 @@ Partial Public Class PurchasingEntries
     Protected WithEvents lblTel As Global.System.Web.UI.WebControls.Label
     
     '''<summary>
-    '''lblPayment control.
+    '''radCash control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents lblPayment As Global.System.Web.UI.WebControls.Label
+    Protected WithEvents radCash As Global.System.Web.UI.WebControls.RadioButton
     
     '''<summary>
-    '''lblCredit control.
+    '''radInstallment control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents lblCredit As Global.System.Web.UI.WebControls.Label
+    Protected WithEvents radInstallment As Global.System.Web.UI.WebControls.RadioButton
+    
+    '''<summary>
+    '''radCredit control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents radCredit As Global.System.Web.UI.WebControls.RadioButton
+    
+    '''<summary>
+    '''txtCredit control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtCredit As Global.System.Web.UI.WebControls.TextBox
     
     '''<summary>
     '''lblDateOfDelivery control.

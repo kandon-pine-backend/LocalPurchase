@@ -675,10 +675,13 @@ Public Class clsPurchaseLocal
     Public Sub UpdatePurchaseOrder(ByVal PurchaseID As Integer, ByVal RevisionID As Integer,
                                    ByVal Invoice As String, ByVal InvoiceDate As String, ByVal BLNO As String,
                                    ByVal BLDate As String, ByVal DateArrive As String, ByVal InsuranceNo As String,
-                                   ByVal NoteForShipmentReport As String, ByVal CancelPO As Boolean, ByVal CP As String, LotShipment As String)
+                                   ByVal NoteForShipmentReport As String, ByVal CancelPO As Boolean, ByVal CP As String,
+                                   LotShipment As String, PaymentBy As String, PaymentReference As String)
         Try
             Dim cSQL As String = "Update Purchasing Set InvNo = @InvNo,InvDate = @InvDate, BLNo = @BLNo, BLDate = @BLDate ,DateArrive = @DateArrive " &
-                                 ",InsuranceNo = @InsuranceNo,NoteForShipmentReport = @NoteForShipmentReport,CancelPO = @CancelPO,CP = @CP,LotShipment=@LotShipment WHERE PurchaseID = @PurchaseID AND RevisionID = @RevisionID "
+                                 ",InsuranceNo = @InsuranceNo,NoteForShipmentReport = @NoteForShipmentReport,CancelPO = @CancelPO,CP = @CP,LotShipment=@LotShipment " &
+                                 ",PaymentBy = @PaymentBy, PaymentReference = @PaymentReference " &
+                                 "WHERE PurchaseID = @PurchaseID And RevisionID = @RevisionID "
             Dim cmd As SqlCommand
             If trn Is Nothing Then
                 cmd = New SqlCommand(cSQL, conn)
@@ -688,6 +691,8 @@ Public Class clsPurchaseLocal
             cmd.Parameters.AddWithValue("@PurchaseID", PurchaseID)
             cmd.Parameters.AddWithValue("@RevisionID", RevisionID)
             cmd.Parameters.AddWithValue("@InvNo", Invoice)
+            cmd.Parameters.AddWithValue("@PaymentBy", PaymentBy)
+            cmd.Parameters.AddWithValue("@PaymentReference", PaymentReference)
             If Not String.IsNullOrEmpty(InvoiceDate) Then cmd.Parameters.AddWithValue("@InvDate", InvoiceDate) Else cmd.Parameters.AddWithValue("@InvDate", DBNull.Value)
             cmd.Parameters.AddWithValue("@BLNO", BLNO)
             If Not String.IsNullOrEmpty(BLDate) Then cmd.Parameters.AddWithValue("@BLDate", BLDate) Else cmd.Parameters.AddWithValue("@BLDate", DBNull.Value)
@@ -705,7 +710,7 @@ Public Class clsPurchaseLocal
 
     Public Sub UpdateCancel(ByVal PurchaseID As Integer, ByVal RevisionID As Integer, ByVal NoteForShipmentReport As String, ByVal DBName As String)
         Try
-            Dim cSQL As String = "Update " & DBName & "dbo.Purchasing SET CancelPO = 1,NoteForShipmentReport = @NoteForShipmentReport Where PurchaseID = @PurchaseID AND RevisionID = @RevisionID "
+            Dim cSQL As String = "Update " & DBName & "dbo.Purchasing SET CancelPO = 1,NoteForShipmentReport = @NoteForShipmentReport Where PurchaseID = @PurchaseID And RevisionID = @RevisionID "
             Dim cmd As SqlCommand
             If trn Is Nothing Then
                 cmd = New SqlCommand(cSQL, conn)
@@ -723,7 +728,7 @@ Public Class clsPurchaseLocal
 
     Public Sub UpdateStatus(ByVal PurchaseID As Integer, ByVal RevisionID As Integer)
         Try
-            Dim cSQL As String = "Update Purchasing SET UpdateStock = 1 Where PurchaseID = @PurchaseID AND RevisionID = @RevisionID "
+            Dim cSQL As String = "Update Purchasing SET UpdateStock = 1 Where PurchaseID = @PurchaseID And RevisionID = @RevisionID "
             Dim cmd As SqlCommand
             If trn Is Nothing Then
                 cmd = New SqlCommand(cSQL, conn)
@@ -740,8 +745,8 @@ Public Class clsPurchaseLocal
 
     Public Sub UpdateApprove(ByVal PurchaseID As Integer, ByVal RevisionID As Integer, ByVal ApprovedBy As String, ByVal Status As Integer, ByVal NoteForApprove As String)
         Try
-            Dim cSQL As String = "Update Purchasing SET ApprovedBy = @ApprovedBy, ApprovedDate = GetDate(), ApprovedStaus = @ApprovedStatus,NoteForApprove = @NoteForApprove " & _
-                                 "WHERE PurchaseID = @PurchaseID AND RevisionID = @RevisionID "
+            Dim cSQL As String = "Update Purchasing SET ApprovedBy = @ApprovedBy, ApprovedDate = GetDate(), ApprovedStaus = @ApprovedStatus,NoteForApprove = @NoteForApprove " &
+                                 "WHERE PurchaseID = @PurchaseID And RevisionID = @RevisionID "
             Dim cmd As SqlCommand
             If trn Is Nothing Then
                 cmd = New SqlCommand(cSQL, conn)
@@ -761,8 +766,8 @@ Public Class clsPurchaseLocal
 
     Public Sub UpdateApprove(ByVal PurchaseID As Integer, ByVal RevisionID As Integer)
         Try
-            Dim cSQL As String = "Update Purchasing SET ApprovedBy = @ApprovedBy, ApprovedDate = NULL, ApprovedStaus = @ApprovedStatus,NoteForApprove = @NoteForApprove " & _
-                                 "WHERE PurchaseID = @PurchaseID AND RevisionID = @RevisionID "
+            Dim cSQL As String = "Update Purchasing SET ApprovedBy = @ApprovedBy, ApprovedDate = NULL, ApprovedStaus = @ApprovedStatus,NoteForApprove = @NoteForApprove " &
+                                 "WHERE PurchaseID = @PurchaseID And RevisionID = @RevisionID "
             Dim cmd As SqlCommand
             If trn Is Nothing Then
                 cmd = New SqlCommand(cSQL, conn)
@@ -782,7 +787,7 @@ Public Class clsPurchaseLocal
 
     Public Sub UpdateRollBackPurchaseOrder(ByVal PurchaseID As Integer, ByVal RevisionID As Integer)
         Try
-            Dim cSQL As String = "UPDATE Purchasing SET UpdateStock=0 WHERE PurchaseID = @PurchaseID AND RevisionID = @RevisionID "
+            Dim cSQL As String = "UPDATE Purchasing SET UpdateStock=0 WHERE PurchaseID = @PurchaseID And RevisionID = @RevisionID "
             Dim cmd As SqlCommand
             If trn Is Nothing Then
                 cmd = New SqlCommand(cSQL, conn)
