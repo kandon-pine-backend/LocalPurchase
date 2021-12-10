@@ -134,7 +134,11 @@ Partial Public Class PurchasingView
                 If row("isBilling") IsNot DBNull.Value Then _isBilling = row("isBilling") Else _isBilling = False
                 If row("isReceipt") IsNot DBNull.Value Then _isReceipt = row("isReceipt") Else _isReceipt = False
 
-                If NullToBoolean(row("UpdateCosting")) = True Then btEdit.Visible = False
+                If NullToBoolean(row("UpdateCosting")) = True Then
+                    btEdit.Visible = False
+                Else
+                    btEdit.Visible = True
+                End If
 
             Next
             'litBtPostTransfer.Text = "<input type='button' value='Post Transfer' style='font-family: Tahoma; font-size: 9pt; cursor: hand;' " &
